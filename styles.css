@@ -3223,4 +3223,38 @@ ul {
   color: var(--primary);
 }
 
+/* Responsive Navbar CTA Button (Calendar icon on mobile) */
+.nav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: var(--transition);
+}
+
+.nav-cta-btn i {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2px;
+}
+
+@media (max-width: 640px) {
+  .nav-cta-btn .nav-cta-text {
+    display: none;
+  }
+
+  .nav-cta-btn {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-cta-btn i {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 
