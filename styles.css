@@ -2544,4 +2544,135 @@ ul {
   font-weight: 500;
 }
 
+/* ==========================================================================
+   MAVEN SERVICES / WHAT WE DO GRID ENHANCEMENTS
+   ========================================================================== */
+#what-we-do {
+  background-color: #F4F8F7;
+  padding: 5.5rem 0;
+}
+
+[data-theme="dark"] #what-we-do {
+  background-color: var(--bg-card-alt);
+}
+
+.maven-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+@media (max-width: 992px) {
+  .maven-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .maven-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.maven-service-card {
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 2.25rem 2rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.maven-service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  border-color: rgba(46, 125, 50, 0.3);
+}
+
+[data-theme="dark"] .maven-service-card {
+  background: var(--bg-card);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.maven-service-icon {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  line-height: 1;
+}
+
+.maven-service-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+  line-height: 1.3;
+}
+
+.maven-service-card p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.maven-service-card .card-intro {
+  margin-bottom: 0.85rem;
+}
+
+.maven-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.maven-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .maven-checklist li {
+  color: var(--text-main);
+}
+
+.maven-checklist .check-icon {
+  width: 17px;
+  height: 17px;
+  color: #1E293B;
+  stroke-width: 3px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+[data-theme="dark"] .maven-checklist .check-icon {
+  color: var(--primary);
+}
+
+.maven-rule-callout {
+  background: #E8F5E9;
+  border-radius: 16px;
+  padding: 0.9rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1B5E20;
+  line-height: 1.5;
+  margin-top: 1.75rem;
+  border: none;
+}
+
+[data-theme="dark"] .maven-rule-callout {
+  background: rgba(46, 125, 50, 0.2);
+  color: #A5D6A7;
+}
+
 
