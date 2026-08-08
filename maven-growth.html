@@ -104,38 +104,50 @@
         </div>
 
         <div class="hero-visual">
-          <div class="maven-banner-sidebar"
-            style="background: var(--bg-card); border: 1px solid var(--neutral-light); padding: 2.25rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
-            <div class="maven-badge-pill" style="color: var(--primary); font-size: 0.95rem;">
-              <i data-lucide="shield-check"></i> Maven Cohort Architecture
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;">
-              <div
-                style="background: var(--bg-card-alt); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
-                  Cohort Revenue Influenced</div>
-                <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-main);">$2M+ Proven ARR</div>
+          <div class="hero-engine-card">
+            <div class="engine-header">
+              <div class="engine-title">
+                <i data-lucide="cpu" style="color: var(--primary);"></i> Revenue Engine Architecture
               </div>
-              <div
-                style="background: var(--bg-card-alt); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--tertiary);">
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
-                  Status Outcome</div>
-                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">100% Sold-Out Cohorts</div>
-              </div>
-              <div
-                style="background: var(--bg-card-alt); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--neutral-muted);">
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
-                  Growth Mechanics</div>
-                <div style="font-size: 1.25rem; font-weight: 700; color: var(--secondary);">GTM • Waitlists • Paid Ads •
-                  Brand</div>
+              <div class="live-indicator">
+                <span class="pulse-dot"></span> Active
               </div>
             </div>
 
-            <button class="btn btn-primary btn-block" style="margin-top: 0.5rem;"
-              onclick="openBookingModal('Maven Cohort Strategy')">
-              Book Your Strategy Session <i data-lucide="arrow-right"></i>
-            </button>
+            <div class="engine-nodes">
+              <div class="engine-node active" onclick="highlightEngineNode(this, 'acq')">
+                <div class="node-info">
+                  <div class="node-icon"><i data-lucide="target"></i></div>
+                  <div>
+                    <div class="node-title">1. Clear ICP & Positioning</div>
+                    <div class="node-desc">Product Marketing & GTM Foundation</div>
+                  </div>
+                </div>
+                <div class="node-stat">+3.4x Pipeline</div>
+              </div>
+
+              <div class="engine-node" onclick="highlightEngineNode(this, 'ai')">
+                <div class="node-info">
+                  <div class="node-icon"><i data-lucide="bot"></i></div>
+                  <div>
+                    <div class="node-title">2. AI Automation Systems</div>
+                    <div class="node-desc">Sales & Marketing Operations</div>
+                  </div>
+                </div>
+                <div class="node-stat">65% Automation</div>
+              </div>
+
+              <div class="engine-node active" onclick="highlightEngineNode(this, 'ret')">
+                <div class="node-info">
+                  <div class="node-icon"><i data-lucide="trending-up"></i></div>
+                  <div>
+                    <div class="node-title">3. Retention & LTV Optimization</div>
+                    <div class="node-desc">Predictable Expansion Loops</div>
+                  </div>
+                </div>
+                <div class="node-stat">+120% LTV</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -328,8 +340,10 @@
 
       <div class="why-different-grid">
         <div class="why-list">
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Multi-million dollar cohort revenue</span></div>
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Thousands of qualified waitlist signups</span></div>
+          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Multi-million dollar cohort
+              revenue</span></div>
+          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Thousands of qualified waitlist
+              signups</span></div>
           <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Global learner acquisition</span></div>
           <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Premium cohort positioning</span></div>
           <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Repeatable launch systems</span></div>
@@ -657,15 +671,18 @@
         <form id="booking-form" onsubmit="handleBookingSubmit(event)">
           <div class="form-group" style="margin-bottom: 1rem;">
             <label for="booking-name">Full Name</label>
-            <input type="text" id="booking-name" name="name" class="text-input" placeholder="e.g. Sarah Jenkins" required>
+            <input type="text" id="booking-name" name="name" class="text-input" placeholder="e.g. Sarah Jenkins"
+              required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
             <label for="booking-email">Work Email</label>
-            <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com" required>
+            <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com"
+              required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
             <label for="booking-link">Maven Course / Profile Link</label>
-            <input type="text" id="booking-link" name="link" class="text-input" placeholder="https://maven.com/your-course" required>
+            <input type="text" id="booking-link" name="link" class="text-input"
+              placeholder="https://maven.com/your-course" required>
           </div>
           <div class="form-group" style="margin-bottom: 1.5rem;">
             <label for="booking-focus">Primary Focus Area</label>
