@@ -120,55 +120,74 @@
   </section>
 
   <!-- TRUST SECTION -->
-  <section class="trust-section section-padding" style="background: var(--bg-card-alt); border-top: 1px solid var(--neutral-light); border-bottom: 1px solid var(--neutral-light);">
-    <div class="container text-center">
-      <span class="badge badge-green">TRUST</span>
-      <h2 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Trusted Behind High-Performing Maven Cohorts</h2>
-      <p style="font-size: 1.1rem; color: var(--text-muted); font-weight: 600;">Our experience spans:</p>
+  <section class="trust-section section-padding" id="trust">
+    <div class="container">
+      <div class="trust-header">
+        <span class="badge badge-green">TRUST</span>
+        <h2>Trusted Behind High-Performing Maven Cohorts</h2>
+        <p class="trust-subtitle">Our experience spans:</p>
+      </div>
 
-      <div class="trust-check-grid">
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> GTM Strategy</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Waitlist Growth</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Product Positioning</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Founder Branding</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Paid Growth</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Community Building</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Email Marketing</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Cohort Launches</div>
-        <div class="trust-check-item"><i data-lucide="check-circle-2"></i> Revenue Optimization</div>
+      <div class="trust-grid-3col">
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>GTM Strategy</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Waitlist Growth</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Product Positioning</span></div>
+
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Founder Branding</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Paid Growth</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Community Building</span></div>
+
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Email Marketing</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Cohort Launches</span></div>
+        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Revenue Optimization</span></div>
       </div>
     </div>
   </section>
 
-  <!-- THE PROBLEM SECTION -->
-  <section class="results-section section-padding">
+  <!-- THE REALITY SECTION -->
+  <section class="reality-section section-padding" id="reality">
     <div class="container">
       <div class="section-header text-center">
-        <span class="badge badge-green" style="background: var(--accent-red-bg); color: var(--accent-red); border-color: rgba(211,47,47,0.3);">THE REALITY</span>
+        <span class="badge badge-reality">THE REALITY</span>
         <h2>Great courses don't automatically sell.</h2>
-        <p style="font-size: 1.15rem; font-weight: 600; color: var(--text-main);">
+        <p class="reality-subheading">
           Most instructors assume: <em>"Build an amazing curriculum... Students will come."</em>
         </p>
       </div>
 
-      <div class="results-board">
-        <div class="result-column result-bad" style="width: 100%; max-width: 800px; margin: 0 auto;">
-          <h3><i data-lucide="alert-triangle" style="color: var(--accent-red);"></i> Reality? Even the best courses struggle without:</h3>
-          <div class="result-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
-            <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Clear Positioning</div>
-            <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Qualified Audience</div>
-            <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Distribution Channels</div>
-            <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Authority & Trust</div>
-            <div class="result-item" style="grid-column: span 2;"><i data-lucide="x" style="color: var(--accent-red);"></i> Structured Launch Strategy</div>
+      <div class="reality-box">
+        <div class="reality-title">
+          <i data-lucide="alert-triangle" class="reality-warn-icon"></i>
+          <span>Reality? Even the best courses struggle without:</span>
+        </div>
+
+        <div class="reality-list-grid">
+          <div class="reality-item">
+            <span class="reality-icon-badge">✕</span>
+            <span>Clear Positioning</span>
+          </div>
+          <div class="reality-item">
+            <span class="reality-icon-badge">✕</span>
+            <span>Qualified Audience</span>
+          </div>
+          <div class="reality-item">
+            <span class="reality-icon-badge">✕</span>
+            <span>Distribution Channels</span>
+          </div>
+          <div class="reality-item">
+            <span class="reality-icon-badge">✕</span>
+            <span>Authority & Trust</span>
+          </div>
+          <div class="reality-item full-width">
+            <span class="reality-icon-badge">✕</span>
+            <span>Structured Launch Strategy</span>
           </div>
         </div>
       </div>
 
-      <div class="takeaway-card">
-        <p>
-          Your expertise gets people interested.
-          <strong>Your GTM gets people enrolled.</strong>
-        </p>
+      <div class="reality-takeaway-card">
+        <p class="takeaway-line1">Your expertise gets people interested.</p>
+        <p class="takeaway-line2">Your GTM gets people enrolled.</p>
       </div>
     </div>
   </section>

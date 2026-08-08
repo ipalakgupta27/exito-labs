@@ -2675,4 +2675,220 @@ ul {
   color: #A5D6A7;
 }
 
+/* ==========================================================================
+   MAVEN REALITY SECTION ENHANCEMENTS
+   ========================================================================== */
+.reality-section {
+  background-color: var(--bg-main);
+  padding: 5.5rem 0;
+}
+
+.badge-reality {
+  background: #FCE8E6;
+  color: #E53935;
+  border: 1px solid rgba(229, 57, 53, 0.3);
+}
+
+.reality-subheading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.reality-box {
+  background-color: #F4F6F8;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 28px;
+  padding: 3rem;
+  max-width: 820px;
+  margin: 0 auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .reality-box {
+  background-color: var(--bg-card);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.reality-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 2rem;
+}
+
+[data-theme="dark"] .reality-title {
+  color: var(--text-main);
+}
+
+.reality-warn-icon {
+  color: #E53935;
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.5px;
+  flex-shrink: 0;
+}
+
+.reality-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .reality-list-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.reality-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+[data-theme="dark"] .reality-item {
+  color: var(--text-main);
+}
+
+.reality-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.reality-icon-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FCE8E6;
+  color: #E53935;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.reality-takeaway-card {
+  background-color: #28732C;
+  border-radius: 24px;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  max-width: 820px;
+  margin: 2.5rem auto 0 auto;
+  box-shadow: 0 8px 24px rgba(40, 115, 44, 0.25);
+}
+
+.takeaway-line1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.4rem;
+}
+
+.takeaway-line2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #A5D6A7;
+}
+
+/* ==========================================================================
+   MAVEN TRUST SECTION ENHANCEMENTS
+   ========================================================================== */
+.trust-section {
+  background-color: var(--bg-card-alt);
+  border-top: 1px solid var(--neutral-light);
+  border-bottom: 1px solid var(--neutral-light);
+  padding: 5.5rem 0;
+}
+
+.trust-header {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.trust-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.trust-subtitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.trust-grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem 1.75rem;
+  max-width: 980px;
+}
+
+@media (max-width: 992px) {
+  .trust-grid-3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-grid-3col {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.trust-pill-item {
+  background: #FFFFFF;
+  border-radius: 9999px;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1E293B;
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .trust-pill-item {
+  background: var(--bg-card);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+}
+
+.trust-pill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  border-color: rgba(40, 115, 44, 0.3);
+}
+
+.trust-icon {
+  width: 20px;
+  height: 20px;
+  color: #1E293B;
+  stroke-width: 2.2px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .trust-icon {
+  color: var(--primary);
+}
+
 
