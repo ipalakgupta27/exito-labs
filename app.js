@@ -189,6 +189,30 @@ const servicesData = {
     ],
     duration: "3 to 6 Weeks Engagement"
   },
+  'product-marketing': {
+    title: "Product Marketing",
+    icon: "💬",
+    desc: "Turn product capabilities into messaging customers understand, trust and buy.",
+    deliverables: [
+      "Value Proposition & Capability Mapping",
+      "Customer Intent Messaging Frameworks",
+      "Sales Enablement & Pitch Decks",
+      "Product Feature Launch Playbooks"
+    ],
+    duration: "3 to 6 Weeks Engagement"
+  },
+  'ai-growth': {
+    title: "AI Growth Systems",
+    icon: "🤖",
+    desc: "Leverage AI to automate marketing, sales, operations and customer engagement without adding complexity.",
+    deliverables: [
+      "Custom Autonomous AI Sales & Prospecting Agents",
+      "Lead Intent Data & AI Enrichment Pipelines",
+      "Automated Campaign & Outbound Generators",
+      "Multi-Tool API & LLM Workflow Integrations"
+    ],
+    duration: "3 to 6 Weeks Implementation"
+  },
   'ai-workflows': {
     title: "AI Automations & Workflows",
     icon: "🤖",
