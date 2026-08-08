@@ -73,7 +73,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 body {
@@ -94,15 +94,15 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; }
-h2 { font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 700; }
-h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 600; }
-h4 { font-size: 1.2rem; font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 700; }
+h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; }
+h4 { font-size: 1.1rem; font-weight: 600; }
 
 p {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 a {
@@ -454,7 +454,7 @@ ul {
 }
 
 .hero-desc {
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
   max-width: 620px;
 }
@@ -1159,8 +1159,8 @@ ul {
 }
 
 .result-bad {
-  background-color: #E8F5FD;
-  border: none;
+  background-color: #F4F6F8;
+  border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
 .result-bad h3 {
