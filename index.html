@@ -882,20 +882,20 @@
 
                 <form id="booking-form" onsubmit="handleBookingSubmit(event)">
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <label>Full Name</label>
-                        <input type="text" class="text-input" placeholder="e.g. Sarah Jenkins" required>
+                        <label for="booking-name">Full Name</label>
+                        <input type="text" id="booking-name" name="name" class="text-input" placeholder="e.g. Sarah Jenkins" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <label>Work Email</label>
-                        <input type="email" class="text-input" placeholder="sarah@company.com" required>
+                        <label for="booking-email">Work Email</label>
+                        <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <label>Company Website / Model</label>
-                        <input type="text" class="text-input" placeholder="https://yourcompany.com" required>
+                        <label for="booking-link">Company Website / Model</label>
+                        <input type="text" id="booking-link" name="link" class="text-input" placeholder="https://yourcompany.com" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 1.5rem;">
-                        <label>Primary Focus Area</label>
-                        <select class="select-input">
+                        <label for="booking-focus">Primary Focus Area</label>
+                        <select id="booking-focus" name="focus" class="select-input">
                             <option>GTM Strategy & Product Launch</option>
                             <option>Maven Cohort Acceleration</option>
                             <option>Fixing Funnel & Revenue Leaks</option>
@@ -905,8 +905,8 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">
-                        Confirm Call Request <i data-lucide="check-circle"></i>
+                    <button type="submit" id="booking-submit-btn" class="btn btn-primary" style="width: 100%;">
+                        <span>Confirm Call Request</span> <i data-lucide="check-circle"></i>
                     </button>
                 </form>
             </div>

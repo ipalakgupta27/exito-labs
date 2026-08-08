@@ -494,8 +494,45 @@ function openInsightModal(topic) {
 }
 
 /* Booking Form Submission */
-function handleBookingSubmit(event) {
+async function handleBookingSubmit(event) {
   event.preventDefault();
+  const form = event.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>Sending...</span> <i data-lucide="loader" class="spin"></i>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  const nameVal = form.querySelector('#booking-name')?.value || '';
+  const emailVal = form.querySelector('#booking-email')?.value || '';
+  const linkVal = form.querySelector('#booking-link')?.value || '';
+  const focusVal = form.querySelector('#booking-focus')?.value || '';
+
+  const payload = {
+    "Full Name": nameVal,
+    "Work Email": emailVal,
+    "Website / Link": linkVal,
+    "Primary Focus Area": focusVal,
+    "_subject": `New Strategy Call Request from ${nameVal}`,
+    "_template": "table",
+    "_captcha": "false"
+  };
+
+  try {
+    await fetch('https://formsubmit.co/ajax/ipalakgupta27@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.warn('Form submit error:', err);
+  }
+
   const modalContent = document.getElementById('booking-modal-content');
   if (modalContent) {
     modalContent.innerHTML = `
@@ -505,11 +542,11 @@ function handleBookingSubmit(event) {
         </div>
         <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Strategy Call Requested!</h2>
         <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.5rem;">
-          Thank you for reaching out to Exito Labs. Our GTM team will review your business profile and send a calendar invitation within 12 hours.
+          Thank you, <strong>${nameVal || 'there'}</strong>! Your strategy request has been submitted successfully. Our team will review your details and send a calendar invitation shortly.
         </p>
         <button class="btn btn-primary" onclick="closeModal('booking-modal')">Return to Website</button>
       </div>
     `;
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
   }
 }
