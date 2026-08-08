@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exito Labs | GTM Strategy, Growth & AI Systems Agency</title>
+    <meta name="description"
+        content="We help ambitious startups and growth-stage businesses build scalable revenue engines through GTM strategy, positioning, product marketing and AI growth systems.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- FLOATING NAVBAR HEADER -->
+    <header class="header-wrapper">
+        <nav class="navbar" id="main-nav">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <span>Exito<span style="color: var(--primary);">Labs</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="nav-menu" id="nav-menu">
+                <a href="maven-growth.html" class="nav-link" data-tab="maven-growth">Maven Growth</a>
+
+                <!-- Services Dropdown -->
+                <div class="nav-dropdown">
+                    <a href="#services" class="nav-link" data-tab="services">
+                        Services <i data-lucide="chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" onclick="openServiceModal('gtm')"><i data-lucide="rocket"></i> GTM
+                            Strategy</a>
+                        <a class="dropdown-item" onclick="openServiceModal('revenue')"><i data-lucide="zap"></i>
+                            Building Revenue Engines</a>
+                        <a class="dropdown-item" onclick="openServiceModal('brand')"><i data-lucide="target"></i> Brand
+                            Strategy</a>
+                        <a class="dropdown-item" onclick="openServiceModal('ai-workflows')"><i data-lucide="bot"></i> AI
+                            Automations & Workflows</a>
+                        <a class="dropdown-item" onclick="openServiceModal('ai-dev')"><i data-lucide="code"></i> AI
+                            Product & Tech Dev</a>
+                        <a class="dropdown-item" onclick="openServiceModal('cmo')"><i data-lucide="crown"></i>
+                            Fractional Growth Leadership</a>
+                    </div>
+                </div>
+
+                <a href="#cases" class="nav-link" data-tab="cases">Case Studies</a>
+                <a href="#insights" class="nav-link" data-tab="insights">Insights</a>
+                <a href="#about" class="nav-link" data-tab="about">About</a>
+                <a href="#contact" class="nav-link" data-tab="contact">Contact</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="openBookingModal()">
+                    Book Strategy Call
+                </button>
+                <button class="mobile-menu-toggle" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-subtag">
+                        <i data-lucide="sparkles"></i> GTM • Brand • Growth • AI
+                    </div>
+                    <h1 class="hero-title">
+                        Build a Business That <span class="highlight">Doesn't Depend on Luck.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        We help ambitious startups and growth-stage businesses build scalable revenue engines through
+                        strategy, positioning, product marketing and AI-powered growth systems.
+                    </p>
+
+                    <div class="hero-bullets">
+                        <div class="hero-bullet-item">
+                            <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
+                            <span>No vanity metrics.</span>
+                        </div>
+                        <div class="hero-bullet-item">
+                            <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
+                            <span>No random marketing tactics.</span>
+                        </div>
+                        <div class="hero-bullet-item">
+                            <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
+                            <span>Just sustainable business growth.</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-ctas">
+                        <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
+                            <i data-lucide="calendar"></i> Book a Growth Strategy Call
+                        </button>
+                        <a href="#cases" class="btn btn-secondary btn-lg">
+                            <i data-lucide="arrow-right-circle"></i> Explore Case Studies
+                        </a>
+                    </div>
+                </div>
+
+                <!-- HERO INTERACTIVE DIAGRAM -->
+                <div class="hero-visual-container">
+                    <div class="hero-engine-card">
+                        <div class="engine-header">
+                            <div class="engine-title">
+                                <i data-lucide="cpu" style="color: var(--primary);"></i> Revenue Engine Architecture
+                            </div>
+                            <div class="live-indicator">
+                                <span class="pulse-dot"></span> Active Engine
+                            </div>
+                        </div>
+
+                        <div class="engine-nodes">
+                            <div class="engine-node active" onclick="highlightEngineNode(this, 'acq')">
+                                <div class="node-info">
+                                    <div class="node-icon"><i data-lucide="target"></i></div>
+                                    <div>
+                                        <div class="node-title">1. Clear ICP & Positioning</div>
+                                        <div class="node-desc">Product Marketing & GTM Foundation</div>
+                                    </div>
+                                </div>
+                                <div class="node-stat">+3.4x Pipeline</div>
+                            </div>
+
+                            <div class="engine-node" onclick="highlightEngineNode(this, 'ai')">
+                                <div class="node-info">
+                                    <div class="node-icon"><i data-lucide="bot"></i></div>
+                                    <div>
+                                        <div class="node-title">2. AI Automation Systems</div>
+                                        <div class="node-desc">Sales & Marketing Operations</div>
+                                    </div>
+                                </div>
+                                <div class="node-stat">65% Automation</div>
+                            </div>
+
+                            <div class="engine-node" onclick="highlightEngineNode(this, 'growth')">
+                                <div class="node-info">
+                                    <div class="node-icon"><i data-lucide="trending-up"></i></div>
+                                    <div>
+                                        <div class="node-title">3. Retention & LTV Optimization</div>
+                                        <div class="node-desc">Predictable Expansion Loops</div>
+                                    </div>
+                                </div>
+                                <div class="node-stat">+120% LTV</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION / LOGO MARQUEE -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-header">
+                <div class="trust-title">Trusted by founders, startups & educators building globally.</div>
+                <div class="trust-sub">Worked across brands in India, USA, Latin America & Singapore.</div>
+            </div>
+
+            <div class="logo-marquee-container">
+                <div class="logo-marquee-track">
+                    <!-- Repeat logos for infinite marquee effect -->
+                    <div class="logo-item"><i data-lucide="brain" class="logo-icon-svg"></i> SynthAI (USA)</div>
+                    <div class="logo-item"><i data-lucide="cloud-lightning" class="logo-icon-svg"></i> CloudScale
+                        (India)</div>
+                    <div class="logo-item"><i data-lucide="graduation-cap" class="logo-icon-svg"></i> MavenCohort
+                        (Global)</div>
+                    <div class="logo-item"><i data-lucide="wallet" class="logo-icon-svg"></i> LatAmPay (Mexico)</div>
+                    <div class="logo-item"><i data-lucide="globe-2" class="logo-icon-svg"></i> IndicAI (India)</div>
+                    <div class="logo-item"><i data-lucide="shield-check" class="logo-icon-svg"></i> CyberShield
+                        (Singapore)</div>
+                    <!-- Duplicate for seamless looping -->
+                    <div class="logo-item"><i data-lucide="brain" class="logo-icon-svg"></i> SynthAI (USA)</div>
+                    <div class="logo-item"><i data-lucide="cloud-lightning" class="logo-icon-svg"></i> CloudScale
+                        (India)</div>
+                    <div class="logo-item"><i data-lucide="graduation-cap" class="logo-icon-svg"></i> MavenCohort
+                        (Global)</div>
+                    <div class="logo-item"><i data-lucide="wallet" class="logo-icon-svg"></i> LatAmPay (Mexico)</div>
+                    <div class="logo-item"><i data-lucide="globe-2" class="logo-icon-svg"></i> IndicAI (India)</div>
+                    <div class="logo-item"><i data-lucide="shield-check" class="logo-icon-svg"></i> CyberShield
+                        (Singapore)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO WE ARE SECTION -->
+    <section class="who-section section-padding" id="about">
+        <div class="container">
+            <div class="who-grid">
+                <div>
+                    <span class="badge badge-green mb-3">WHO WE ARE</span>
+                    <h2 style="margin-top: 0.5rem; margin-bottom: 1rem;">
+                        Growth isn't a marketing problem.<br><span style="color: var(--primary);">It's a business
+                            problem.</span>
+                    </h2>
+                    <p>
+                        Most companies don't fail because they lack effort. They fail because their fundamental growth
+                        architecture contains hidden leaks that waste capital and time.
+                    </p>
+
+                    <div class="problem-card-list">
+                        <div class="problem-item">
+                            <i data-lucide="x-circle" class="problem-icon"></i>
+                            <div class="problem-text">Their positioning isn't clear to their core audience.</div>
+                        </div>
+                        <div class="problem-item">
+                            <i data-lucide="x-circle" class="problem-icon"></i>
+                            <div class="problem-text">Their GTM strategy isn't defined or validated.</div>
+                        </div>
+                        <div class="problem-item">
+                            <i data-lucide="x-circle" class="problem-icon"></i>
+                            <div class="problem-text">Their customer journey leaks revenue at activation and retention.
+                            </div>
+                        </div>
+                        <div class="problem-item">
+                            <i data-lucide="x-circle" class="problem-icon"></i>
+                            <div class="problem-text">Their marketing, sales and product teams aren't aligned.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="solution-box">
+                        <h3>We don't just market businesses.<br>We help build businesses that scale.</h3>
+                        <p>
+                            At Exito Labs, by combining strategy, execution and AI, we help founders create predictable
+                            systems for acquiring customers, increasing revenue and expanding into new markets.
+                        </p>
+
+                        <div class="diagnostic-trigger-box">
+                            <div class="diagnostic-info">
+                                <span>Revenue Leakage Diagnostic</span>
+                                <span>Find where your funnel is leaking in 60 seconds</span>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="openDiagnosticModal()">
+                                Run Audit <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SERVICES SECTION -->
+    <section class="services-section section-padding" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">OUR SERVICES</span>
+                <h2>What We Do</h2>
+                <p>Comprehensive strategy and execution services to build your predictable revenue engine.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">🚀</div>
+                        <h3>Go-to-Market Strategy</h3>
+                        <p>Launch products with confidence through data-driven positioning, pricing, ICP mapping, and
+                            rapid customer acquisition frameworks.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('gtm')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">⚡</div>
+                        <h3>Building Revenue Engines</h3>
+                        <p>Design repeatable, predictable growth systems across acquisition, activation, funnel
+                            conversion, and retention.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('revenue')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">🎯</div>
+                        <h3>Brand Strategy & Positioning</h3>
+                        <p>Create a brand customers remember—not because it's louder, but because it's clearer and
+                            defines the category.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('brand')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">🤖</div>
+                        <h3>AI Automations & Workflows</h3>
+                        <p>Deploy autonomous AI agents, lead scoring bots, automated outbound prospectors, and
+                            multi-step operational workflows.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('ai-workflows')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">💻</div>
+                        <h3>AI Product & Tech Development</h3>
+                        <p>Build production-ready AI software, LLM integrations, AI copilots, MVP technical prototypes,
+                            and custom applications.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('ai-dev')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-wrapper">👑</div>
+                        <h3>Fractional Growth Leadership</h3>
+                        <p>Need strategic growth leadership without hiring a full-time executive? We become an extension
+                            of your leadership team.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link" onclick="openServiceModal('cmo')">Explore Deliverables <i
+                                data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY EXITO LABS SECTION -->
+    <section class="why-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">WHY EXITO LABS</span>
+                <h2>Why businesses choose Exito Labs</h2>
+                <p>Because growth isn't built by running more ads. It's built by asking better questions.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="questions-card">
+                    <h3>The 5 Questions We Ask First:</h3>
+                    <div class="question-list">
+                        <div class="question-item">
+                            <div class="check-icon"><i data-lucide="check"></i></div>
+                            <span>Who is your ideal customer?</span>
+                        </div>
+                        <div class="question-item">
+                            <div class="check-icon"><i data-lucide="check"></i></div>
+                            <span>Why should they choose you over alternatives?</span>
+                        </div>
+                        <div class="question-item">
+                            <div class="check-icon"><i data-lucide="check"></i></div>
+                            <span>Where is revenue currently leaking in your funnel?</span>
+                        </div>
+                        <div class="question-item">
+                            <div class="check-icon"><i data-lucide="check"></i></div>
+                            <span>Which channel actually deserves your investment?</span>
+                        </div>
+                        <div class="question-item">
+                            <div class="check-icon"><i data-lucide="check"></i></div>
+                            <span>What's preventing you from scaling efficiently?</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <div class="comp-header">
+                        <span class="comp-pill">DIFFERENCE IN APPROACH</span>
+                        <h3>Root Problem Solving vs Random Tactics</h3>
+                    </div>
+                    <div class="comp-list">
+                        <div class="comp-row">
+                            <div class="comp-bad">❌ Traditional Agencies: Focus on impressions & vanity metric reports
+                            </div>
+                            <div class="comp-good">✅ Exito Labs: Focus on pipeline conversion & revenue scaling</div>
+                        </div>
+                        <div class="comp-row">
+                            <div class="comp-bad">❌ Run more ad spend blindly</div>
+                            <div class="comp-good">✅ Fix messaging & customer activation first</div>
+                        </div>
+                        <div class="comp-row">
+                            <div class="comp-bad">❌ Disconnected campaign execution</div>
+                            <div class="comp-good">✅ Integrated AI & GTM growth engine</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO WE WORK WITH (SOLUTIONS) -->
+    <section class="solutions-section section-padding" id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">WHO WE WORK WITH</span>
+                <h2>Built for ambitious businesses.</h2>
+                <p>Tailored Go-to-Market models engineered for specific business models and growth stages.</p>
+            </div>
+
+            <div class="solutions-nav">
+                <button class="sol-tab active" onclick="filterSolutions('all')">All Clients</button>
+                <button class="sol-tab" onclick="filterSolutions('ai')">AI Companies</button>
+                <button class="sol-tab" onclick="filterSolutions('saas')">SaaS Startups</button>
+                <button class="sol-tab" onclick="filterSolutions('maven')">Cohort Creators & Maven</button>
+                <button class="sol-tab" onclick="filterSolutions('startups')">Growth-Stage Companies</button>
+            </div>
+
+            <div class="solutions-grid" id="solutions-grid">
+                <!-- Solution 1 -->
+                <div class="solution-card" data-cat="ai">
+                    <span class="sol-tag">AI COMPANIES</span>
+                    <h3>AI Companies</h3>
+                    <p>Commercialize innovation through strong GTM positioning, technical product marketing, and
+                        enterprise sales readiness.</p>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="solution-card" data-cat="saas">
+                    <span class="sol-tag">SAAS STARTUPS</span>
+                    <h3>SaaS Startups</h3>
+                    <p>Build predictable pipelines, category positioning and scalable self-serve and sales-led growth
+                        systems.</p>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="solution-card" data-cat="maven">
+                    <span class="sol-tag">EDUCATION & CREATORS</span>
+                    <h3>Cohort Creators & Maven Instructors</h3>
+                    <p>Fill cohorts, build enduring authority and create long-term scalable education businesses.</p>
+                    <a href="maven-growth.html" class="service-link"
+                        style="margin-top: 1rem; display: inline-flex;">View Dedicated Accelerator Page <i
+                            data-lucide="arrow-right"></i></a>
+                </div>
+
+                <!-- Solution 4 -->
+                <div class="solution-card" data-cat="startups">
+                    <span class="sol-tag">GROWTH STAGE</span>
+                    <h3>Growth-Stage Companies</h3>
+                    <p>Break through growth plateaus with structured GTM frameworks and cross-functional revenue
+                        engines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR APPROACH SECTION -->
+    <section class="approach-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">OUR APPROACH</span>
+                <h2>How We Work</h2>
+                <p>A systematic 4-phase framework to build and scale your revenue engine.</p>
+            </div>
+
+            <div class="approach-timeline">
+                <div class="approach-step">
+                    <div class="step-num">01</div>
+                    <h3>Discover</h3>
+                    <p>Understand your market, customers, business goals and current growth bottlenecks through deep
+                        audits.</p>
+                </div>
+
+                <div class="approach-step">
+                    <div class="step-num">02</div>
+                    <h3>Strategize</h3>
+                    <p>Create a clear roadmap covering GTM, positioning, customer acquisition channels and revenue
+                        growth.</p>
+                </div>
+
+                <div class="approach-step">
+                    <div class="step-num">03</div>
+                    <h3>Execute</h3>
+                    <p>Turn strategy into execution with measurable initiatives, rapid experimentation, and AI
+                        automation.</p>
+                </div>
+
+                <div class="approach-step">
+                    <div class="step-num">04</div>
+                    <h3>Scale</h3>
+                    <p>Build systems, processes and internal capabilities that continue delivering predictable results
+                        long after.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">RESULTS SECTION</span>
+                <h2>Outcomes Over Outputs.</h2>
+                <p>Our work is evaluated strictly by business impact and sustainable revenue growth.</p>
+            </div>
+
+            <div class="results-board">
+                <div class="result-column result-bad">
+                    <h3><i data-lucide="x-circle"></i> Our work isn't measured by:</h3>
+                    <div class="result-list">
+                        <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Number of
+                            campaigns created</div>
+                        <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Social media
+                            posts published</div>
+                        <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Superficial
+                            impressions</div>
+                        <div class="result-item"><i data-lucide="x" style="color: var(--accent-red);"></i> Vanity
+                            metrics</div>
+                    </div>
+                </div>
+
+                <div class="result-column result-good">
+                    <h3><i data-lucide="check-circle-2"></i> It's measured by:</h3>
+                    <div class="result-list">
+                        <div class="result-item"><i data-lucide="check" style="color: var(--primary);"></i> Better
+                            market positioning</div>
+                        <div class="result-item"><i data-lucide="check" style="color: var(--primary);"></i> Faster GTM
+                            execution speed</div>
+                        <div class="result-item"><i data-lucide="check" style="color: var(--primary);"></i> Stronger
+                            customer acquisition</div>
+                        <div class="result-item"><i data-lucide="check" style="color: var(--primary);"></i> Higher
+                            funnel conversion</div>
+                        <div class="result-item"><i data-lucide="check" style="color: var(--primary);"></i> Sustainable
+                            revenue growth</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COUNTERS -->
+            <div class="metrics-counter-grid">
+                <div class="counter-card">
+                    <div class="counter-value">3.4x</div>
+                    <div class="counter-label">Average Pipeline Increase</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value">45%</div>
+                    <div class="counter-label">Faster Time to Market</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value">+120%</div>
+                    <div class="counter-label">Conversion Rate Lift</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value">$14M+</div>
+                    <div class="counter-label">Client Revenue Scaled</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES SECTION -->
+    <section class="cases-section section-padding" id="cases">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">CASE STUDIES</span>
+                <h2>Real Businesses. Real Growth.</h2>
+                <p>Explore how we've helped businesses strengthen their brand, improve GTM execution and accelerate
+                    growth.</p>
+            </div>
+
+            <div class="cases-grid">
+                <!-- Case 1 -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-client">SynthAI (USA)</span>
+                            <span class="badge badge-green">AI Company</span>
+                        </div>
+                        <div class="case-metric-highlight">+280% Qualified Enterprise Leads</div>
+                        <h3 class="case-title">Positioning & GTM Strategy for B2B AI Developer Platform</h3>
+                        <p>Refined complex AI architecture into clear business value messaging and built automated
+                            outbound lead engines.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openCaseModal('synth')">Read Case Study <i
+                            data-lucide="arrow-right"></i></button>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-client">CloudScale (India)</span>
+                            <span class="badge badge-green">SaaS Startup</span>
+                        </div>
+                        <div class="case-metric-highlight">3.8x ARR Growth in 9 Months</div>
+                        <h3 class="case-title">Building Predictable Self-Serve & Sales-Led Revenue Engine</h3>
+                        <p>Eliminated activation leaks, restructured pricing tiers, and implemented automated onboarding
+                            sequences.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openCaseModal('cloudscale')">Read Case Study <i
+                            data-lucide="arrow-right"></i></button>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="case-card">
+                    <div>
+                        <div class="case-meta">
+                            <span class="case-client">Maven Masterclass (Global)</span>
+                            <span class="badge badge-green">Maven Cohort</span>
+                        </div>
+                        <div class="case-metric-highlight">100% Cohort Capacity Sold Out</div>
+                        <h3 class="case-title">Brand Authority & Audience Engine for High-Ticket Cohort</h3>
+                        <p>Created strategic content funnels and email nurture systems that converted cold readers into
+                            active cohort students.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openCaseModal('maven')">Read Case Study <i
+                            data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAVEN INSTRUCTOR GROWTH SECTION -->
+    <section class="maven-section section-padding" id="maven-growth">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green"><i data-lucide="graduation-cap"></i> COHORT & COURSE ACCELERATOR</span>
+                <h2>Maven Instructor Growth Engine</h2>
+                <p>Turn domain authority into a predictable $100k+ cohort business. Engineered specifically for Maven
+                    course creators, industry leaders, and executive educators.</p>
+            </div>
+
+            <!-- Maven Hero Banner Card -->
+            <div class="maven-banner-card">
+                <div class="maven-banner-content">
+                    <div class="maven-tag"><i data-lucide="sparkles"></i> Dedicated Cohort Engine</div>
+                    <h3>Break free from unpredictable launch spikes & creator burnout.</h3>
+                    <p>
+                        We build evergreen audience engines, high-ticket offer positioning ($1,500 – $5,000 per seat),
+                        4-week warm-up waitlist funnels, and enterprise B2B corporate team license sales.
+                    </p>
+
+                    <div class="maven-stats-grid">
+                        <div class="maven-stat-card">
+                            <div class="maven-stat-val">100%</div>
+                            <div class="maven-stat-label">Average Seat Fill Rate</div>
+                        </div>
+                        <div class="maven-stat-card">
+                            <div class="maven-stat-val">$125k+</div>
+                            <div class="maven-stat-label">Avg. Revenue / Cohort</div>
+                        </div>
+                        <div class="maven-stat-card">
+                            <div class="maven-stat-val">35%</div>
+                            <div class="maven-stat-label">B2B Corporate Seats</div>
+                        </div>
+                        <div class="maven-stat-card">
+                            <div class="maven-stat-val">4.2x</div>
+                            <div class="maven-stat-label">Waitlist Conversion Lift</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="maven-banner-sidebar">
+                    <div class="maven-badge-pill"><i data-lucide="shield-check"></i> Proven Cohort Architecture</div>
+                    <div class="maven-quote-box">
+                        <p>“Exito Labs helped us sell out our 50-seat cohort 3 weeks early and generated $125,000 in
+                            gross revenue on a single launch.”</p>
+                        <div class="maven-author">— Maven Masterclass Instructor</div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="openBookingModal('Maven Cohort Acceleration')">
+                        <i data-lucide="rocket"></i> Apply for Cohort Growth
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Pillars Framework -->
+            <div class="maven-framework-wrapper">
+                <div class="section-header" style="margin-bottom: 2.5rem;">
+                    <span class="badge badge-green">CORE FRAMEWORK</span>
+                    <h2>The 4-Pillar Cohort Scaling System</h2>
+                    <p>A systematic revenue engine designed to transform individual courses into enduring educational
+                        brands.</p>
+                </div>
+
+                <div class="maven-pillars-grid">
+                    <!-- Pillar 1 -->
+                    <div class="maven-pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num">01</span>
+                            <div class="pillar-icon"><i data-lucide="target"></i></div>
+                        </div>
+                        <h4>High-Ticket Offer & Positioning</h4>
+                        <p>Transform course curriculums into high-value professional transformations, allowing you to
+                            price at $1,500 to $5,000+ per seat.</p>
+                        <ul class="pillar-list">
+                            <li><i data-lucide="check"></i> Value-based messaging & landing pages</li>
+                            <li><i data-lucide="check"></i> Tiered VIP & 1-on-1 upsell packages</li>
+                            <li><i data-lucide="check"></i> Corporate L&D reimbursement kits</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="maven-pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num">02</span>
+                            <div class="pillar-icon"><i data-lucide="pen-tool"></i></div>
+                        </div>
+                        <h4>Authority Content & Audience Engine</h4>
+                        <p>Build an evergreen audience of qualified buyers through weekly LinkedIn teardowns, newsletter
+                            funnels, and high-converting lead magnets.</p>
+                        <ul class="pillar-list">
+                            <li><i data-lucide="check"></i> Exec-level breakdown content strategy</li>
+                            <li><i data-lucide="check"></i> Lead magnets that pre-sell the cohort</li>
+                            <li><i data-lucide="check"></i> Automated waitlist nurture drips</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="maven-pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num">03</span>
+                            <div class="pillar-icon"><i data-lucide="zap"></i></div>
+                        </div>
+                        <h4>Multi-Stage Launch Automation</h4>
+                        <p>Replace chaotic launch weeks with a 4-week structured warm-up sequence, live masterclass
+                            conversion events, and urgency triggers.</p>
+                        <ul class="pillar-list">
+                            <li><i data-lucide="check"></i> 4-week automated email sequences</li>
+                            <li><i data-lucide="check"></i> Live workshop conversion decks</li>
+                            <li><i data-lucide="check"></i> Early-bird & application mechanics</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="maven-pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num">04</span>
+                            <div class="pillar-icon"><i data-lucide="building-2"></i></div>
+                        </div>
+                        <h4>Corporate B2B & Alumni Engine</h4>
+                        <p>Scale beyond individual signups by closing 5-10 seat corporate packages with company L&D
+                            budgets, plus alumni advocate networks.</p>
+                        <ul class="pillar-list">
+                            <li><i data-lucide="check"></i> Outbound B2B team license pitch decks</li>
+                            <li><i data-lucide="check"></i> Corporate invoice & procurement support</li>
+                            <li><i data-lucide="check"></i> Alumni community monetization & upsells</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Maven Cohort Revenue Calculator -->
+            <div class="maven-calc-card">
+                <div class="maven-calc-grid">
+                    <div class="maven-calc-info">
+                        <span class="badge badge-green"><i data-lucide="calculator"></i> COHORT ECONOMICS</span>
+                        <h3>Interactive Cohort Growth Calculator</h3>
+                        <p>Adjust your ticket price, class size, and launch frequency to see your annual cohort revenue
+                            trajectory with Exito Labs optimization.</p>
+
+                        <div class="calc-tip-item" style="margin-top: 2rem;">
+                            <i data-lucide="lightbulb"
+                                style="color: var(--primary); width: 22px; height: 22px; flex-shrink: 0;"></i>
+                            <span><strong>Pro Tip:</strong> Introducing B2B corporate packages typically adds 15-25%
+                                top-line revenue per cohort through employer L&D budgets.</span>
+                        </div>
+                    </div>
+
+                    <div class="maven-calc-interactive">
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <div class="slider-header">
+                                <label for="maven-price-slider">Course Ticket Price (Per Student):</label>
+                                <span class="slider-val-display" id="maven-price-val">$2,500</span>
+                            </div>
+                            <input type="range" min="500" max="5000" step="250" value="2500" class="range-slider"
+                                id="maven-price-slider" oninput="updateMavenCalculator()">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <div class="slider-header">
+                                <label for="maven-seats-slider">Target Cohort Capacity (Seats):</label>
+                                <span class="slider-val-display" id="maven-seats-val">50</span>
+                            </div>
+                            <input type="range" min="10" max="150" step="5" value="50" class="range-slider"
+                                id="maven-seats-slider" oninput="updateMavenCalculator()">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <div class="slider-header">
+                                <label for="maven-runs-slider">Cohorts Hosted Per Year:</label>
+                                <span class="slider-val-display" id="maven-runs-val">3</span>
+                            </div>
+                            <input type="range" min="1" max="6" step="1" value="3" class="range-slider"
+                                id="maven-runs-slider" oninput="updateMavenCalculator()">
+                        </div>
+
+                        <div class="maven-calc-results-box">
+                            <div class="res-row">
+                                <span>Revenue Per Cohort:</span>
+                                <strong id="maven-cohort-rev">$125,000</strong>
+                            </div>
+                            <div class="res-row main">
+                                <span>Projected Annual Gross Revenue:</span>
+                                <strong id="maven-annual-rev">$375,000</strong>
+                            </div>
+                            <div class="res-row sub">
+                                <span>Est. Corporate B2B Seat Upsell:</span>
+                                <strong id="maven-b2b-upsell">+$56,250</strong>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Maven Cohort Strategy')">
+                            Claim Your Maven Growth Roadmap <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY SECTION -->
+    <section class="philosophy-section section-padding">
+        <div class="container">
+            <div class="philosophy-quote-card">
+                <div class="quote-mark">“</div>
+                <div class="philosophy-text">
+                    “Businesses don't scale because they spend more.<br>They scale because they understand their
+                    customers better.”
+                </div>
+                <p style="font-size: 1rem; color: var(--text-muted);">
+                    Technology changes. Marketing channels change. AI changes. But businesses that deeply understand
+                    their customers continue to grow. That's the philosophy behind every engagement at Exito Labs.
+                </p>
+
+                <div class="philosophy-bullets">
+                    <div class="phil-badge">Customer-Centric GTM</div>
+                    <div class="phil-badge">Root Cause Diagnostics</div>
+                    <div class="phil-badge">AI Automation Leverage</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE GROWTH CALCULATOR -->
+    <section class="calculator-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">INTERACTIVE TOOL</span>
+                <h2>Estimate Your Growth Potential</h2>
+                <p>Select your current metrics to uncover hidden revenue upside with Exito Labs systems.</p>
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-controls">
+                    <div class="form-group">
+                        <label>Current Annual Recurring Revenue (ARR): <span class="slider-val-display"
+                                id="arr-val">$250,000</span></label>
+                        <input type="range" min="50000" max="5000000" step="50000" value="250000" class="range-slider"
+                            id="arr-slider" oninput="updateCalculator()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Primary Bottleneck:</label>
+                        <select class="select-input" id="calc-bottleneck" onchange="updateCalculator()">
+                            <option value="1.3">Unclear Positioning / Low Lead Quality</option>
+                            <option value="1.45">Funnel Leaks & Low Trial Conversion</option>
+                            <option value="1.6">Lack of Scalable GTM Engine</option>
+                            <option value="1.5">Manual Sales & Operational Drag</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div>
+                        <div
+                            style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.7);">
+                            Estimated Scaled ARR Potential</div>
+                        <div class="calc-res-value" id="calc-result-arr">$362,500</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                            Estimated <span id="calc-upside-val">+$112,500</span> revenue opportunity unlocked by
+                            resolving GTM leaks.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary btn-sm" style="margin-top: 1.5rem;" onclick="openBookingModal()">
+                        Claim Strategy Roadmap <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS SECTION -->
+    <section class="services-section section-padding" id="insights">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-green">INSIGHTS</span>
+                <h2>GTM & Growth Frameworks</h2>
+                <p>Actionable guides on positioning, AI automation, and revenue engine design.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" onclick="openInsightModal('gtm-playbook')">
+                    <div>
+                        <span class="sol-tag">GUIDE</span>
+                        <h3>The 2026 GTM Playbook for AI Startups</h3>
+                        <p>How to transition from technical demo hype to repeatable enterprise contract revenue.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link">Read Playbook <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="openInsightModal('funnel-leak')">
+                    <div>
+                        <span class="sol-tag">FRAMEWORK</span>
+                        <h3>Diagnosing Customer Journey Leaks</h3>
+                        <p>A step-by-step framework to identify where prospective buyers drop off in SaaS funnels.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link">Read Framework <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="openInsightModal('ai-ops')">
+                    <div>
+                        <span class="sol-tag">AI SYSTEMS</span>
+                        <h3>Automating Outbound & Marketing with AI</h3>
+                        <p>How top founders save 20+ hours per week using structured AI workflows.</p>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-link">Read Guide <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA SECTION -->
+    <section class="final-cta-section" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <span class="badge badge-green"
+                    style="background: rgba(255,255,255,0.15); color: #FFF; border-color: rgba(255,255,255,0.3);">READY
+                    TO SCALE</span>
+                <h2>Ready to Build Your Next Growth Engine?</h2>
+                <p>Whether you're launching a product, entering a new market or preparing for your next stage of
+                    growth—we'd love to help.</p>
+
+                <div class="hero-ctas">
+                    <button class="btn btn-primary btn-lg" style="background: #FFFFFF; color: var(--secondary);"
+                        onclick="openBookingModal()">
+                        <i data-lucide="calendar"></i> Book a Strategy Call
+                    </button>
+                    <a href="#cases" class="btn btn-outline btn-lg" style="color: #FFFFFF; border-color: #FFFFFF;">
+                        Explore Case Studies
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Exito Labs</h3>
+                    <p>Building scalable businesses through GTM, Brand, Growth & AI.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a onclick="openServiceModal('gtm')">GTM Strategy</a>
+                        <a onclick="openServiceModal('revenue')">Building Revenue Engines</a>
+                        <a onclick="openServiceModal('brand')">Brand Strategy</a>
+                        <a onclick="openServiceModal('ai-workflows')">AI Automations & Workflows</a>
+                        <a onclick="openServiceModal('ai-dev')">AI Product Tech Dev</a>
+                        <a onclick="openServiceModal('cmo')">Fractional Growth Leadership</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <div class="footer-links">
+                        <a href="#solutions">For AI Companies</a>
+                        <a href="#solutions">For SaaS</a>
+                        <a href="maven-growth.html">For Maven Instructors</a>
+                        <a href="#solutions">For Startups</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <div class="footer-links">
+                        <a href="#about">About Us</a>
+                        <a href="#cases">Case Studies</a>
+                        <a href="#insights">Insights</a>
+                        <a onclick="openBookingModal()">Book Strategy Call</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 Exito Labs. All rights reserved. Global footprints in India • USA • Latin America •
+                    Singapore.</div>
+                <div>No vanity metrics. Just business growth.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: STRATEGY CALL BOOKING -->
+    <div class="modal-backdrop" id="booking-modal">
+        <div class="modal-container">
+            <button class="modal-close-btn" onclick="closeModal('booking-modal')"><i data-lucide="x"></i></button>
+            <div id="booking-modal-content">
+                <h2 style="margin-bottom: 0.5rem; color: var(--secondary);">Book a Growth Strategy Call</h2>
+                <p style="margin-bottom: 1.5rem;">Select your stage and goals to get an actionable growth blueprint on
+                    our 30-min strategy call.</p>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Full Name</label>
+                        <input type="text" class="text-input" placeholder="e.g. Sarah Jenkins" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Work Email</label>
+                        <input type="email" class="text-input" placeholder="sarah@company.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Company Website / Model</label>
+                        <input type="text" class="text-input" placeholder="https://yourcompany.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Primary Focus Area</label>
+                        <select class="select-input">
+                            <option>GTM Strategy & Product Launch</option>
+                            <option>Maven Cohort Acceleration</option>
+                            <option>Fixing Funnel & Revenue Leaks</option>
+                            <option>AI Automation & Growth Systems</option>
+                            <option>Brand Positioning & Messaging</option>
+                            <option>Fractional CMO Leadership</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Confirm Call Request <i data-lucide="check-circle"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: GENERIC DETAILS VIEWER (Services, Case Studies, Diagnostic) -->
+    <div class="modal-backdrop" id="details-modal">
+        <div class="modal-container">
+            <button class="modal-close-btn" onclick="closeModal('details-modal')"><i data-lucide="x"></i></button>
+            <div id="details-modal-content">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
