@@ -306,7 +306,7 @@ const caseStudiesData = {
     challenge: "High website traffic but severe drop-off during the 14-day free trial period due to unguided onboarding.",
     solution: "Implemented interactive onboarding checklists, behavior-triggered email sequences, and transparent usage-based pricing tiers.",
     results: [
-      "Trial-to-paid conversion increased from 2.8% to 8.4%",
+      "Trial-to-paid conversion increased from 12.8% to 37.4%",
       "3.8x ARR growth scaling from $400k to $1.52M ARR",
       "Net Revenue Retention (NRR) reached 124%"
     ]
@@ -324,7 +324,7 @@ const caseStudiesData = {
     ]
   },
   maven: {
-    client: "Maven Masterclass Instructor (Global)",
+    client: "Maven Instructors (Global)",
     title: "Brand Authority & Audience Engine for High-Ticket Cohort",
     metric: "100% Cohort Capacity Sold Out",
     challenge: "Instructor needed to transition from sporadic social media posts to a predictable cohort enrollment funnel for a $2,500 course.",
