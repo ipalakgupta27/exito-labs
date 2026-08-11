@@ -673,14 +673,16 @@
           </div>
           <div class="form-group" style="margin-bottom: 1.5rem;">
             <label for="booking-focus">Primary Focus Area</label>
-            <select id="booking-focus" name="focus" class="select-input">
+            <select id="booking-focus" name="focus" class="select-input" onchange="toggleFocusOther(this)">
               <option selected>Maven Cohort Acceleration</option>
               <option>GTM Strategy & Product Launch</option>
               <option>Fixing Funnel & Revenue Leaks</option>
               <option>AI Automation & Growth Systems</option>
               <option>Brand Positioning & Messaging</option>
               <option>Fractional CMO Leadership</option>
+              <option value="Others">Others</option>
             </select>
+            <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Please specify your primary focus area..." style="margin-top: 0.75rem; display: none;">
           </div>
 
           <button type="submit" id="booking-submit-btn" class="btn btn-primary" style="width: 100%;">

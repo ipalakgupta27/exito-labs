@@ -82,13 +82,30 @@ function filterSolutions(category) {
 }
 
 /* Modals Controller */
+function toggleFocusOther(selectElement) {
+  if (!selectElement) return;
+  const form = selectElement.form || selectElement.closest('form');
+  const otherInput = form ? form.querySelector('#booking-focus-other') : document.getElementById('booking-focus-other');
+  if (!otherInput) return;
+  const val = selectElement.value;
+  if (val === 'Others' || val === 'Other') {
+    otherInput.style.display = 'block';
+    otherInput.required = true;
+    otherInput.focus();
+  } else {
+    otherInput.style.display = 'none';
+    otherInput.required = false;
+    otherInput.value = '';
+  }
+}
+
 function openBookingModal(focusArea) {
   const modal = document.getElementById('booking-modal');
   if (modal) {
     modal.classList.add('open');
-    if (focusArea) {
-      const select = modal.querySelector('select');
-      if (select) {
+    const select = modal.querySelector('select');
+    if (select) {
+      if (focusArea) {
         let matched = false;
         for (let i = 0; i < select.options.length; i++) {
           if (select.options[i].text.toLowerCase().includes('maven') || select.options[i].value === focusArea) {
@@ -105,6 +122,7 @@ function openBookingModal(focusArea) {
           select.appendChild(opt);
         }
       }
+      toggleFocusOther(select);
     }
   }
 }
@@ -508,7 +526,12 @@ async function handleBookingSubmit(event) {
   const nameVal = form.querySelector('#booking-name')?.value || '';
   const emailVal = form.querySelector('#booking-email')?.value || '';
   const linkVal = form.querySelector('#booking-link')?.value || '';
-  const focusVal = form.querySelector('#booking-focus')?.value || '';
+  let focusVal = form.querySelector('#booking-focus')?.value || '';
+  const focusOtherVal = form.querySelector('#booking-focus-other')?.value?.trim() || '';
+
+  if ((focusVal === 'Others' || focusVal === 'Other') && focusOtherVal) {
+    focusVal = `Other: ${focusOtherVal}`;
+  }
 
   const payload = {
     "Full Name": nameVal,
@@ -521,7 +544,7 @@ async function handleBookingSubmit(event) {
   };
 
   try {
-    await fetch('https://formsubmit.co/ajax/ipalakgupta27@gmail.com', {
+    await fetch('https://formsubmit.co/ajax/hello@exitolabs.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
