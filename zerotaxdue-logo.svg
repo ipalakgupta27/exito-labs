@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60">
+  <defs>
+    <linearGradient id="ztdGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0088ff" />
+      <stop offset="100%" stop-color="#00d2ff" />
+    </linearGradient>
+  </defs>
+  <!-- Stylized Z/Delta Emblem -->
+  <g transform="translate(10, 8)">
+    <path d="M 12 40 L 26 12 L 40 40 L 33 40 L 26 24 L 19 40 Z" fill="url(#ztdGrad)" />
+    <path d="M 5 44 L 26 4 L 47 44 L 38 44 L 26 18 L 14 44 Z" fill="url(#ztdGrad)" opacity="0.85"/>
+  </g>
+  <!-- Zero Tax Due Brand Text -->
+  <text x="65" y="32" font-family="'Lexend', 'Montserrat', sans-serif" font-size="19" font-weight="800" fill="#00d2ff" letter-spacing="1.5">ZERO TAX DUE</text>
+  <text x="66" y="46" font-family="'Lexend', 'Montserrat', sans-serif" font-size="9" font-weight="600" fill="#64748b" letter-spacing="2">TAX EXPERT STRATEGISTS</text>
+</svg>
