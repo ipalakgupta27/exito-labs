@@ -879,7 +879,7 @@ ul {
 .logo-marquee-track {
   display: flex;
   align-items: center;
-  gap: 3.5rem;
+  gap: 4.5rem;
   width: max-content;
   animation: marquee 30s linear infinite;
 }
@@ -891,198 +891,35 @@ ul {
 .logo-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1.25rem;
-  border-radius: var(--radius-pill);
-  font-size: 1.05rem;
-  font-weight: 700;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
   transition: all 0.3s ease;
-  opacity: 1;
+  opacity: 0.9;
   filter: none;
   cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .logo-item:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  opacity: 1;
+  transform: translateY(-3px) scale(1.08);
 }
 
 .logo-icon-svg {
-  width: 24px;
-  height: 24px;
+  width: 48px;
+  height: 48px;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
 .logo-img {
-  height: 26px;
+  height: 56px;
+  max-width: 220px;
   width: auto;
   object-fit: contain;
-}
-
-/* Vibrant Individual Brand Styles */
-.logo-item.brand-teatrove {
-  color: #14532d;
-  background: #f0fdf4;
-  border: 1.5px solid #bbf7d0;
-}
-
-.logo-item.brand-msa {
-  color: #1e40af;
-  background: #eff6ff;
-  border: 1.5px solid #bfdbfe;
-}
-.logo-item.brand-msa .logo-icon-svg {
-  color: #2563eb;
-}
-
-.logo-item.brand-synthai {
-  color: #6b21a8;
-  background: #faf5ff;
-  border: 1.5px solid #e9d5ff;
-}
-.logo-item.brand-synthai .logo-icon-svg {
-  color: #9333ea;
-}
-
-.logo-item.brand-indicai {
-  color: #0e7490;
-  background: #ecfeff;
-  border: 1.5px solid #cffaff;
-}
-.logo-item.brand-indicai .logo-icon-svg {
-  color: #0891b2;
-}
-
-.logo-item.brand-cybershield {
-  color: #9f1239;
-  background: #fff1f2;
-  border: 1.5px solid #fecdd3;
-}
-.logo-item.brand-cybershield .logo-icon-svg {
-  color: #e11d48;
-}
-
-.logo-item.brand-zerotaxdue {
-  color: #047857;
-  background: #ecfdf5;
-  border: 1.5px solid #a7f3d0;
-}
-.logo-item.brand-zerotaxdue .logo-icon-svg {
-  color: #059669;
-}
-
-.logo-item.brand-drdrip {
-  color: #0284c7;
-  background: #f0f9ff;
-  border: 1.5px solid #bae6fd;
-}
-.logo-item.brand-drdrip .logo-icon-svg {
-  color: #0ea5e9;
-}
-
-.logo-item.brand-fertility {
-  color: #7e22ce;
-  background: #fdf4ff;
-  border: 1.5px solid #f5d0fe;
-}
-.logo-item.brand-fertility .logo-icon-svg {
-  color: #a855f7;
-}
-
-.logo-item.brand-cwfunding {
-  color: #1e3a8a;
-  background: #f0f9ff;
-  border: 1.5px solid #bae6fd;
-}
-.logo-item.brand-cwfunding .logo-icon-svg {
-  color: #2563eb;
-}
-
-.logo-item.brand-snackwise {
-  color: #881d1d;
-  background: #fef2f2;
-  border: 1.5px solid #fecaca;
-}
-.logo-item.brand-snackwise .logo-icon-svg {
-  color: #065f46;
-}
-
-.logo-item.brand-lotus {
-  color: #0f766e;
-  background: #f0fdfa;
-  border: 1.5px solid #99f6e4;
-}
-.logo-item.brand-lotus .logo-icon-svg {
-  color: #0d9488;
-}
-
-/* Dark Theme Support */
-[data-theme="dark"] .logo-item.brand-teatrove {
-  color: #86efac;
-  background: rgba(22, 101, 52, 0.35);
-  border-color: rgba(74, 222, 128, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-msa {
-  color: #93c5fd;
-  background: rgba(30, 64, 175, 0.35);
-  border-color: rgba(96, 165, 250, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-synthai {
-  color: #d8b4fe;
-  background: rgba(107, 33, 168, 0.35);
-  border-color: rgba(192, 132, 252, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-indicai {
-  color: #67e8f9;
-  background: rgba(14, 116, 144, 0.35);
-  border-color: rgba(34, 211, 238, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-cybershield {
-  color: #fda4af;
-  background: rgba(159, 18, 57, 0.35);
-  border-color: rgba(251, 113, 133, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-zerotaxdue {
-  color: #6ee7b7;
-  background: rgba(4, 120, 87, 0.35);
-  border-color: rgba(52, 211, 153, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-drdrip {
-  color: #7dd3fc;
-  background: rgba(3, 105, 161, 0.35);
-  border-color: rgba(56, 189, 248, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-fertility {
-  color: #e9d5ff;
-  background: rgba(126, 34, 206, 0.35);
-  border-color: rgba(216, 180, 254, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-cwfunding {
-  color: #93c5fd;
-  background: rgba(30, 58, 138, 0.35);
-  border-color: rgba(96, 165, 250, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-snackwise {
-  color: #fca5a5;
-  background: rgba(136, 29, 29, 0.35);
-  border-color: rgba(248, 113, 113, 0.5);
-}
-
-[data-theme="dark"] .logo-item.brand-lotus {
-  color: #5eead4;
-  background: rgba(15, 118, 110, 0.35);
-  border-color: rgba(45, 212, 191, 0.5);
 }
 
 /* WHO WE ARE SECTION */
