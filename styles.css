@@ -5104,9 +5104,359 @@ textarea:focus {
   }
 }
 
+/* ==========================================================================
+   MASTER CARD ANIMATIONS & MICRO-INTERACTIONS SYSTEM
+   ========================================================================== */
 
+/* Universal Card Positioning, Transition & Edge Setup */
+.glow-card,
+.service-card,
+.solution-card,
+.case-card,
+.insight-card,
+.hero-engine-card,
+.questions-card,
+.comparison-box,
+.solution-box,
+.glass-metric-box,
+.counter-card,
+.allneurons-widget-card,
+.problem-card-item,
+.maven-service-card,
+.maven-pillar-card,
+.maven-stat-card,
+.maven-calc-card,
+.takeaway-card,
+.why-takeaway-box,
+.reality-takeaway-card,
+.reality-box,
+.reality-card-item,
+.outcome-card,
+.audience-card,
+.process-step-card,
+.policy-card,
+.testimonial-card,
+.audit-card {
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              background 0.4s ease;
+}
 
+/* Tactile Active Press Feedback */
+.glow-card:active,
+.service-card:active,
+.solution-card:active,
+.case-card:active,
+.insight-card:active,
+.hero-engine-card:active,
+.questions-card:active,
+.comparison-box:active,
+.solution-box:active,
+.glass-metric-box:active,
+.counter-card:active,
+.allneurons-widget-card:active,
+.maven-service-card:active,
+.maven-pillar-card:active,
+.maven-calc-card:active,
+.takeaway-card:active,
+.reality-card-item:active,
+.outcome-card:active,
+.audience-card:active,
+.process-step-card:active,
+.policy-card:active,
+.testimonial-card:active {
+  transform: translateY(-2px) scale(0.985) !important;
+  transition: transform 0.1s ease !important;
+}
 
+/* Spotlight Cursor Beam Overlay (tracked via --mouse-x and --mouse-y) */
+.glow-card::before,
+.service-card::before,
+.solution-card::before,
+.case-card::before,
+.insight-card::before,
+.hero-engine-card::before,
+.questions-card::before,
+.comparison-box::before,
+.solution-box::before,
+.glass-metric-box::before,
+.counter-card::before,
+.allneurons-widget-card::before,
+.maven-service-card::before,
+.maven-pillar-card::before,
+.maven-stat-card::before,
+.maven-calc-card::before,
+.takeaway-card::before,
+.why-takeaway-box::before,
+.reality-takeaway-card::before,
+.reality-box::before,
+.outcome-card::before,
+.audience-card::before,
+.process-step-card::before,
+.policy-card::before,
+.testimonial-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(46, 125, 50, 0.15),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
 
+[data-theme="dark"] .glow-card::before,
+[data-theme="dark"] .service-card::before,
+[data-theme="dark"] .solution-card::before,
+[data-theme="dark"] .case-card::before,
+[data-theme="dark"] .insight-card::before,
+[data-theme="dark"] .hero-engine-card::before,
+[data-theme="dark"] .questions-card::before,
+[data-theme="dark"] .comparison-box::before,
+[data-theme="dark"] .solution-box::before,
+[data-theme="dark"] .glass-metric-box::before,
+[data-theme="dark"] .counter-card::before,
+[data-theme="dark"] .allneurons-widget-card::before,
+[data-theme="dark"] .maven-service-card::before,
+[data-theme="dark"] .maven-pillar-card::before,
+[data-theme="dark"] .maven-stat-card::before,
+[data-theme="dark"] .maven-calc-card::before,
+[data-theme="dark"] .takeaway-card::before,
+[data-theme="dark"] .why-takeaway-box::before,
+[data-theme="dark"] .reality-takeaway-card::before,
+[data-theme="dark"] .reality-box::before,
+[data-theme="dark"] .outcome-card::before,
+[data-theme="dark"] .audience-card::before,
+[data-theme="dark"] .process-step-card::before,
+[data-theme="dark"] .policy-card::before,
+[data-theme="dark"] .testimonial-card::before {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(129, 199, 132, 0.22),
+    transparent 45%
+  );
+}
 
+.glow-card:hover::before,
+.service-card:hover::before,
+.solution-card:hover::before,
+.case-card:hover::before,
+.insight-card:hover::before,
+.hero-engine-card:hover::before,
+.questions-card:hover::before,
+.comparison-box:hover::before,
+.solution-box:hover::before,
+.glass-metric-box:hover::before,
+.counter-card:hover::before,
+.allneurons-widget-card:hover::before,
+.maven-service-card:hover::before,
+.maven-pillar-card:hover::before,
+.maven-stat-card:hover::before,
+.maven-calc-card:hover::before,
+.takeaway-card:hover::before,
+.why-takeaway-box:hover::before,
+.reality-takeaway-card:hover::before,
+.reality-box:hover::before,
+.outcome-card:hover::before,
+.audience-card:hover::before,
+.process-step-card:hover::before,
+.policy-card:hover::before,
+.testimonial-card:hover::before {
+  opacity: 1;
+}
 
+/* Light Sheen Sweep Effect on Hover */
+.glow-card::after,
+.service-card::after,
+.solution-card::after,
+.case-card::after,
+.insight-card::after,
+.hero-engine-card::after,
+.questions-card::after,
+.comparison-box::after,
+.solution-box::after,
+.glass-metric-box::after,
+.counter-card::after,
+.allneurons-widget-card::after,
+.maven-service-card::after,
+.maven-pillar-card::after,
+.maven-calc-card::after,
+.takeaway-card::after,
+.why-takeaway-box::after,
+.reality-takeaway-card::after,
+.reality-box::after,
+.outcome-card::after,
+.audience-card::after,
+.process-step-card::after,
+.policy-card::after,
+.testimonial-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+}
+
+.glow-card:hover::after,
+.service-card:hover::after,
+.solution-card:hover::after,
+.case-card:hover::after,
+.insight-card:hover::after,
+.hero-engine-card:hover::after,
+.questions-card:hover::after,
+.comparison-box:hover::after,
+.solution-box:hover::after,
+.glass-metric-box:hover::after,
+.counter-card:hover::after,
+.allneurons-widget-card:hover::after,
+.maven-service-card:hover::after,
+.maven-pillar-card:hover::after,
+.maven-calc-card:hover::after,
+.takeaway-card:hover::after,
+.why-takeaway-box:hover::after,
+.reality-takeaway-card:hover::after,
+.reality-box:hover::after,
+.outcome-card:hover::after,
+.audience-card:hover::after,
+.process-step-card:hover::after,
+.policy-card:hover::after,
+.testimonial-card:hover::after {
+  opacity: 1;
+  animation: shineSweep 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shineSweep {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+
+/* Card Icon Micro-Animations on Hover */
+.service-card:hover i[data-lucide],
+.service-card:hover svg,
+.solution-card:hover i[data-lucide],
+.solution-card:hover svg,
+.case-card:hover i[data-lucide],
+.case-card:hover svg,
+.insight-card:hover i[data-lucide],
+.insight-card:hover svg,
+.maven-service-card:hover i[data-lucide],
+.maven-service-card:hover svg,
+.maven-pillar-card:hover i[data-lucide],
+.maven-pillar-card:hover svg,
+.outcome-card:hover i[data-lucide],
+.outcome-card:hover svg,
+.audience-card:hover i[data-lucide],
+.audience-card:hover svg,
+.process-step-card:hover i[data-lucide],
+.process-step-card:hover svg,
+.policy-card:hover i[data-lucide],
+.policy-card:hover svg,
+.glow-card:hover i[data-lucide],
+.glow-card:hover svg {
+  transform: translateY(-4px) scale(1.15) rotate(3deg);
+  filter: drop-shadow(0 6px 14px rgba(129, 199, 132, 0.45));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+/* Service & Card Icon Badge Pulsing Glow */
+.service-card:hover .service-icon-badge,
+.maven-service-card:hover .service-icon-badge,
+.glow-card:hover .service-icon-badge,
+.glow-card:hover .icon-box,
+.glow-card:hover .metric-icon {
+  transform: scale(1.12) rotate(-3deg);
+  background-color: var(--primary) !important;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.4), 0 0 16px rgba(129, 199, 132, 0.4) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+/* Card Heading (H3 / H4) Soft Text Glow on Hover */
+.service-card:hover h3,
+.solution-card:hover h3,
+.case-card:hover h3,
+.insight-card:hover h3,
+.maven-service-card:hover h3,
+.maven-pillar-card:hover h4,
+.audience-card:hover h4,
+.policy-card:hover h3,
+.glow-card:hover h3,
+.glow-card:hover h4 {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 16px rgba(129, 199, 132, 0.35);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Card Tags & Pills Micro-bounce on Hover */
+.solution-card:hover .sol-tag,
+.insight-card:hover .card-tag,
+.service-card:hover .service-tag,
+.glow-card:hover .sol-tag,
+.glow-card:hover .card-tag,
+.glow-card:hover .badge {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+/* Link Arrow Slide Micro-interaction */
+.service-card:hover .service-link i,
+.solution-card:hover .card-link i,
+.case-card:hover button i,
+.insight-card:hover .insight-link i,
+.maven-service-card:hover .service-link i,
+.glow-card:hover a i,
+.glow-card:hover button i {
+  transform: translateX(6px) scale(1.1);
+  color: #81C784 !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+/* Solution Filtered Card Entrance Keyframe */
+@keyframes solCardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.solution-card.filtered-in {
+  animation: solCardFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle Ambient Oscillating Float for Key Feature Cards when idle */
+@keyframes cardAmbientFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.hero-engine-card:not(:hover),
+.allneurons-widget-card:not(:hover) {
+  animation: cardAmbientFloat 6s ease-in-out infinite;
+}

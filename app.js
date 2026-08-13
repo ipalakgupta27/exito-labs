@@ -93,11 +93,18 @@ function filterSolutions(category) {
   if (selectedTab) selectedTab.classList.add('active');
 
   const cards = document.querySelectorAll('.solution-card');
+  let visibleCount = 0;
   cards.forEach(card => {
     if (category === 'all' || card.getAttribute('data-cat') === category) {
       card.style.display = 'block';
+      card.classList.remove('filtered-in');
+      void card.offsetWidth; // Trigger reflow for keyframe animation restart
+      card.style.animationDelay = `${visibleCount * 0.07}s`;
+      card.classList.add('filtered-in');
+      visibleCount++;
     } else {
       card.style.display = 'none';
+      card.classList.remove('filtered-in');
     }
   });
 }
@@ -655,7 +662,14 @@ function initScrollReveal() {
 
 // Spotlight Cursor Glow Tracker on Cards
 function initGlowSpotlight() {
-  const glowCards = document.querySelectorAll('.glow-card, .hero-engine-card, .solution-card, .case-card, .insight-card, .maven-pillar-card, .val-card');
+  const glowCards = document.querySelectorAll(
+    '.glow-card, .service-card, .solution-card, .case-card, .insight-card, .hero-engine-card, ' +
+    '.questions-card, .comparison-box, .solution-box, .glass-metric-box, .counter-card, ' +
+    '.allneurons-widget-card, .problem-card-item, .maven-service-card, .maven-pillar-card, ' +
+    '.maven-stat-card, .maven-calc-card, .takeaway-card, .why-takeaway-box, .reality-takeaway-card, ' +
+    '.reality-box, .reality-card-item, .outcome-card, .audience-card, .process-step-card, ' +
+    '.policy-card, .testimonial-card, .audit-card, .val-card'
+  );
   
   glowCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -670,22 +684,34 @@ function initGlowSpotlight() {
 
 // 3D Micro Tilt Effect on Interactive Cards
 function init3DTiltCards() {
-  const tiltCards = document.querySelectorAll('.tilt-card');
+  const tiltCards = document.querySelectorAll(
+    '.tilt-card, .service-card, .solution-card, .case-card, .insight-card, ' +
+    '.maven-service-card, .maven-pillar-card, .glass-metric-box, .questions-card, ' +
+    '.allneurons-widget-card, .process-step-card, .testimonial-card, .policy-card'
+  );
+  
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  if (isTouchDevice) return; // Allow native touch scrolling on mobile
   
   tiltCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s ease';
+    });
+
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -7;
-      const rotateY = ((x - centerX) / centerX) * 7;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
       
-      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px) scale(1.015)`;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-8px) scale(1.018)`;
     });
     
     card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
     });
   });
