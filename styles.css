@@ -3320,122 +3320,262 @@ ul {
   padding: 5.5rem 0;
 }
 
-.badge-reality {
-  background: #FCE8E6;
-  color: #E53935;
-  border: 1px solid rgba(229, 57, 53, 0.3);
+/* THE PROBLEM / REALITY SECTION STYLES */
+.reality-section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.badge-red-glow {
+  background: rgba(239, 83, 80, 0.12) !important;
+  color: #EF5350 !important;
+  border: 1px solid rgba(239, 83, 80, 0.3) !important;
+  padding: 0.4rem 1rem !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.05em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 16px rgba(239, 83, 80, 0.15) !important;
+}
+
+.badge-red-glow i,
+.badge-red-glow svg {
+  width: 14px;
+  height: 14px;
 }
 
 .reality-subheading {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+.reality-subheading em {
   color: var(--text-main);
   font-style: italic;
-  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .reality-subheading em {
+  color: #E2E8F0;
 }
 
 .reality-box {
-  background-color: #F4F6F8;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 28px;
-  padding: 3rem;
-  max-width: 820px;
-  margin: 0 auto;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(229, 57, 53, 0.2) !important;
+  border-top: 3px solid #EF5350 !important;
+  border-radius: 24px !important;
+  padding: 3rem 2.5rem !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.05) !important;
+  position: relative;
 }
 
 [data-theme="dark"] .reality-box {
-  background-color: var(--bg-card);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(20, 32, 38, 0.8) !important;
+  border-color: rgba(239, 83, 80, 0.28) !important;
+  border-top-color: #EF5350 !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4),
+              0 0 32px rgba(239, 83, 80, 0.08) !important;
 }
 
 .reality-title {
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: #1E293B;
-  margin-bottom: 2rem;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
 }
 
 [data-theme="dark"] .reality-title {
-  color: var(--text-main);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-.reality-warn-icon {
-  color: #E53935;
+.reality-warn-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(239, 83, 80, 0.12);
+  color: #EF5350;
+  border: 1px solid rgba(239, 83, 80, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reality-warn-badge i,
+.reality-warn-badge svg {
   width: 22px;
   height: 22px;
-  stroke-width: 2.5px;
-  flex-shrink: 0;
+  stroke-width: 2.2px;
+}
+
+.reality-title h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+[data-theme="dark"] .reality-title h3 {
+  color: #F8FAFC;
+}
+
+.reality-title-sub {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .reality-title-sub {
+  color: #94A3B8;
 }
 
 .reality-list-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.35rem 2.5rem;
+  gap: 1.25rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .reality-list-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
   }
 }
 
-.reality-item {
+.reality-card-item {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1E293B;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="dark"] .reality-item {
-  color: var(--text-main);
+[data-theme="dark"] .reality-card-item {
+  background: rgba(26, 40, 48, 0.6);
+  border-color: rgba(255, 255, 255, 0.07);
 }
 
-.reality-item.full-width {
+.reality-card-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(239, 83, 80, 0.4);
+  box-shadow: 0 8px 20px rgba(239, 83, 80, 0.12);
+}
+
+.reality-card-item.full-width {
   grid-column: 1 / -1;
 }
 
 .reality-icon-badge {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #FCE8E6;
-  color: #E53935;
+  background: rgba(239, 83, 80, 0.12);
+  color: #EF5350;
+  border: 1px solid rgba(239, 83, 80, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 800;
   flex-shrink: 0;
 }
 
+.reality-icon-badge i,
+.reality-icon-badge svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.5px;
+}
+
+.reality-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.reality-card-content strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .reality-card-content strong {
+  color: #F1F5F9;
+}
+
+.reality-card-content span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .reality-card-content span {
+  color: #94A3B8;
+}
+
 .reality-takeaway-card {
-  background-color: #28732C;
-  border-radius: 24px;
-  padding: 2.25rem 2rem;
+  background: linear-gradient(135deg, rgba(27, 94, 32, 0.95) 0%, rgba(12, 36, 18, 0.98) 100%) !important;
+  border: 1px solid rgba(129, 199, 132, 0.35) !important;
+  border-radius: 24px !important;
+  padding: 2.25rem 2.5rem !important;
   text-align: center;
-  max-width: 820px;
-  margin: 2.5rem auto 0 auto;
-  box-shadow: 0 8px 24px rgba(40, 115, 44, 0.25);
+  max-width: 860px !important;
+  margin: 2.25rem auto 0 auto !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 24px rgba(46, 125, 50, 0.2) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.takeaway-badge {
+  background: rgba(129, 199, 132, 0.15);
+  color: #81C784;
+  border: 1px solid rgba(129, 199, 132, 0.3);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.takeaway-badge i,
+.takeaway-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.takeaway-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .takeaway-line1 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  color: #FFFFFF;
-  margin-bottom: 0.4rem;
+  color: rgba(240, 253, 244, 0.85);
 }
 
 .takeaway-line2 {
-  font-size: 1.45rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  color: #A5D6A7;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 12px rgba(129, 199, 132, 0.4);
 }
 
 /* ==========================================================================
@@ -4801,6 +4941,146 @@ textarea:focus {
   width: 16px;
   height: 16px;
   color: #81C784;
+}
+
+/* ==========================================================================
+   PRIVACY POLICY PAGE STYLES
+   ========================================================================== */
+.policy-section {
+  padding: 5rem 0 6rem 0;
+}
+
+.policy-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.policy-header h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.policy-header p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.policy-card {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--neutral-light);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="dark"] .policy-card {
+  background: rgba(24, 36, 44, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
+}
+
+.policy-block {
+  margin-bottom: 2.75rem;
+}
+
+.policy-block:last-child {
+  margin-bottom: 0;
+}
+
+.policy-block h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.policy-block h2 i,
+.policy-block h2 svg {
+  color: var(--primary);
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2px;
+}
+
+[data-theme="dark"] .policy-block h2 i,
+[data-theme="dark"] .policy-block h2 svg {
+  color: var(--tertiary);
+}
+
+.policy-block p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .policy-block p {
+  color: #CBD5E1;
+}
+
+.policy-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.policy-block li {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-theme="dark"] .policy-block li {
+  color: #CBD5E1;
+}
+
+.policy-block li::before {
+  content: '•';
+  color: var(--primary);
+  font-size: 1.35rem;
+  position: absolute;
+  left: 0.5rem;
+  top: -0.15rem;
+}
+
+[data-theme="dark"] .policy-block li::before {
+  color: var(--tertiary);
+}
+
+.policy-contact-box {
+  background: linear-gradient(135deg, rgba(46, 125, 50, 0.08) 0%, rgba(27, 94, 32, 0.04) 100%);
+  border: 1px solid rgba(46, 125, 50, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  margin-top: 1.5rem;
+}
+
+[data-theme="dark"] .policy-contact-box {
+  background: linear-gradient(135deg, rgba(46, 125, 50, 0.2) 0%, rgba(16, 36, 27, 0.4) 100%);
+  border-color: rgba(129, 199, 132, 0.3);
+}
+
+@media (max-width: 768px) {
+  .policy-card {
+    padding: 2rem 1.5rem;
+  }
 }
 
 
