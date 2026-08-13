@@ -8,7 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // Theme Toggle (Dark / Light - Default to Dark)
+  // Theme Toggle disabled - force Dark Mode for now
+  document.documentElement.setAttribute('data-theme', 'dark');
+
+  /* Light mode disabled for now
   const savedTheme = localStorage.getItem('theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
@@ -33,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  */
 
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
