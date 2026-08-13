@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -8,11 +8,16 @@
     <meta name="description"
         content="We help ambitious startups and growth-stage businesses build scalable revenue engines through GTM strategy, positioning, product marketing and AI growth systems.">
     <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
+    <canvas id="global-particle-canvas"></canvas>
 
     <!-- FLOATING NAVBAR HEADER -->
     <header class="header-wrapper">
@@ -39,7 +44,7 @@
             <!-- Actions -->
             <div class="header-actions">
                 <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
-                    <i data-lucide="moon" id="theme-icon"></i>
+                    <i data-lucide="sun" id="theme-icon"></i>
                 </button>
                 <button class="btn btn-primary btn-sm nav-cta-btn" onclick="openBookingModal()" title="Book Strategy Call">
                     <i data-lucide="calendar"></i> <span class="nav-cta-text">Book Strategy Call</span>
@@ -55,12 +60,17 @@
     <section class="hero-section" id="home">
         <div class="container">
             <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="hero-subtag">
-                        <i data-lucide="sparkles"></i> GTM • Brand • Growth • AI
+                <div class="hero-content reveal-on-scroll reveal-fade-up">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <div class="hero-subtag">
+                            <i data-lucide="sparkles"></i> GTM • Brand • Growth • AI
+                        </div>
+                        <div class="tech-mono-badge">
+                            <span class="pulse-dot"></span> REVENUE ENGINE // ACTIVE
+                        </div>
                     </div>
                     <h1 class="hero-title">
-                        Build a Business that <span class="highlight">doesn't depend on Luck.</span>
+                        Build a Business that <span class="highlight text-shimmer">doesn't depend on Luck.</span>
                     </h1>
                     <p class="hero-desc">
                         We help ambitious startups and growth-stage businesses build scalable revenue engines through
@@ -68,21 +78,21 @@
                     </p>
 
                     <div class="hero-bullets">
-                        <div class="hero-bullet-item">
+                        <div class="hero-bullet-item reveal-on-scroll reveal-fade-up stagger-1">
                             <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
                             <span>No vanity metrics</span>
                         </div>
-                        <div class="hero-bullet-item">
+                        <div class="hero-bullet-item reveal-on-scroll reveal-fade-up stagger-2">
                             <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
                             <span>No random tactics</span>
                         </div>
-                        <div class="hero-bullet-item">
+                        <div class="hero-bullet-item reveal-on-scroll reveal-fade-up stagger-3">
                             <div class="hero-bullet-icon"><i data-lucide="check"></i></div>
                             <span>Just sustainable growth</span>
                         </div>
                     </div>
 
-                    <div class="hero-ctas">
+                    <div class="hero-ctas reveal-on-scroll reveal-fade-up stagger-4">
                         <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
                             <i data-lucide="calendar"></i> Book a Growth Strategy Call
                         </button>
@@ -93,8 +103,8 @@
                 </div>
 
                 <!-- HERO INTERACTIVE DIAGRAM -->
-                <div class="hero-visual-container">
-                    <div class="hero-engine-card">
+                <div class="hero-visual-container reveal-on-scroll reveal-scale-up stagger-2">
+                    <div class="hero-engine-card glow-card tilt-card">
                         <div class="engine-header">
                             <div class="engine-title">
                                 <i data-lucide="cpu" style="color: var(--primary);"></i> Revenue Engine Architecture
@@ -107,7 +117,7 @@
                         <!-- REVENUE CHIP BADGE -->
                         <div class="revenue-chip">
                             <i data-lucide="trending-up"></i>
-                            <span><strong class="revenue-chip-highlight">$14M+ Client Revenue Scaled</strong> — Here is how we did it:</span>
+                            <span><strong class="revenue-chip-highlight" data-target="$14M+">$14M+</strong> Client Revenue Scaled — Here is how we did it:</span>
                         </div>
 
                         <div class="engine-nodes">
@@ -151,7 +161,7 @@
     </section>
 
     <!-- TRUST SECTION / LOGO MARQUEE -->
-    <section class="trust-section">
+    <section class="trust-section reveal-on-scroll reveal-fade-up">
         <div class="container">
             <div class="trust-header" style="text-align: center;">
                 <div class="trust-title" style="text-align: center;">Trusted by founders, startups & educators building globally.</div>
@@ -161,21 +171,21 @@
             <div class="logo-marquee-container">
                 <div class="logo-marquee-track">
                     <!-- Repeat logos for infinite marquee effect -->
+                    <div class="logo-item brand-cwfunding" title="CW Funding"><img src="cwfunding-logo.png" alt="CW Funding" class="logo-img"></div>
+                    <div class="logo-item brand-snackwise" title="Snackwise"><img src="snackwise-logo.png" alt="Snackwise" class="logo-img"></div>
+                    <div class="logo-item brand-msa" title="Merchant Service Advisor"><img src="msa-logo.jpg" alt="Merchant Service Advisor" class="logo-img"></div>
                     <div class="logo-item brand-teatrove" title="The Tea Trove"><img src="teatrove-logo.png" alt="The Tea Trove" class="logo-img"></div>
                     <div class="logo-item brand-zerotaxdue" title="Zero Tax Due"><img src="zerotaxdue-logo.svg" alt="Zero Tax Due" class="logo-img"></div>
                     <div class="logo-item brand-drdrip" title="Dr. Drips IV"><img src="drdrip2.png" alt="Dr. Drips IV" class="logo-img"></div>
                     <div class="logo-item brand-fertility" title="Fertility Center of Orlando"><img src="fertility-logo.webp" alt="Fertility Center of Orlando" class="logo-img"></div>
-                    <div class="logo-item brand-cwfunding" title="CW Funding"><img src="cwfunding-logo.png" alt="CW Funding" class="logo-img"></div>
-                    <div class="logo-item brand-snackwise" title="Snackwise"><img src="snackwise-logo.png" alt="Snackwise" class="logo-img"></div>
-                    <div class="logo-item brand-msa" title="Merchant Service Advisor"><img src="msa-logo.jpg" alt="Merchant Service Advisor" class="logo-img"></div>
                     <!-- Duplicate for seamless looping -->
+                    <div class="logo-item brand-cwfunding" title="CW Funding"><img src="cwfunding-logo.png" alt="CW Funding" class="logo-img"></div>
+                    <div class="logo-item brand-snackwise" title="Snackwise"><img src="snackwise-logo.png" alt="Snackwise" class="logo-img"></div>
+                    <div class="logo-item brand-msa" title="Merchant Service Advisor"><img src="msa-logo.jpg" alt="Merchant Service Advisor" class="logo-img"></div>
                     <div class="logo-item brand-teatrove" title="The Tea Trove"><img src="teatrove-logo.png" alt="The Tea Trove" class="logo-img"></div>
                     <div class="logo-item brand-zerotaxdue" title="Zero Tax Due"><img src="zerotaxdue-logo.svg" alt="Zero Tax Due" class="logo-img"></div>
                     <div class="logo-item brand-drdrip" title="Dr. Drips IV"><img src="drdrip2.png" alt="Dr. Drips IV" class="logo-img"></div>
                     <div class="logo-item brand-fertility" title="Fertility Center of Orlando"><img src="fertility-logo.webp" alt="Fertility Center of Orlando" class="logo-img"></div>
-                    <div class="logo-item brand-cwfunding" title="CW Funding"><img src="cwfunding-logo.png" alt="CW Funding" class="logo-img"></div>
-                    <div class="logo-item brand-snackwise" title="Snackwise"><img src="snackwise-logo.png" alt="Snackwise" class="logo-img"></div>
-                    <div class="logo-item brand-msa" title="Merchant Service Advisor"><img src="msa-logo.jpg" alt="Merchant Service Advisor" class="logo-img"></div>
                 </div>
             </div>
         </div>
@@ -185,37 +195,37 @@
     <section class="who-section section-padding" id="about">
         <div class="container">
             <div class="who-grid">
-                <div class="who-left">
+                <div class="who-left reveal-on-scroll reveal-fade-up">
                     <span class="badge badge-green">WHO WE ARE</span>
                     <h2 class="who-title">
-                        Growth isn't a marketing problem.<br><span class="highlight-green">It's a business problem.</span>
+                        Growth isn't a marketing problem.<br><span class="highlight-green highlight">It's a business problem.</span>
                     </h2>
                     <p class="who-desc">
                         Most companies don't fail because they lack effort. They fail because their fundamental growth architecture contains hidden leaks that waste capital and time.
                     </p>
 
                     <div class="problem-card-list">
-                        <div class="problem-item">
+                        <div class="problem-item reveal-on-scroll reveal-fade-up stagger-1">
                             <span class="problem-icon-badge">✕</span>
                             <div class="problem-text">Their positioning isn't clear to their core audience.</div>
                         </div>
-                        <div class="problem-item">
+                        <div class="problem-item reveal-on-scroll reveal-fade-up stagger-2">
                             <span class="problem-icon-badge">✕</span>
                             <div class="problem-text">Their GTM strategy isn't defined or validated.</div>
                         </div>
-                        <div class="problem-item">
+                        <div class="problem-item reveal-on-scroll reveal-fade-up stagger-3">
                             <span class="problem-icon-badge">✕</span>
                             <div class="problem-text">Their customer journey leaks revenue at activation and retention.</div>
                         </div>
-                        <div class="problem-item">
+                        <div class="problem-item reveal-on-scroll reveal-fade-up stagger-4">
                             <span class="problem-icon-badge">✕</span>
                             <div class="problem-text">Their marketing, sales and product teams aren't aligned.</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="who-right">
-                    <div class="solution-box">
+                <div class="who-right reveal-on-scroll reveal-scale-up stagger-2">
+                    <div class="solution-box glow-card tilt-card">
                         <h3>We don't just market businesses.<br>We help build businesses that scale.</h3>
                         <p>
                             At Exito Labs, by combining strategy, execution and AI, we help founders create predictable systems for acquiring customers, increasing revenue and expanding into new markets.
@@ -239,7 +249,7 @@
     <!-- OUR SERVICES SECTION -->
     <section class="services-section section-padding" id="services">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
                 <span class="badge badge-green">OUR SERVICES</span>
                 <h2>What We Do</h2>
                 <p>Comprehensive strategy and execution services to build your predictable revenue engine.</p>
@@ -247,59 +257,89 @@
 
             <div class="services-grid">
                 <!-- Service 1 -->
-                <div class="service-card" onclick="openServiceModal('gtm')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="rocket"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1" onclick="openServiceModal('gtm')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> POSITIONING • ICP MAPPING
                     </div>
-                    <h3>Go-to-Market Strategy</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="rocket"></i>
+                        </div>
+                        <h3>Go-to-Market Strategy</h3>
+                    </div>
                     <p>Launch products with confidence through market research, positioning, ICP definition, pricing
                         strategy and GTM execution.</p>
                 </div>
 
                 <!-- Service 2 -->
-                <div class="service-card" onclick="openServiceModal('revenue')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="trending-up"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2" onclick="openServiceModal('revenue')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> CONVERSION • RETENTION
                     </div>
-                    <h3>Building Revenue Engines</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <h3>Building Revenue Engines</h3>
+                    </div>
                     <p>Design repeatable growth systems across acquisition, activation, retention and revenue
                         optimization.</p>
                 </div>
 
                 <!-- Service 3 -->
-                <div class="service-card" onclick="openServiceModal('brand')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="sparkles"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3" onclick="openServiceModal('brand')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> BRAND • CATEGORY LEADERSHIP
                     </div>
-                    <h3>Brand Strategy & Positioning</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h3>Brand Strategy & Positioning</h3>
+                    </div>
                     <p>Create a brand customers remember — not because it's louder, but because it's clearer.</p>
                 </div>
 
                 <!-- Service 4 -->
-                <div class="service-card" onclick="openServiceModal('product-marketing')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="message-square"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-4" onclick="openServiceModal('product-marketing')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> MESSAGING • PRODUCT ADOPTION
                     </div>
-                    <h3>Product Marketing</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="message-square"></i>
+                        </div>
+                        <h3>Product Marketing</h3>
+                    </div>
                     <p>Turn product capabilities into messaging customers understand, trust and buy.</p>
                 </div>
 
                 <!-- Service 5 -->
-                <div class="service-card" onclick="openServiceModal('ai-growth')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="bot"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-5" onclick="openServiceModal('ai-growth')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> AUTOMATION • AI WORKFLOWS
                     </div>
-                    <h3>AI Growth Systems</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <h3>AI Growth Systems</h3>
+                    </div>
                     <p>Leverage AI to automate marketing, sales, operations and customer engagement without adding
                         complexity.</p>
                 </div>
 
                 <!-- Service 6 -->
-                <div class="service-card" onclick="openServiceModal('cmo')">
-                    <div class="service-icon-badge">
-                        <i data-lucide="users"></i>
+                <div class="service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-6" onclick="openServiceModal('cmo')">
+                    <div class="service-header-label">
+                        <span class="pulse-dot"></span> FRACTIONAL LEADERSHIP • ALIGNMENT
                     </div>
-                    <h3>Fractional Growth Leadership</h3>
+                    <div class="service-title-row">
+                        <div class="service-icon-badge">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <h3>Fractional Growth Leadership</h3>
+                    </div>
                     <p>Strategic growth leadership without a full-time hire — we become an extension of your leadership
                         team.</p>
                 </div>
@@ -307,60 +347,329 @@
         </div>
     </section>
 
+    <!-- PROVEN METRICS & IMPACT SECTION (Dedicated Standalone Section) -->
+    <section class="impact-metrics-section section-padding" id="impact-metrics">
+        <div class="container">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
+                <span class="badge badge-green">PROVEN METRICS</span>
+                <h2>Target Performance & Growth Impact</h2>
+                <p>Data-driven benchmark results achieved across positioning, revenue engines, demand lift and AI automation.</p>
+            </div>
+
+            <div class="impact-metrics-grid">
+                <!-- Metric 1: GTM Pipeline Growth -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> GO-TO-MARKET IMPACT
+                    </div>
+                    <div class="glass-metric-sub">PIPELINE GROWTH TARGET</div>
+                    <div class="glass-metric-value" data-target="3.8x">3.8x</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">1.0x</div>
+                            <div class="widget-desc">Pipeline Rate</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">3.8x</div>
+                            <div class="widget-desc">Pipeline Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 2: Revenue Engine Conversion -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> REVENUE ENGINE LIFT
+                    </div>
+                    <div class="glass-metric-sub">FUNNEL EFFICIENCY TARGET</div>
+                    <div class="glass-metric-value" data-target="95%">95%</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">32%</div>
+                            <div class="widget-desc">Conversion Rate</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">95%</div>
+                            <div class="widget-desc">Target Reached</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 3: Qualified Demand Lift -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> BRAND & POSITIONING
+                    </div>
+                    <div class="glass-metric-sub">QUALIFIED DEMAND LIFT</div>
+                    <div class="glass-metric-value" data-target="+280%">+280%</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">25%</div>
+                            <div class="widget-desc">Organic Share</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">+280%</div>
+                            <div class="widget-desc">Qualified Leads</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 4: Product Marketing Speed -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-4">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> PRODUCT MARKETING
+                    </div>
+                    <div class="glass-metric-sub">LAUNCH CYCLE SPEED</div>
+                    <div class="glass-metric-value" data-target="45%">45%</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">8 Mo</div>
+                            <div class="widget-desc">Launch Cycle</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">4.5 Mo</div>
+                            <div class="widget-desc">Faster GTM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 5: AI Workflows Automation -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-5">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> AI GROWTH SYSTEMS
+                    </div>
+                    <div class="glass-metric-sub">WORKFLOW AUTOMATION</div>
+                    <div class="glass-metric-value" data-target="65%">65%</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">12%</div>
+                            <div class="widget-desc">Manual Ops</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">65%</div>
+                            <div class="widget-desc">Automated Ops</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 6: Fractional Leadership Alignment -->
+                <div class="glass-metric-box glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-6">
+                    <div class="metric-card-header">
+                        <span class="pulse-dot"></span> GROWTH LEADERSHIP
+                    </div>
+                    <div class="glass-metric-sub">EXECUTIVE ALIGNMENT</div>
+                    <div class="glass-metric-value" data-target="100%">100%</div>
+
+                    <div class="metric-comparison-row">
+                        <div class="before-widget">
+                            <div class="widget-label">Before</div>
+                            <div class="widget-val">Siloed</div>
+                            <div class="widget-desc">Marketing</div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="after-widget">
+                            <div class="widget-label">After</div>
+                            <div class="widget-val">Unified</div>
+                            <div class="widget-desc">Growth Engine</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    INTERACTIVE OPPORTUNITY & GROWTH EXPLORER (AllNeurons.ai Style) [COMMENTED OUT]
+    <section class="explorer-section section-padding" id="growth-explorer">
+        <div class="container">
+            <div class="explorer-grid">
+                <div class="explorer-visual reveal-on-scroll reveal-scale-up">
+                    <div class="allneurons-widget-card glow-card tilt-card">
+                        <div class="widget-top-header">
+                            <div class="widget-header-title">
+                                <span class="pulse-dot"></span> REVENUE OPPORTUNITY • DISCOVERY
+                            </div>
+                            <div class="widget-badge-count" id="explorer-badge-count">
+                                52 OPPORTUNITIES
+                            </div>
+                        </div>
+
+                        <div class="widget-main-metric">
+                            <div class="widget-giant-val" id="explorer-giant-val" data-target="$14.2M">$14.2M</div>
+                            <div class="widget-metric-label" id="explorer-metric-label">IDENTIFIED ANNUAL SAVINGS & GROWTH</div>
+                            
+                            <div class="widget-roi-chip" id="explorer-roi-chip">
+                                <i data-lucide="zap"></i> <span id="explorer-roi-text">6 MONTH ROI READY</span>
+                            </div>
+                        </div>
+
+                        <div class="widget-progress-bars" id="explorer-bars-container">
+                            <div class="widget-bar-item">
+                                <div class="bar-info">
+                                    <span class="bar-label" id="bar-label-1">Enterprise Contract Positioning</span>
+                                    <span class="bar-val" id="bar-val-1">$4.8M</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" id="bar-fill-1" style="width: 88%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="widget-bar-item">
+                                <div class="bar-info">
+                                    <span class="bar-label" id="bar-label-2">AI Lead & Sales Automation</span>
+                                    <span class="bar-val" id="bar-val-2">$3.6M</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" id="bar-fill-2" style="width: 72%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="widget-bar-item">
+                                <div class="bar-info">
+                                    <span class="bar-label" id="bar-label-3">Activation & Conversion Optimization</span>
+                                    <span class="bar-val" id="bar-val-3">$3.2M</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" id="bar-fill-3" style="width: 60%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="widget-bar-item">
+                                <div class="bar-info">
+                                    <span class="bar-label" id="bar-label-4">Retention & Expansion Loops</span>
+                                    <span class="bar-val" id="bar-val-4">$2.6M</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" id="bar-fill-4" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explorer-content reveal-on-scroll reveal-fade-up stagger-2">
+                    <div class="tech-mono-badge" style="margin-bottom: 1rem;">
+                        <span class="pulse-dot"></span> AUTONOMOUS INTELLIGENCE // DEPLOYED
+                    </div>
+                    <h2 class="explorer-title">
+                        <span class="text-shimmer">Scale What Works.</span><br>Improve What Doesn't.
+                    </h2>
+                    <p class="explorer-desc">
+                        Our growth engines continuously track performance metrics across channels, identifying high-impact levers, automating operations, and eliminating revenue bottlenecks.
+                    </p>
+
+                    <div class="interactive-pill-group">
+                        <button class="interactive-pill active" onclick="selectExplorerTab(this, 'ai-growth')">
+                            <i data-lucide="bot"></i> AI Growth & Automation
+                        </button>
+                        <button class="interactive-pill" onclick="selectExplorerTab(this, 'gtm-pipeline')">
+                            <i data-lucide="trending-up"></i> GTM Pipeline Scaling
+                        </button>
+                        <button class="interactive-pill" onclick="selectExplorerTab(this, 'funnel-leakage')">
+                            <i data-lucide="shield-alert"></i> Funnel Leakage Recovery
+                        </button>
+                        <button class="interactive-pill" onclick="selectExplorerTab(this, 'cac-reduction')">
+                            <i data-lucide="target"></i> CAC & Conversion Lift
+                        </button>
+                        <button class="interactive-pill" onclick="selectExplorerTab(this, 'ltv-retention')">
+                            <i data-lucide="repeat"></i> Retention & LTV Expansion
+                        </button>
+                        <button class="interactive-pill" onclick="selectExplorerTab(this, 'maven-cohorts')">
+                            <i data-lucide="award"></i> Cohort Enrollment Growth
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+
     <!-- WHY EXITO LABS SECTION -->
     <section class="why-section section-padding">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
                 <span class="badge badge-green">WHY EXITO LABS</span>
                 <h2>Why businesses choose Exito Labs</h2>
                 <p>Because growth isn't built by running more ads. It's built by asking better questions.</p>
             </div>
 
             <div class="why-grid">
-                <div class="questions-card">
-                    <h3>The 5 Questions We Ask First:</h3>
-                    <div class="question-list">
-                        <div class="question-item">
-                            <div class="check-icon"><i data-lucide="check"></i></div>
-                            <span>Who is your ideal customer?</span>
-                        </div>
-                        <div class="question-item">
-                            <div class="check-icon"><i data-lucide="check"></i></div>
-                            <span>Why should they choose you over alternatives?</span>
-                        </div>
-                        <div class="question-item">
-                            <div class="check-icon"><i data-lucide="check"></i></div>
-                            <span>Where is revenue currently leaking in your funnel?</span>
-                        </div>
-                        <div class="question-item">
-                            <div class="check-icon"><i data-lucide="check"></i></div>
-                            <span>Which channel actually deserves your investment?</span>
-                        </div>
-                        <div class="question-item">
-                            <div class="check-icon"><i data-lucide="check"></i></div>
-                            <span>What's preventing you from scaling efficiently?</span>
+                <!-- LEFT CARD: THE 5 QUESTIONS -->
+                <div class="questions-card glow-card tilt-card reveal-on-scroll reveal-slide-right">
+                    <div>
+                        <span class="badge badge-green" style="margin-bottom: 1rem;">DIAGNOSTIC FRAMEWORK</span>
+                        <h3>The 5 Questions We Ask First</h3>
+                        <p style="margin-bottom: 1.25rem;">Before scaling ad spend, we identify the core architectural growth bottlenecks.</p>
+                        
+                        <div class="question-list">
+                            <div class="question-item">
+                                <div class="check-icon"><i data-lucide="check"></i></div>
+                                <span>Who is your ideal customer?</span>
+                            </div>
+                            <div class="question-item">
+                                <div class="check-icon"><i data-lucide="check"></i></div>
+                                <span>Why should they choose you over alternatives?</span>
+                            </div>
+                            <div class="question-item">
+                                <div class="check-icon"><i data-lucide="check"></i></div>
+                                <span>Where is revenue currently leaking in your funnel?</span>
+                            </div>
+                            <div class="question-item">
+                                <div class="check-icon"><i data-lucide="check"></i></div>
+                                <span>Which channel actually deserves your investment?</span>
+                            </div>
+                            <div class="question-item">
+                                <div class="check-icon"><i data-lucide="check"></i></div>
+                                <span>What's preventing you from scaling efficiently?</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="comparison-box">
-                    <div class="comp-header">
-                        <span class="comp-pill">DIFFERENCE IN APPROACH</span>
+                <!-- RIGHT CARD: COMPARISON MATRIX -->
+                <div class="comparison-box glow-card tilt-card reveal-on-scroll reveal-slide-left">
+                    <div>
+                        <span class="badge badge-green" style="margin-bottom: 1rem;">DIFFERENCE IN APPROACH</span>
                         <h3>Root Problem Solving vs Random Tactics</h3>
-                    </div>
-                    <div class="comp-list">
-                        <div class="comp-row">
-                            <div class="comp-bad">❌ Traditional Agencies: Focus on impressions & vanity metric reports
+                        <p style="margin-bottom: 1.25rem;">How our integrated revenue engine compares to traditional agency tactics.</p>
+                        
+                        <div class="comp-list">
+                            <div class="comp-item">
+                                <div class="comp-bad-line"><i data-lucide="x"></i> <span>Traditional Agencies: Focus on impressions & vanity metrics</span></div>
+                                <div class="comp-good-line"><i data-lucide="check"></i> <span>Exito Labs: Focus on pipeline conversion & revenue scaling</span></div>
                             </div>
-                            <div class="comp-good">✅ Exito Labs: Focus on pipeline conversion & revenue scaling</div>
-                        </div>
-                        <div class="comp-row">
-                            <div class="comp-bad">❌ Run more ad spend blindly</div>
-                            <div class="comp-good">✅ Fix messaging & customer activation first</div>
-                        </div>
-                        <div class="comp-row">
-                            <div class="comp-bad">❌ Disconnected campaign execution</div>
-                            <div class="comp-good">✅ Integrated AI & GTM growth engine</div>
+                            <div class="comp-item">
+                                <div class="comp-bad-line"><i data-lucide="x"></i> <span>Run more ad spend blindly</span></div>
+                                <div class="comp-good-line"><i data-lucide="check"></i> <span>Fix messaging & customer activation first</span></div>
+                            </div>
+                            <div class="comp-item">
+                                <div class="comp-bad-line"><i data-lucide="x"></i> <span>Generic strategies for every business</span></div>
+                                <div class="comp-good-line"><i data-lucide="check"></i> <span>Custom GTM built around your market</span></div>
+                            </div>
+                            <div class="comp-item">
+                                <div class="comp-bad-line"><i data-lucide="x"></i> <span>Disconnected campaign execution</span></div>
+                                <div class="comp-good-line"><i data-lucide="check"></i> <span>Integrated AI & GTM growth engine</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -371,7 +680,7 @@
     <!-- WHO WE WORK WITH (SOLUTIONS) -->
     <section class="solutions-section section-padding" id="solutions">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
                 <span class="badge badge-green">WHO WE WORK WITH</span>
                 <h2>Built for ambitious businesses.</h2>
                 <p>Tailored Go-to-Market models engineered for specific business models and growth stages.</p>
@@ -379,7 +688,7 @@
 
             <div class="solutions-grid" id="solutions-grid">
                 <!-- Solution 1 -->
-                <div class="solution-card" data-cat="ai">
+                <div class="solution-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1" data-cat="ai">
                     <span class="sol-tag">AI & PRODUCT COMPANIES</span>
                     <h3>AI & Product Companies</h3>
                     <p>Commercialize innovation through strong GTM positioning, technical product marketing, and
@@ -387,7 +696,7 @@
                 </div>
 
                 <!-- Solution 2 -->
-                <div class="solution-card" data-cat="saas">
+                <div class="solution-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2" data-cat="saas">
                     <span class="sol-tag">SAAS STARTUPS</span>
                     <h3>SaaS Startups</h3>
                     <p>Build predictable pipelines, category positioning and scalable self-serve and sales-led growth
@@ -395,7 +704,7 @@
                 </div>
 
                 <!-- Solution 3 -->
-                <div class="solution-card" data-cat="maven">
+                <div class="solution-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3" data-cat="maven">
                     <span class="sol-tag">EDUCATION & CREATORS</span>
                     <h3>Cohort Creators & Maven Instructors</h3>
                     <p>Fill cohorts, build enduring authority and create long-term scalable education businesses.</p>
@@ -405,7 +714,7 @@
                 </div>
 
                 <!-- Solution 4 -->
-                <div class="solution-card" data-cat="startups">
+                <div class="solution-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-4" data-cat="startups">
                     <span class="sol-tag">GROWTH STAGE</span>
                     <h3>Growth-Stage Companies</h3>
                     <p>Break through growth plateaus with structured GTM frameworks and cross-functional revenue
@@ -418,35 +727,35 @@
     <!-- OUR APPROACH SECTION -->
     <section class="approach-section section-padding">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
                 <span class="badge badge-green">OUR APPROACH</span>
                 <h2>How We Work</h2>
                 <p>A systematic 4-phase framework to build and scale your revenue engine.</p>
             </div>
 
             <div class="approach-timeline">
-                <div class="approach-step">
+                <div class="approach-step reveal-on-scroll reveal-fade-up stagger-1">
                     <div class="step-num">01</div>
                     <h3>Discover</h3>
                     <p>Understand your market, customers, business goals and current growth bottlenecks through deep
                         audits.</p>
                 </div>
 
-                <div class="approach-step">
+                <div class="approach-step reveal-on-scroll reveal-fade-up stagger-2">
                     <div class="step-num">02</div>
                     <h3>Strategize</h3>
                     <p>Create a clear roadmap covering GTM, positioning, customer acquisition channels and revenue
                         growth.</p>
                 </div>
 
-                <div class="approach-step">
+                <div class="approach-step reveal-on-scroll reveal-fade-up stagger-3">
                     <div class="step-num">03</div>
                     <h3>Execute</h3>
                     <p>Turn strategy into execution with measurable initiatives, rapid experimentation, and AI
                         automation.</p>
                 </div>
 
-                <div class="approach-step">
+                <div class="approach-step reveal-on-scroll reveal-fade-up stagger-4">
                     <div class="step-num">04</div>
                     <h3>Scale</h3>
                     <p>Build systems, processes and internal capabilities that continue delivering predictable results
@@ -456,91 +765,12 @@
         </div>
     </section>
 
-    <!-- RESULTS SECTION -->
-    <section class="results-section section-padding">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge badge-green">RESULTS SECTION</span>
-                <h2>Outcomes Over Outputs.</h2>
-                <p>Our work is evaluated strictly by business impact and sustainable revenue growth.</p>
-            </div>
 
-            <div class="results-board">
-                <div class="result-column result-bad">
-                    <h3>Our work isn't measured by:</h3>
-                    <div class="result-list">
-                        <div class="result-item">
-                            <div class="result-icon-bad"><i data-lucide="x"></i></div>
-                            <span>Number of campaigns</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-bad"><i data-lucide="x"></i></div>
-                            <span>Social media posts</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-bad"><i data-lucide="x"></i></div>
-                            <span>Impressions</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-bad"><i data-lucide="x"></i></div>
-                            <span>Vanity metrics</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="result-column result-good">
-                    <h3>It's measured by:</h3>
-                    <div class="result-list">
-                        <div class="result-item">
-                            <div class="result-icon-good"><i data-lucide="check"></i></div>
-                            <span>Better positioning</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-good"><i data-lucide="check"></i></div>
-                            <span>Faster GTM execution</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-good"><i data-lucide="check"></i></div>
-                            <span>Stronger customer acquisition</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-good"><i data-lucide="check"></i></div>
-                            <span>Higher conversion</span>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-icon-good"><i data-lucide="check"></i></div>
-                            <span>Sustainable revenue growth</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COUNTERS -->
-            <div class="metrics-counter-grid">
-                <div class="counter-card">
-                    <div class="counter-value">3.4x</div>
-                    <div class="counter-label">Average Pipeline Increase</div>
-                </div>
-                <div class="counter-card">
-                    <div class="counter-value">45%</div>
-                    <div class="counter-label">Faster Time to Market</div>
-                </div>
-                <div class="counter-card">
-                    <div class="counter-value">+120%</div>
-                    <div class="counter-label">Conversion Rate Lift</div>
-                </div>
-                <div class="counter-card">
-                    <div class="counter-value">$14M+</div>
-                    <div class="counter-label">Client Revenue Scaled</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- CASE STUDIES SECTION -->
     <section class="cases-section section-padding" id="cases">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal-on-scroll reveal-fade-up">
                 <span class="badge badge-green">CASE STUDIES</span>
                 <h2>Real Businesses. Real Growth.</h2>
                 <p>Explore how we've helped businesses strengthen their brand, improve GTM execution and accelerate
@@ -549,7 +779,7 @@
 
             <div class="cases-grid">
                 <!-- Case 1 -->
-                <div class="case-card">
+                <div class="case-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1">
                     <div>
                         <div class="case-meta">
                             <span class="case-client">SynthAI (USA)</span>
@@ -565,7 +795,7 @@
                 </div>
 
                 <!-- Case 2 -->
-                <div class="case-card">
+                <div class="case-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2">
                     <div>
                         <div class="case-meta">
                             <span class="case-client">CloudScale (India)</span>
@@ -581,7 +811,7 @@
                 </div>
 
                 <!-- Case 3 -->
-                <div class="case-card">
+                <div class="case-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3">
                     <div>
                         <div class="case-meta">
                             <span class="case-client">Maven Instructors (Global)</span>
@@ -749,36 +979,36 @@
             </div>
 
             <div class="services-grid">
-                <div class="service-card" onclick="openInsightModal('gtm-playbook')">
+                <div class="insight-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1" onclick="openInsightModal('gtm-playbook')">
                     <div>
-                        <span class="sol-tag">GUIDE</span>
+                        <span class="badge badge-green insight-tag">GUIDE</span>
                         <h3>The 2026 GTM Playbook for AI Startups</h3>
                         <p>How to transition from technical demo hype to repeatable enterprise contract revenue.</p>
                     </div>
                     <div class="service-footer">
-                        <span class="service-link">Read Playbook <i data-lucide="arrow-right"></i></span>
+                        <span class="service-link insight-link">Read Playbook <i data-lucide="arrow-right"></i></span>
                     </div>
                 </div>
 
-                <div class="service-card" onclick="openInsightModal('funnel-leak')">
+                <div class="insight-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2" onclick="openInsightModal('funnel-leak')">
                     <div>
-                        <span class="sol-tag">FRAMEWORK</span>
+                        <span class="badge badge-green insight-tag">FRAMEWORK</span>
                         <h3>Diagnosing Customer Journey Leaks</h3>
                         <p>A step-by-step framework to identify where prospective buyers drop off in SaaS funnels.</p>
                     </div>
                     <div class="service-footer">
-                        <span class="service-link">Read Framework <i data-lucide="arrow-right"></i></span>
+                        <span class="service-link insight-link">Read Framework <i data-lucide="arrow-right"></i></span>
                     </div>
                 </div>
 
-                <div class="service-card" onclick="openInsightModal('ai-ops')">
+                <div class="insight-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3" onclick="openInsightModal('ai-ops')">
                     <div>
-                        <span class="sol-tag">AI SYSTEMS</span>
+                        <span class="badge badge-green insight-tag">AI SYSTEMS</span>
                         <h3>Automating Outbound & Marketing with AI</h3>
                         <p>How top founders save 20+ hours per week using structured AI workflows.</p>
                     </div>
                     <div class="service-footer">
-                        <span class="service-link">Read Guide <i data-lucide="arrow-right"></i></span>
+                        <span class="service-link insight-link">Read Guide <i data-lucide="arrow-right"></i></span>
                     </div>
                 </div>
             </div>

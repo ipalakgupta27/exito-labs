@@ -8,19 +8,28 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // Theme Toggle (Dark / Light)
+  // Theme Toggle (Dark / Light - Default to Dark)
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   
+  if (themeIcon) {
+    themeIcon.setAttribute('data-lucide', savedTheme === 'dark' ? 'sun' : 'moon');
+    if (window.lucide) lucide.createIcons();
+  }
+
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
       
       if (themeIcon) {
         themeIcon.setAttribute('data-lucide', newTheme === 'dark' ? 'sun' : 'moon');
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
       }
     });
   }
@@ -55,6 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial Calculator setup
   updateCalculator();
   updateMavenCalculator();
+
+  // AllNeurons.ai Inspired Animations Initializers
+  initScrollProgressBar();
+  initScrollReveal();
+  initGlowSpotlight();
+  init3DTiltCards();
+  initCounters();
+  initNeuralCanvas();
 });
 
 /* Hero Interactive Nodes */
@@ -573,3 +590,385 @@ async function handleBookingSubmit(event) {
     if (window.lucide) lucide.createIcons();
   }
 }
+
+/* ==========================================================================
+   ALLNEURONS.AI INSPIRED INTERACTIVITY & ANIMATION CONTROLLER
+   ========================================================================== */
+
+// Top Scroll Progress Bar & Scrolled Header Observer
+function initScrollProgressBar() {
+  let progressBar = document.getElementById('scroll-progress-bar');
+  if (!progressBar) {
+    progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress-bar';
+    document.body.appendChild(progressBar);
+  }
+
+  const headerWrapper = document.querySelector('.header-wrapper');
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    if (progressBar) progressBar.style.width = scrolled + '%';
+
+    if (headerWrapper) {
+      if (winScroll > 40) {
+        headerWrapper.classList.add('scrolled');
+      } else {
+        headerWrapper.classList.remove('scrolled');
+      }
+    }
+  });
+}
+
+// Scroll Reveal Animations via IntersectionObserver
+function initScrollReveal() {
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if (!revealElements.length) return;
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        // Trigger counter animation if inside revealed container
+        const counters = entry.target.querySelectorAll('[data-target]:not(.counted)');
+        counters.forEach(counter => animateCounter(counter));
+        
+        // If entry itself is a counter
+        if (entry.target.hasAttribute('data-target') && !entry.target.classList.contains('counted')) {
+          animateCounter(entry.target);
+        }
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+}
+
+// Spotlight Cursor Glow Tracker on Cards
+function initGlowSpotlight() {
+  const glowCards = document.querySelectorAll('.glow-card, .hero-engine-card, .solution-card, .case-card, .insight-card, .maven-pillar-card, .val-card');
+  
+  glowCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+}
+
+// 3D Micro Tilt Effect on Interactive Cards
+function init3DTiltCards() {
+  const tiltCards = document.querySelectorAll('.tilt-card');
+  
+  tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -7;
+      const rotateY = ((x - centerX) / centerX) * 7;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px) scale(1.015)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+    });
+  });
+}
+
+// Smooth Number Counter Rollups
+function animateCounter(counterEl) {
+  if (!counterEl || counterEl.classList.contains('counted')) return;
+  counterEl.classList.add('counted');
+
+  const targetRaw = counterEl.getAttribute('data-target') || counterEl.innerText.trim();
+  const numericVal = parseFloat(targetRaw.replace(/[^0-9.]/g, ''));
+  if (isNaN(numericVal)) return;
+
+  const prefix = targetRaw.match(/^[^0-9.]+/)?.[0] || '';
+  const suffix = targetRaw.match(/[^0-9.]+$|\+[A-Za-z]*/)?.[0] || '';
+  const isDecimal = targetRaw.includes('.');
+
+  const duration = 2000;
+  const startTime = performance.now();
+
+  function updateNumber(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease Out Expo timing formula
+    const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    const currentVal = numericVal * easeProgress;
+
+    counterEl.innerText = prefix + (isDecimal ? currentVal.toFixed(1) : Math.floor(currentVal).toLocaleString()) + suffix;
+
+    if (progress < 1) {
+      requestAnimationFrame(updateNumber);
+    } else {
+      counterEl.innerText = targetRaw; // Ensure exact final string match
+    }
+  }
+
+  requestAnimationFrame(updateNumber);
+}
+
+function initCounters() {
+  const counterEls = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  counterEls.forEach(el => counterObserver.observe(el));
+}
+
+// Global Neural Particle Canvas Animation System (across all sections)
+function initNeuralCanvas() {
+  let canvas = document.getElementById('global-particle-canvas') || document.getElementById('hero-particle-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'global-particle-canvas';
+    document.body.prepend(canvas);
+  }
+
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    if (!canvas) return;
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
+  let mouse = { x: -1000, y: -1000 };
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  window.addEventListener('mouseleave', () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.7;
+      this.vy = (Math.random() - 0.5) * 0.7;
+      this.radius = Math.random() * 2.2 + 1.2;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+
+      // Mouse influence in viewport space
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 140) {
+        const force = (140 - dist) / 140;
+        this.x -= (dx / dist) * force * 1.8;
+        this.y -= (dy / dist) * force * 1.8;
+      }
+    }
+
+    draw() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(129, 199, 132, 0.75)' : 'rgba(46, 125, 50, 0.65)';
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = isDark ? 'rgba(129, 199, 132, 0.85)' : 'rgba(46, 125, 50, 0.55)';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    // Draw connecting lines between close particles
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 140) {
+          const alpha = (1 - dist / 140) * (isDark ? 0.38 : 0.24);
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = isDark ? `rgba(129, 199, 132, ${alpha})` : `rgba(46, 125, 50, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  render();
+}
+
+/* ==========================================================================
+   ALLNEURONS.AI INTERACTIVE EXPLORER DATA & TAB SWITCHER
+   ========================================================================== */
+
+const explorerDataMap = {
+  'ai-growth': {
+    badge: '52 OPPORTUNITIES',
+    giantVal: '$14.2M',
+    metricLabel: 'IDENTIFIED ANNUAL SAVINGS & GROWTH',
+    roiChip: '6 MONTH ROI READY',
+    bars: [
+      { label: 'Enterprise Contract Positioning', val: '$4.8M', width: '88%' },
+      { label: 'AI Lead & Sales Automation', val: '$3.6M', width: '72%' },
+      { label: 'Activation & Conversion Optimization', val: '$3.2M', width: '60%' },
+      { label: 'Retention & Expansion Loops', val: '$2.6M', width: '45%' }
+    ]
+  },
+  'gtm-pipeline': {
+    badge: '3.8X PIPELINE LIFT',
+    giantVal: '$8.5M',
+    metricLabel: 'QUALIFIED B2B PIPELINE ADDED',
+    roiChip: 'IMMEDIATE DISCOVERY',
+    bars: [
+      { label: 'ICP Account Targeting', val: '$3.2M', width: '92%' },
+      { label: 'Outbound Sequence Automation', val: '$2.4M', width: '78%' },
+      { label: 'Category Positioning Clarity', val: '$1.8M', width: '65%' },
+      { label: 'Partner Channel Expansion', val: '$1.1M', width: '50%' }
+    ]
+  },
+  'funnel-leakage': {
+    badge: '95% RECOVERY RATE',
+    giantVal: '$4.2M',
+    metricLabel: 'RECOVERED REVENUE LEAKAGE',
+    roiChip: '90 DAY FUNNEL FIX',
+    bars: [
+      { label: 'Trial-to-Paid Activation', val: '$1.9M', width: '85%' },
+      { label: 'Cart & Onboarding Abandonment', val: '$1.2M', width: '70%' },
+      { label: 'Churn Prevention Sequences', val: '$750K', width: '55%' },
+      { label: 'Payment Retry & Recovery', val: '$350K', width: '40%' }
+    ]
+  },
+  'cac-reduction': {
+    badge: '-42% CAC REDUCTION',
+    giantVal: '$3.9M',
+    metricLabel: 'AD EFFICIENCY & CONVERSION SAVINGS',
+    roiChip: 'HIGH EFFICIENCY',
+    bars: [
+      { label: 'High-Intent Search Campaigns', val: '$1.6M', width: '90%' },
+      { label: 'Landing Page Conversion Rate', val: '$1.2M', width: '75%' },
+      { label: 'Retargeting Optimization', val: '$700K', width: '58%' },
+      { label: 'Creative & Messaging Refinement', val: '$400K', width: '42%' }
+    ]
+  },
+  'ltv-retention': {
+    badge: '+120% LTV EXPANSION',
+    giantVal: '$6.4M',
+    metricLabel: 'ANNUAL RECURRING EXPANSION',
+    roiChip: 'EXPANSION READY',
+    bars: [
+      { label: 'Enterprise Account Upsell', val: '$2.8M', width: '86%' },
+      { label: 'Feature Tier Upgrades', val: '$1.9M', width: '74%' },
+      { label: 'Seat Expansion Automation', val: '$1.1M', width: '58%' },
+      { label: 'Annual Contract Pre-Pay', val: '$600K', width: '45%' }
+    ]
+  },
+  'maven-cohorts': {
+    badge: '100% COHORT CAP',
+    giantVal: '$2.4M',
+    metricLabel: 'SOLD OUT COHORT REVENUE',
+    roiChip: 'FULL CAPACITY',
+    bars: [
+      { label: 'Waitlist Nurture Engine', val: '$950K', width: '94%' },
+      { label: 'Corporate B2B Seat Sales', val: '$720K', width: '78%' },
+      { label: 'Founder Authority Branding', val: '$480K', width: '62%' },
+      { label: 'Alumni Upsell Sequences', val: '$250K', width: '46%' }
+    ]
+  }
+};
+
+function selectExplorerTab(btnElement, key) {
+  const allPills = document.querySelectorAll('.interactive-pill');
+  allPills.forEach(p => p.classList.remove('active'));
+  if (btnElement) btnElement.classList.add('active');
+
+  const data = explorerDataMap[key];
+  if (!data) return;
+
+  // Update Badge Count
+  const badgeEl = document.getElementById('explorer-badge-count');
+  if (badgeEl) badgeEl.textContent = data.badge;
+
+  // Update Giant Metric Value with animateCounter
+  const giantValEl = document.getElementById('explorer-giant-val');
+  if (giantValEl) {
+    giantValEl.textContent = data.giantVal;
+    giantValEl.style.transform = 'scale(1.06)';
+    giantValEl.style.transition = 'transform 0.25s ease';
+    setTimeout(() => {
+      giantValEl.style.transform = 'scale(1)';
+    }, 250);
+  }
+
+  // Update Sub Label
+  const metricLabelEl = document.getElementById('explorer-metric-label');
+  if (metricLabelEl) metricLabelEl.textContent = data.metricLabel;
+
+  // Update ROI Chip Text
+  const roiTextEl = document.getElementById('explorer-roi-text');
+  if (roiTextEl) roiTextEl.textContent = data.roiChip;
+
+  // Update Progress Bars
+  data.bars.forEach((bar, index) => {
+    const idx = index + 1;
+    const labelEl = document.getElementById(`bar-label-${idx}`);
+    const valEl = document.getElementById(`bar-val-${idx}`);
+    const fillEl = document.getElementById(`bar-fill-${idx}`);
+
+    if (labelEl) labelEl.textContent = bar.label;
+    if (valEl) valEl.textContent = bar.val;
+    if (fillEl) {
+      fillEl.style.width = '0%';
+      setTimeout(() => {
+        fillEl.style.width = bar.width;
+      }, 50 + index * 50);
+    }
+  });
+}
+
+
