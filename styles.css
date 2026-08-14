@@ -313,7 +313,7 @@ ul {
   padding: 0.5rem 0.9rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--neutral);
+  color: rgba(255, 255, 255, 0.88);
   border-radius: var(--radius-pill);
   transition: var(--transition);
   position: relative;
@@ -326,16 +326,18 @@ ul {
   height: 14px;
   transition: transform 0.25s ease;
   flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .nav-dropdown:hover .nav-link svg,
 .nav-dropdown:hover .nav-link i {
   transform: rotate(180deg);
+  opacity: 1;
 }
 
 .nav-link:hover, .nav-link.active {
-  color: var(--primary);
-  background-color: var(--tertiary-light);
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .nav-dropdown {
