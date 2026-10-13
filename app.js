@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const syncThemeColor = () => {
       if (themeColorMeta) {
-        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'light' ? '#F6F7F4' : '#0A0C0B');
+        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#121413' : '#F6F5F1');
       }
     };
     syncThemeColor();
     themeToggleBtn.addEventListener('click', () => {
-      const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', newTheme);
       try { localStorage.setItem('theme', newTheme); } catch (e) {}
       syncThemeColor();
