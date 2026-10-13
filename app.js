@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgressBar(fxEnabled);
   initScrollReveal();
   initCounters();
+  initCohortCharts();
   if (fxEnabled) {
     initGlowSpotlight();
     init3DTiltCards();
@@ -1017,3 +1018,65 @@ function selectExplorerTab(btnElement, key) {
 }
 
 
+
+/* Cohort revenue chart: built from the data table inside each .cohort-chart */
+function initCohortCharts() {
+  document.querySelectorAll('.cohort-chart').forEach(figure => {
+    const target = figure.querySelector('.cc-render');
+    const rows = Array.from(figure.querySelectorAll('tbody tr'));
+    if (!target || !rows.length) return;
+
+    const data = rows.map(row => {
+      const cells = row.querySelectorAll('td');
+      const cohort = cells[0].textContent.trim();
+      const valueText = cells[2].textContent.trim();
+      return {
+        cohort,
+        short: 'C' + cohort.replace(/\D/g, ''),
+        date: cells[1].textContent.trim(),
+        valueText,
+        value: parseFloat(valueText.replace(/[^0-9.]/g, '')),
+        period: cells[3].textContent.trim(),
+        state: row.dataset.state || 'with',
+        labelled: row.hasAttribute('data-label')
+      };
+    });
+
+    const max = Math.ceil(Math.max(...data.map(d => d.value)) / 100) * 100;
+    const ticks = [];
+    for (let t = 0; t <= max; t += 100) ticks.push(t);
+
+    const withIdx = data.map((d, i) => d.state !== 'without' ? i : -1).filter(i => i >= 0);
+    const bracket = withIdx.length
+      ? `<div class="cc-grid"><div class="cc-bracket" style="grid-column: ${withIdx[0] + 1} / ${withIdx[withIdx.length - 1] + 2};">While we ran growth and revenue</div></div>`
+      : '';
+
+    const gridlines = ticks.map(t =>
+      `<div style="bottom: ${(t / max) * 100}%;"><span>${t ? '$' + t + 'K' : ''}</span></div>`
+    ).join('');
+
+    const cols = data.map(d => {
+      const h = (d.value / max) * 100;
+      return `
+        <div class="cc-col" data-state="${d.state}" style="--h: ${h}%;">
+          <span class="cc-tip">${d.cohort} · ${d.date}<b>${d.valueText}</b>${d.period}</span>
+          ${d.labelled ? `<span class="cc-val">${d.valueText}</span>` : ''}
+          <div class="cc-bar" style="height: ${h}%;"></div>
+        </div>`;
+    }).join('');
+
+    const xLabels = data.map(d =>
+      `<div><b><span class="full">${d.cohort}</span><span class="short">${d.short}</span></b>${d.date}</div>`
+    ).join('');
+
+    target.style.setProperty('--cols', data.length);
+    target.innerHTML = `
+      ${bracket}
+      <div class="cc-plot">
+        <div class="cc-gridlines">${gridlines}</div>
+        <div class="cc-grid cc-cols">${cols}</div>
+      </div>
+      <div class="cc-grid cc-x">${xLabels}</div>`;
+    figure.classList.add('js-ready');
+  });
+}

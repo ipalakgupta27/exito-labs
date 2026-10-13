@@ -617,7 +617,7 @@ h3 em, h3 .serif { font-weight: 500; }
   .cc-plot { height: 220px; }
 }
 .cc-tip {
-  position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: 5; bottom: calc(var(--h, 0%) + 34px); left: 50%; transform: translateX(-50%);
   padding: 8px 12px; border-radius: var(--radius-sm); background: var(--text); color: var(--bg);
   font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
 }
@@ -625,7 +625,6 @@ h3 em, h3 .serif { font-weight: 500; }
 .cc-col:hover .cc-tip, .cc-col:focus-visible .cc-tip { opacity: 1; }
 .cc-col:first-child .cc-tip { left: 0; transform: none; }
 .cc-col:last-child .cc-tip { left: auto; right: 0; transform: none; }
-.cc-col .cc-tip { bottom: auto; }
 
 .cc-table { margin-top: 24px; font-size: 0.9rem; }
 .cc-table summary { cursor: pointer; color: var(--muted); font-weight: 500; width: fit-content; }
@@ -634,7 +633,6 @@ h3 em, h3 .serif { font-weight: 500; }
 .cc-table th, .cc-table td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .cc-table th { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 .cc-table td:nth-child(3) { font-variant-numeric: tabular-nums; color: var(--text); }
-.cohort-chart.js-ready .cc-table:not([open]) { }
 
 .case-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
 .case-split h4 { font-size: 1.2rem; margin-bottom: 10px; }
