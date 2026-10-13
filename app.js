@@ -8,35 +8,26 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // Theme Toggle disabled - force Dark Mode for now
-  document.documentElement.setAttribute('data-theme', 'dark');
-
-  /* Light mode disabled for now
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-
+  // Theme: pages with a toggle support light/dark (initial value set inline in <head>);
+  // pages without one stay dark.
   const themeToggleBtn = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
-  
-  if (themeIcon) {
-    themeIcon.setAttribute('data-lucide', savedTheme === 'dark' ? 'sun' : 'moon');
-    if (window.lucide) lucide.createIcons();
-  }
-
   if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      
-      if (themeIcon) {
-        themeIcon.setAttribute('data-lucide', newTheme === 'dark' ? 'sun' : 'moon');
-        if (window.lucide) lucide.createIcons();
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const syncThemeColor = () => {
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'light' ? '#F6F7F4' : '#0A0C0B');
       }
+    };
+    syncThemeColor();
+    themeToggleBtn.addEventListener('click', () => {
+      const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      try { localStorage.setItem('theme', newTheme); } catch (e) {}
+      syncThemeColor();
     });
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
-  */
 
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
@@ -69,13 +60,37 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCalculator();
   updateMavenCalculator();
 
+  // Close mobile menu after picking a link
+  if (navMenu) {
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('mobile-open'));
+    });
+  }
+
+  // Close modals on backdrop click or Escape
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  // Pages can opt out of the heavy visual effects with <body data-fx="off">
+  const fxEnabled = document.body.dataset.fx !== 'off';
+
   // AllNeurons.ai Inspired Animations Initializers
-  initScrollProgressBar();
+  initScrollProgressBar(fxEnabled);
   initScrollReveal();
-  initGlowSpotlight();
-  init3DTiltCards();
   initCounters();
-  initNeuralCanvas();
+  if (fxEnabled) {
+    initGlowSpotlight();
+    init3DTiltCards();
+    initNeuralCanvas();
+  }
 });
 
 /* Hero Interactive Nodes */
@@ -392,7 +407,7 @@ function openCaseModal(key) {
       <span class="badge badge-green" style="margin-bottom: 0.75rem;">${data.client}</span>
       <h2 style="color: var(--secondary); margin-bottom: 0.75rem;">${data.title}</h2>
       
-      <div style="background: var(--primary); color: #FFF; padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 1.35rem; font-weight: 800; margin-bottom: 1.5rem;">
+      <div style="background: var(--primary); color: var(--on-primary, #FFF); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 1.35rem; font-weight: 800; margin-bottom: 1.5rem;">
         Metric Highlight: ${data.metric}
       </div>
 
@@ -409,7 +424,7 @@ function openCaseModal(key) {
       <div style="background: var(--bg-card-alt); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--neutral-light); margin-bottom: 1.5rem;">
         <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Key Business Outcomes:</h4>
         <ul style="display: flex; flex-direction: column; gap: 0.4rem; padding-left: 0.5rem;">
-          ${data.results.map(r => `<li style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);">🟢 ${r}</li>`).join('')}
+          ${data.results.map(r => `<li style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);"><span style="color: var(--primary);">✓</span> ${r}</li>`).join('')}
         </ul>
       </div>
 
@@ -518,7 +533,7 @@ function openInsightModal(topic) {
 
   const modalBody = `
     <div style="text-align: left;">
-      <span class="badge badge-green" style="margin-bottom: 0.75rem;">EXCEL INSIGHT</span>
+      <span class="badge badge-green" style="margin-bottom: 0.75rem;">INSIGHT</span>
       <h2 style="color: var(--secondary); margin-bottom: 1rem;">${title}</h2>
       <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1.5rem;">${contentText}</p>
       
@@ -607,9 +622,9 @@ async function handleBookingSubmit(event) {
    ========================================================================== */
 
 // Top Scroll Progress Bar & Scrolled Header Observer
-function initScrollProgressBar() {
+function initScrollProgressBar(showBar = true) {
   let progressBar = document.getElementById('scroll-progress-bar');
-  if (!progressBar) {
+  if (!progressBar && showBar) {
     progressBar = document.createElement('div');
     progressBar.id = 'scroll-progress-bar';
     document.body.appendChild(progressBar);
@@ -727,7 +742,7 @@ function animateCounter(counterEl) {
   if (isNaN(numericVal)) return;
 
   const prefix = targetRaw.match(/^[^0-9.]+/)?.[0] || '';
-  const suffix = targetRaw.match(/[^0-9.]+$|\+[A-Za-z]*/)?.[0] || '';
+  const suffix = targetRaw.match(/[^0-9.]+$/)?.[0] || '';
   const isDecimal = targetRaw.includes('.');
 
   const duration = 2000;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -7,718 +7,464 @@
   <title>Maven Instructor Growth Partner | Build a Cohort Business | Exito Labs</title>
   <meta name="description"
     content="We help Maven instructors build predictable revenue engines through GTM strategy, waitlist growth, positioning, performance marketing and founder branding. $2M+ cohort revenue influenced.">
+  <meta name="theme-color" content="#0A0C0B">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="assets/exito-labs-icon.png">
-  <link rel="stylesheet" href="styles.css">
-  <!-- Google Fonts JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+      // Apply saved or system theme before first paint
+      (function () {
+          var t;
+          try { t = localStorage.getItem('theme'); } catch (e) {}
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+      })();
+  </script>
+  <link rel="stylesheet" href="home.css?v=5">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
 
-<body>
-  <canvas id="global-particle-canvas"></canvas>
+<body data-fx="off">
 
-  <!-- FLOATING NAVBAR HEADER -->
-  <header class="header-wrapper">
-    <nav class="navbar" id="main-nav">
-      <a href="index.html" class="brand-logo">
-        <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs Logo" class="brand-logo-img">
+  <!-- HEADER -->
+  <header class="header header-wrapper">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Exito Labs home">
+        <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs">
       </a>
 
-      <!-- Navigation Links -->
-      <div class="nav-menu" id="nav-menu">
-        <a href="maven-growth.html" class="nav-link active">Maven Growth</a>
-
+      <nav class="nav-menu" id="nav-menu" aria-label="Main">
         <a href="index.html#services" class="nav-link">Services</a>
-
         <a href="index.html#cases" class="nav-link">Case Studies</a>
+        <a href="index.html#approach" class="nav-link">Approach</a>
         <a href="index.html#insights" class="nav-link">Insights</a>
-        <a href="index.html#about" class="nav-link">About</a>
-        <a href="index.html#contact" class="nav-link">Contact</a>
-      </div>
+        <a href="maven-growth.html" class="nav-link active" aria-current="page">Maven Growth</a>
+      </nav>
 
-      <!-- Actions -->
-      <div class="header-actions">
-        <!-- Light mode disabled for now
-        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
-          <i data-lucide="sun" id="theme-icon"></i>
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm nav-cta" onclick="openBookingModal('Maven Cohort Growth')" aria-label="Book a strategy call">
+          <i data-lucide="calendar"></i> <span>Book a call</span>
         </button>
-        -->
-        <button class="btn btn-primary btn-sm nav-cta-btn" onclick="openBookingModal('Maven Cohort Growth')" title="Book Strategy Call">
-          <i data-lucide="calendar"></i> <span class="nav-cta-text">Book Strategy Call</span>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch light or dark theme">
+            <i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i>
         </button>
-        <button class="mobile-menu-toggle" id="mobile-toggle">
+        <button class="menu-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-controls="nav-menu">
           <i data-lucide="menu"></i>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero-section" id="maven-hero" style="padding-top: 8.5rem; padding-bottom: 4.5rem;">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content reveal-on-scroll reveal-fade-up">
-          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <div class="hero-subtag">
-              <i data-lucide="sparkles"></i> $2M+ ARR WITH MAVEN INSTRUCTORS
-            </div>
-            <div class="tech-mono-badge">
-              <span class="pulse-dot"></span> COHORT GTM // DEPLOYED
-            </div>
-          </div>
-          <div
-            style="font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; letter-spacing: 0.02em;">
-            Rev Growth Partner for Instructors
-          </div>
-          <h1 class="hero-title">
-            Build a Cohort Business. <span class="highlight text-shimmer">Not Just a Course.</span>
-          </h1>
-          <p class="hero-desc">
-            We help Maven instructors build predictable revenue engines through GTM strategy, waitlist growth,
-            positioning, performance marketing and founder branding.
-          </p>
-
-          <p
-            style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; border-left: 3px solid var(--primary); padding-left: 1rem;">
-            Having worked behind some of Maven's highest-performing cohorts, we've seen firsthand what separates
-            sold-out cohorts from forgotten ones.
-          </p>
-
-          <div class="reveal-on-scroll reveal-scale-up"
-            style="background: var(--tertiary-light); padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid rgba(46, 125, 50, 0.2); font-weight: 700; color: var(--secondary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
-            <i data-lucide="award" style="color: var(--primary); width: 24px; height: 24px; flex-shrink: 0;"></i>
-            <span><strong data-target="$2M+">$2M+</strong> in proven cohort revenue influenced through GTM, growth & marketing.</span>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal-on-scroll reveal-scale-up stagger-2">
-          <div class="hero-engine-card glow-card tilt-card">
-            <div class="engine-header">
-              <div class="engine-title">
-                <i data-lucide="cpu" style="color: var(--primary);"></i> Revenue Engine Architecture
-              </div>
-              <div class="live-indicator">
-                <span class="pulse-dot"></span> Active
-              </div>
-            </div>
-
-            <!-- REVENUE CHIP BADGE -->
-            <div class="revenue-chip">
-              <i data-lucide="trending-up"></i>
-              <span><strong class="revenue-chip-highlight" data-target="$2M+">$2M+ Client Revenue Scaled</strong> — Here is how we did it:</span>
-            </div>
-
-            <div class="engine-nodes">
-              <div class="engine-node active" onclick="highlightEngineNode(this, 'acq')">
-                <div class="node-info">
-                  <div class="node-icon"><i data-lucide="target"></i></div>
-                  <div>
-                    <div class="node-title">1. Clear ICP & Positioning</div>
-                    <div class="node-desc">Product Marketing & GTM Foundation</div>
-                  </div>
-                </div>
-                <div class="node-stat">+3.4x Pipeline</div>
-              </div>
-
-              <div class="engine-node" onclick="highlightEngineNode(this, 'ai')">
-                <div class="node-info">
-                  <div class="node-icon"><i data-lucide="bot"></i></div>
-                  <div>
-                    <div class="node-title">2. AI Automation Systems</div>
-                    <div class="node-desc">Sales & Marketing Operations</div>
-                  </div>
-                </div>
-                <div class="node-stat">65% Automation</div>
-              </div>
-
-              <div class="engine-node" onclick="highlightEngineNode(this, 'ret')">
-                <div class="node-info">
-                  <div class="node-icon"><i data-lucide="trending-up"></i></div>
-                  <div>
-                    <div class="node-title">3. Retention & LTV Optimization</div>
-                    <div class="node-desc">Predictable Expansion Loops</div>
-                  </div>
-                </div>
-                <div class="node-stat">+120% LTV</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRUST SECTION (HIDDEN FOR NOW)
-  <section class="trust-section section-padding" id="trust">
-    <div class="container">
-      <div class="trust-header">
-        <span class="badge badge-green">TRUST</span>
-        <h2>Trusted Behind High-Performing Maven Cohorts</h2>
-        <p class="trust-subtitle">Our experience spans:</p>
-      </div>
-
-      <div class="trust-grid-3col">
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>GTM Strategy</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Waitlist Growth</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Product Positioning</span></div>
-
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Founder Branding</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Paid Growth</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Community Building</span></div>
-
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Email Marketing</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Cohort Launches</span></div>
-        <div class="trust-pill-item"><i data-lucide="check-circle-2" class="trust-icon"></i> <span>Revenue Optimization</span></div>
-      </div>
-    </div>
-  </section>
-  -->
-
-  <!-- WHAT WE DO SECTION -->
-  <section class="services-section section-padding" id="what-we-do">
-    <div class="container">
-      <div class="section-header reveal-on-scroll reveal-fade-up">
-        <span class="badge badge-green">WHAT WE DO</span>
-        <h2>We Build Revenue Engines For Cohort Businesses.</h2>
-        <p>Instead of thinking launch by launch... We build systems that continuously generate demand.</p>
-      </div>
-
-      <div class="maven-services-grid">
-        <!-- Service 1 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-1">
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="maven-hero">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="rocket"></i>
-              </div>
-              <h3>Go-To-Market Strategy</h3>
+            <div class="eyebrow hero-tag">Growth partner for Maven instructors</div>
+            <h1>Build a cohort business. <em>Not just a course.</em></h1>
+            <p class="hero-lede">
+              We help Maven instructors build predictable revenue engines through GTM strategy, waitlist growth,
+              positioning, performance marketing and founder branding.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary btn-lg" onclick="openBookingModal('Maven Growth Strategy')">
+                Book a Maven strategy call <i data-lucide="arrow-right"></i>
+              </button>
+              <a href="#maven-calculator" class="btn btn-secondary btn-lg">Estimate your upside</a>
             </div>
-            <p class="card-intro">Every successful cohort starts with positioning. We help define:</p>
-            <ul class="maven-checklist">
-              <li><i data-lucide="check" class="check-icon"></i> <span>Ideal learner profile</span></li>
-              <li><i data-lucide="check" class="check-icon"></i> <span>Market opportunity & pricing strategy</span></li>
-              <li><i data-lucide="check" class="check-icon"></i> <span>Positioning & competitive differentiation</span>
-              </li>
-              <li><i data-lucide="check" class="check-icon"></i> <span>Comprehensive launch roadmap</span></li>
+            <p class="hero-note">
+              We've worked behind some of Maven's highest-performing cohorts and seen firsthand what separates
+              sold-out cohorts from forgotten ones.
+            </p>
+          </div>
+
+          <div class="engine reveal-on-scroll stagger-2" aria-label="Cohort revenue engine overview">
+            <div class="engine-top">
+              <div class="engine-label">Cohort revenue influenced</div>
+              <div class="engine-big" data-target="$2M+">$2M+</div>
+              <p>Through GTM, growth &amp; marketing. Here's how.</p>
+            </div>
+            <div class="engine-row">
+              <span class="n">01</span>
+              <div>
+                <h4>Clear ICP &amp; positioning</h4>
+                <small>Product marketing &amp; GTM foundation</small>
+              </div>
+              <span class="stat">+3.4x pipeline</span>
+            </div>
+            <div class="engine-row">
+              <span class="n">02</span>
+              <div>
+                <h4>AI automation systems</h4>
+                <small>Sales &amp; marketing operations</small>
+              </div>
+              <span class="stat">65% automated</span>
+            </div>
+            <div class="engine-row">
+              <span class="n">03</span>
+              <div>
+                <h4>Retention &amp; LTV</h4>
+                <small>Predictable expansion loops</small>
+              </div>
+              <span class="stat">+120% LTV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section class="section" id="what-we-do">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <div>
+            <span class="eyebrow">What we do</span>
+            <h2>Revenue engines for <em>cohort businesses.</em></h2>
+          </div>
+          <p>Instead of thinking launch by launch, we build systems that keep generating demand.</p>
+        </div>
+
+        <div class="services">
+          <div class="service static">
+            <span class="n">01</span>
+            <span class="ico"><i data-lucide="rocket"></i></span>
+            <h3>Go-to-market strategy</h3>
+            <p>Every successful cohort starts with positioning. We help define:</p>
+            <ul class="checklist">
+              <li><i data-lucide="check"></i>Ideal learner profile</li>
+              <li><i data-lucide="check"></i>Market opportunity &amp; pricing strategy</li>
+              <li><i data-lucide="check"></i>Positioning &amp; competitive differentiation</li>
+              <li><i data-lucide="check"></i>A complete launch roadmap</li>
             </ul>
           </div>
-        </div>
-
-        <!-- Service 2 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-2">
-          <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="trending-up"></i>
-              </div>
-              <h3>Waitlist Growth</h3>
-            </div>
-            <p>Build demand before opening registrations. We help grow qualified waitlists through LinkedIn, organic
-              content, community, partnerships, referral campaigns, lead magnets, webinars, and email funnels.</p>
+          <div class="service static">
+            <span class="n">02</span>
+            <span class="ico"><i data-lucide="trending-up"></i></span>
+            <h3>Waitlist growth</h3>
+            <p>Build demand before registrations open. We grow qualified waitlists through LinkedIn, organic content,
+              community, partnerships, referrals, lead magnets, webinars and email funnels.</p>
+            <p class="callout">A launch should begin with a waitlist, not a blank page.</p>
           </div>
-          <div class="maven-rule-callout">
-            💡 A launch should begin with a waitlist — not a blank page.
+          <div class="service static">
+            <span class="n">03</span>
+            <span class="ico"><i data-lucide="target"></i></span>
+            <h3>Performance marketing</h3>
+            <p>Profitable acquisition across LinkedIn, Meta, Google and YouTube, optimized continuously for CAC, ROAS
+              and enrollments, not clicks.</p>
           </div>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-3">
-          <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="target"></i>
-              </div>
-              <h3>Performance Marketing</h3>
-            </div>
-            <p>Run profitable acquisition campaigns across LinkedIn, Meta, Google, and YouTube with continuous
-              optimization focused on CAC, ROAS and enrollments — not clicks.</p>
+          <div class="service static">
+            <span class="n">04</span>
+            <span class="ico"><i data-lucide="sparkles"></i></span>
+            <h3>Founder brand building</h3>
+            <p>People buy from people, especially in cohort-based education. We help instructors become category
+              leaders through LinkedIn strategy, thought leadership, content systems and community growth.</p>
+            <p class="callout">The strongest cohorts are built long before registrations open.</p>
           </div>
-        </div>
-
-        <!-- Service 4 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-4">
-          <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="sparkles"></i>
-              </div>
-              <h3>Founder Brand Building</h3>
-            </div>
-            <p>People buy from people. Especially in cohort-based education. We help instructors become category leaders
-              through LinkedIn strategy, thought leadership, content systems, authority positioning, and community
-              growth.</p>
-          </div>
-          <div class="maven-rule-callout">
-            🔥 The strongest cohorts are built long before registrations open.
-          </div>
-        </div>
-
-        <!-- Service 5 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-5">
-          <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="mail"></i>
-              </div>
-              <h3>Email & CRM</h3>
-            </div>
+          <div class="service static">
+            <span class="n">05</span>
+            <span class="ico"><i data-lucide="mail"></i></span>
+            <h3>Email &amp; CRM</h3>
             <p>Most cohorts lose students after capturing their email. We design automated journeys that nurture
-              interest and increase conversions, including welcome sequences, webinar reminders, cohort countdowns, cart
-              abandonment, and alumni engagement.</p>
+              interest: welcome sequences, webinar reminders, cohort countdowns, cart abandonment and alumni
+              engagement.</p>
+          </div>
+          <div class="service static">
+            <span class="n">06</span>
+            <span class="ico"><i data-lucide="bar-chart-3"></i></span>
+            <h3>Launch strategy</h3>
+            <p>From announcement to sold-out cohort: launch calendar, messaging, landing page optimization, webinar
+              strategy, conversion optimization and closing campaigns.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Service 6 -->
-        <div class="maven-service-card glow-card tilt-card reveal-on-scroll reveal-fade-up stagger-6">
+    <!-- THE REALITY -->
+    <section class="section" id="reality">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
           <div>
-            <div class="service-title-row">
-              <div class="service-icon-badge">
-                <i data-lucide="bar-chart-3"></i>
-              </div>
-              <h3>Launch Strategy</h3>
-            </div>
-            <p>From announcement to sold-out cohort. Complete launch support including launch calendar, messaging,
-              landing page optimization, webinar strategy, conversion optimization, and closing campaigns.</p>
+            <span class="eyebrow">The reality check</span>
+            <h2>Great courses don't <em>automatically sell.</em></h2>
           </div>
+          <p>Most instructors assume that an amazing curriculum will bring students. Even world-class courses struggle
+            to scale without these five pillars.</p>
+        </div>
+
+        <div class="pillars reveal-on-scroll">
+          <div class="pillar"><span class="n">✕ 01</span><h3>Clear positioning</h3><p>Standing out from generic online courses and noisy markets.</p></div>
+          <div class="pillar"><span class="n">✕ 02</span><h3>Qualified audience</h3><p>High-intent buyers instead of passive followers.</p></div>
+          <div class="pillar"><span class="n">✕ 03</span><h3>Distribution channels</h3><p>Scalable acquisition beyond your personal social media.</p></div>
+          <div class="pillar"><span class="n">✕ 04</span><h3>Authority &amp; social proof</h3><p>Messaging that justifies premium cohort pricing.</p></div>
+          <div class="pillar"><span class="n">✕ 05</span><h3>Structured launch strategy</h3><p>A repeatable launch sequence built for maximum enrollment.</p></div>
+        </div>
+
+        <div class="bottom-line reveal-on-scroll">
+          <span class="eyebrow">The bottom line</span>
+          <p>Your expertise gets people interested. <span>Your GTM gets people <em>enrolled.</em></span></p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- THE PROBLEM SECTION -->
-  <section class="reality-section section-padding" id="reality">
-    <div class="container">
-      <div class="section-header text-center reveal-on-scroll reveal-fade-up">
-        <span class="badge badge-red-glow"><i data-lucide="alert-octagon"></i> THE REALITY CHECK</span>
-        <h2>Great courses don't <span class="highlight text-shimmer">automatically sell.</span></h2>
-        <p class="reality-subheading">
-          Most instructors assume: <em>"Build an amazing curriculum... Students will come."</em>
-        </p>
-      </div>
-
-      <div class="reality-box glow-card reveal-on-scroll reveal-scale-up">
-        <div class="reality-title">
-          <span class="reality-warn-badge"><i data-lucide="alert-triangle"></i></span>
+    <!-- WHY DIFFERENT -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
           <div>
-            <h3>The Hidden Revenue Trap</h3>
-            <p class="reality-title-sub">Even world-class courses struggle to scale without these core growth pillars:</p>
+            <span class="eyebrow">Why we're different</span>
+            <h2>We've been behind the scenes. <em>Not just on the outside.</em></h2>
           </div>
+          <p>We've worked on growth initiatives supporting some of Maven's top instructors, helping drive:</p>
         </div>
 
-        <div class="reality-list-grid">
-          <div class="reality-card-item">
-            <span class="reality-icon-badge"><i data-lucide="x"></i></span>
-            <div class="reality-card-content">
-              <strong>Clear Positioning</strong>
-              <span>Standing out from generic online courses & noisy markets</span>
-            </div>
-          </div>
-          <div class="reality-card-item">
-            <span class="reality-icon-badge"><i data-lucide="x"></i></span>
-            <div class="reality-card-content">
-              <strong>Qualified Audience</strong>
-              <span>Attracting high-intent buyers instead of passive followers</span>
-            </div>
-          </div>
-          <div class="reality-card-item">
-            <span class="reality-icon-badge"><i data-lucide="x"></i></span>
-            <div class="reality-card-content">
-              <strong>Distribution Channels</strong>
-              <span>Scalable acquisition channels beyond personal social media</span>
-            </div>
-          </div>
-          <div class="reality-card-item">
-            <span class="reality-icon-badge"><i data-lucide="x"></i></span>
-            <div class="reality-card-content">
-              <strong>Authority & Social Proof</strong>
-              <span>Prestige messaging that justifies premium cohort pricing</span>
-            </div>
-          </div>
-          <div class="reality-card-item full-width">
-            <span class="reality-icon-badge"><i data-lucide="x"></i></span>
-            <div class="reality-card-content">
-              <strong>Structured Launch Strategy</strong>
-              <span>Repeatable cohort launch sequence engineered for maximum enrollment</span>
-            </div>
+        <div class="proof-grid">
+          <ul class="proof-list reveal-on-scroll stagger-1">
+            <li><i data-lucide="check"></i>Multi-million dollar cohort revenue</li>
+            <li><i data-lucide="check"></i>Thousands of qualified waitlist signups</li>
+            <li><i data-lucide="check"></i>Global learner acquisition</li>
+            <li><i data-lucide="check"></i>Premium cohort positioning</li>
+            <li><i data-lucide="check"></i>Repeatable launch systems</li>
+          </ul>
+          <div class="proof-card reveal-on-scroll stagger-2">
+            <h3>We've seen what works, what doesn't, <em class="serif">and more importantly, why.</em></h3>
+            <button class="btn" onclick="openBookingModal('Maven Growth Strategy')">Partner with us <i data-lucide="arrow-right"></i></button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="reality-takeaway-card glow-card reveal-on-scroll reveal-fade-up stagger-2">
-        <div class="takeaway-badge"><i data-lucide="sparkles"></i> THE BOTTOM LINE</div>
-        <div class="takeaway-text">
-          <span class="takeaway-line1">Your expertise gets people interested.</span>
-          <span class="takeaway-line2">Your GTM gets people enrolled.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY WE'RE DIFFERENT SECTION -->
-  <section class="why-section section-padding">
-    <div class="container">
-      <div class="section-header text-center reveal-on-scroll reveal-fade-up" style="margin-bottom: 2.5rem;">
-        <span class="badge badge-green">WHY WE'RE DIFFERENT</span>
-        <h2>We've Been Behind The Scenes.<br>Not Just On The Outside.</h2>
-        <p class="why-subtitle">
-          We've worked on growth initiatives supporting some of Maven's top instructors, helping drive:
-        </p>
-      </div>
-
-      <div class="why-different-grid">
-        <div class="why-list reveal-on-scroll reveal-slide-right">
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Multi-million dollar cohort
-              revenue</span></div>
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Thousands of qualified waitlist
-              signups</span></div>
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Global learner acquisition</span></div>
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Premium cohort positioning</span></div>
-          <div class="why-list-item"><i data-lucide="check-circle-2"></i> <span>Repeatable launch systems</span></div>
-        </div>
-
-        <div class="why-takeaway-box glow-card reveal-on-scroll reveal-slide-left">
-          <h4>We've seen: What works. What doesn't. And more importantly... Why.</h4>
-          <button class="btn btn-pill-green" onclick="openBookingModal('Maven Growth Strategy')">
-            <span>Partner With Us</span> <i data-lucide="arrow-right"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE COHORT ECONOMICS CALCULATOR -->
-  <section class="calculator-section section-padding" id="maven-calculator">
-    <div class="container">
-      <div class="section-header reveal-on-scroll reveal-fade-up">
-        <span class="badge badge-green"><i data-lucide="calculator"></i> COHORT CALCULATOR</span>
-        <h2>Estimate Your Maven Cohort Growth Upside</h2>
-        <p>Adjust your ticket price, target seat capacity, and launch frequency to see your projected annual revenue
-          trajectory.</p>
-      </div>
-
-      <div class="maven-calc-card glow-card tilt-card reveal-on-scroll reveal-scale-up">
-        <div class="maven-calc-grid">
-          <div class="maven-calc-info">
-            <h3>Cohort Growth Potential</h3>
-            <p>See how optimizing course ticket pricing, student volume, and enterprise B2B sales creates a predictable
-              $250k+ annual run rate.</p>
-
-            <div class="calc-tip-item" style="margin-top: 2rem;">
-              <i data-lucide="lightbulb" style="color: var(--primary); width: 22px; height: 22px; flex-shrink: 0;"></i>
-              <span><strong>Pro Tip:</strong> Pitching employer L&D budgets routinely adds 15-25% top-line revenue per
-                cohort with zero extra marketing cost.</span>
-            </div>
+    <!-- COHORT CALCULATOR -->
+    <section class="section" id="maven-calculator">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <div>
+            <span class="eyebrow">Cohort calculator</span>
+            <h2>Estimate your cohort upside</h2>
           </div>
+          <p>Adjust ticket price, seat capacity and launch frequency to see your projected annual revenue.</p>
+        </div>
 
-          <div class="maven-calc-interactive">
-            <div class="form-group" style="margin-bottom: 1.25rem;">
-              <div class="slider-header">
-                <label for="maven-price-slider">Course Ticket Price (Per Student):</label>
-                <span class="slider-val-display" id="maven-price-val">$2,500</span>
-              </div>
+        <div class="calc reveal-on-scroll">
+          <div class="calc-in">
+            <div class="form-group">
+              <label for="maven-price-slider">Ticket price per student <span class="v" id="maven-price-val">$2,500</span></label>
               <input type="range" min="500" max="5000" step="250" value="2500" class="range-slider"
                 id="maven-price-slider" oninput="updateMavenCalculator()">
             </div>
-
-            <div class="form-group" style="margin-bottom: 1.25rem;">
-              <div class="slider-header">
-                <label for="maven-seats-slider">Target Cohort Capacity (Seats):</label>
-                <span class="slider-val-display" id="maven-seats-val">50</span>
-              </div>
+            <div class="form-group">
+              <label for="maven-seats-slider">Seats per cohort <span class="v" id="maven-seats-val">50</span></label>
               <input type="range" min="10" max="150" step="5" value="50" class="range-slider" id="maven-seats-slider"
                 oninput="updateMavenCalculator()">
             </div>
-
-            <div class="form-group" style="margin-bottom: 1.25rem;">
-              <div class="slider-header">
-                <label for="maven-runs-slider">Cohorts Hosted Per Year:</label>
-                <span class="slider-val-display" id="maven-runs-val">3</span>
-              </div>
+            <div class="form-group">
+              <label for="maven-runs-slider">Cohorts per year <span class="v" id="maven-runs-val">3</span></label>
               <input type="range" min="1" max="6" step="1" value="3" class="range-slider" id="maven-runs-slider"
                 oninput="updateMavenCalculator()">
             </div>
-
-            <div class="maven-calc-results-box">
-              <div class="res-row">
-                <span>Revenue Per Cohort:</span>
-                <strong id="maven-cohort-rev">$125,000</strong>
-              </div>
-              <div class="res-row main">
-                <span>Projected Annual Gross Revenue:</span>
-                <strong id="maven-annual-rev">$375,000</strong>
-              </div>
-              <div class="res-row sub">
-                <span>Est. Corporate B2B Seat Upsell:</span>
-                <strong id="maven-b2b-upsell">+$56,250</strong>
+            <div class="tip">
+              <i data-lucide="lightbulb"></i>
+              <span><strong>Pro tip:</strong> Pitching employer L&amp;D budgets routinely adds 15–25% top-line revenue
+                per cohort with no extra marketing cost.</span>
+            </div>
+          </div>
+          <div class="calc-out">
+            <div>
+              <div class="label">Projected annual gross revenue</div>
+              <div class="val" id="maven-annual-rev" aria-live="polite">$375,000</div>
+              <div class="calc-rows">
+                <div><span>Revenue per cohort</span><strong id="maven-cohort-rev">$125,000</strong></div>
+                <div><span>Est. corporate B2B seat upsell</span><strong id="maven-b2b-upsell">+$56,250</strong></div>
               </div>
             </div>
-
-            <button class="btn btn-primary btn-block" onclick="openBookingModal('Maven Cohort Strategy')">
-              Claim Your Maven Growth Roadmap <i data-lucide="arrow-right"></i>
-            </button>
+            <button class="btn" onclick="openBookingModal('Maven Cohort Strategy')">Get your Maven growth roadmap <i data-lucide="arrow-right"></i></button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- RESULTS WE HELP CREATE -->
-  <section class="results-section section-padding">
-    <div class="container">
-      <div class="section-header text-center reveal-on-scroll reveal-fade-up">
-        <span class="badge badge-green">RESULTS WE HELP CREATE</span>
-        <h2>Beyond One Successful Launch.</h2>
-        <p>Our goal isn't to help you sell one cohort. It's to build a business that can launch successfully again and
-          again.</p>
-      </div>
-
-      <div class="outcomes-grid reveal-on-scroll reveal-fade-up stagger-1">
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Predictable Waitlists</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Higher Landing Page Conversion</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Better Student Quality</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Lower CAC</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Higher Revenue Per Launch</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Strong Founder Brand</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Repeat Enrollments</div>
-        <div class="outcome-card glow-card"><i data-lucide="check-circle-2"></i> Long-term Community Growth</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO THIS IS FOR -->
-  <section class="audience-section section-padding">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="badge badge-green">WHO THIS IS FOR</span>
-        <h2>Who This Is Perfect For</h2>
-        <p>This is perfect if you are:</p>
-      </div>
-
-      <div class="audience-grid">
-        <div class="audience-card">
-          <i data-lucide="rocket"></i>
+    <!-- OUTCOMES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
           <div>
-            <h4>Launching your first Maven cohort</h4>
-            <p>Set up positioning, waitlist and launch funnels right from day one.</p>
+            <span class="eyebrow">Results we help create</span>
+            <h2>Beyond one <em>successful launch.</em></h2>
+          </div>
+          <p>Our goal isn't to help you sell one cohort. It's to build a business that launches successfully again and
+            again.</p>
+        </div>
+
+        <div class="outcomes reveal-on-scroll">
+          <div class="outcome"><i data-lucide="check"></i>Predictable waitlists</div>
+          <div class="outcome"><i data-lucide="check"></i>Higher landing page conversion</div>
+          <div class="outcome"><i data-lucide="check"></i>Better student quality</div>
+          <div class="outcome"><i data-lucide="check"></i>Lower CAC</div>
+          <div class="outcome"><i data-lucide="check"></i>Higher revenue per launch</div>
+          <div class="outcome"><i data-lucide="check"></i>A strong founder brand</div>
+          <div class="outcome"><i data-lucide="check"></i>Repeat enrollments</div>
+          <div class="outcome"><i data-lucide="check"></i>Long-term community growth</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO THIS IS FOR -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <div>
+            <span class="eyebrow">Who this is for</span>
+            <h2>A fit if you're…</h2>
           </div>
         </div>
 
-        <div class="audience-card">
-          <i data-lucide="calendar"></i>
+        <div class="fit reveal-on-scroll">
+          <div class="fit-item"><span class="ico"><i data-lucide="rocket"></i></span><h3>Launching your first Maven cohort</h3><p>Get positioning, waitlist and launch funnels right from day one.</p></div>
+          <div class="fit-item"><span class="ico"><i data-lucide="calendar"></i></span><h3>Preparing your next launch</h3><p>Sharpen messaging, email countdowns and webinar conversion.</p></div>
+          <div class="fit-item"><span class="ico"><i data-lucide="trending-up"></i></span><h3>Struggling to fill cohorts</h3><p>Break demand plateaus and fill empty seats from your waitlist.</p></div>
+          <div class="fit-item"><span class="ico"><i data-lucide="users"></i></span><h3>Building an audience</h3><p>Turn social followers into high-intent waitlist buyers.</p></div>
+          <div class="fit-item"><span class="ico"><i data-lucide="target"></i></span><h3>Looking to scale beyond referrals</h3><p>Build predictable paid acquisition and organic outbound engines.</p></div>
+          <div class="fit-item"><span class="ico"><i data-lucide="award"></i></span><h3>Building a premium education business</h3><p>Move beyond one-off launches to a lasting, category-leading brand.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
           <div>
-            <h4>Preparing your next launch</h4>
-            <p>Optimize messaging, email countdowns and webinar conversion funnels.</p>
+            <span class="eyebrow">Our process</span>
+            <h2>From idea to <em>sold-out cohort.</em></h2>
           </div>
+          <p>A four-phase framework that takes your course from concept to a repeatable, multi-cohort revenue engine.</p>
         </div>
 
-        <div class="audience-card">
-          <i data-lucide="trending-up"></i>
-          <div>
-            <h4>Struggling to fill cohorts</h4>
-            <p>Eliminate demand plateaus and replace empty seats with waitlist leads.</p>
+        <div class="steps">
+          <div class="step reveal-on-scroll stagger-1">
+            <div class="bar"></div>
+            <span class="n">01</span>
+            <h3>Discover</h3>
+            <p>Foundation &amp; strategic alignment.</p>
+            <div class="tags-list"><span>Audience</span><span>Market</span><span>Positioning</span><span>Offer</span></div>
           </div>
-        </div>
-
-        <div class="audience-card">
-          <i data-lucide="users"></i>
-          <div>
-            <h4>Building an audience</h4>
-            <p>Turn social followers into high-intent waitlist buyers.</p>
+          <div class="step reveal-on-scroll stagger-2">
+            <div class="bar"></div>
+            <span class="n">02</span>
+            <h3>Build</h3>
+            <p>Assets &amp; conversion funnels.</p>
+            <div class="tags-list"><span>Brand</span><span>Messaging</span><span>Landing pages</span><span>Funnels</span></div>
           </div>
-        </div>
-
-        <div class="audience-card">
-          <i data-lucide="target"></i>
-          <div>
-            <h4>Looking to scale beyond referrals</h4>
-            <p>Build predictable paid acquisition and organic outbound engines.</p>
+          <div class="step featured reveal-on-scroll stagger-3">
+            <div class="bar"></div>
+            <span class="n">03 · Execution</span>
+            <h3>Launch</h3>
+            <p>Demand capture &amp; cohort enrollment.</p>
+            <div class="tags-list"><span>Waitlist</span><span>Ads</span><span>Email</span><span>Community</span></div>
           </div>
-        </div>
-
-        <div class="audience-card">
-          <i data-lucide="award"></i>
-          <div>
-            <h4>Building a premium education business</h4>
-            <p>Scale beyond one-off launches into an enduring category-leading brand.</p>
+          <div class="step reveal-on-scroll stagger-4">
+            <div class="bar"></div>
+            <span class="n">04</span>
+            <h3>Scale</h3>
+            <p>Optimization &amp; multi-cohort run rate.</p>
+            <div class="tags-list"><span>Optimize</span><span>Retarget</span><span>Referrals</span><span>Repeat</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- OUR PROCESS SECTION -->
-  <section class="process-section section-padding" id="process">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="badge badge-green"><i data-lucide="git-merge"></i> OUR PROCESS</span>
-        <h2>From Idea To Sold-Out Cohort</h2>
-        <p>A proven 4-phase framework engineered to take your course from initial concept to a repeatable, multi-cohort
-          revenue engine.</p>
-      </div>
-
-      <div class="process-funnel-grid">
-        <!-- Step 1: Discover -->
-        <div class="process-step-card">
-          <div class="process-step-badge">1</div>
-          <h3>Discover</h3>
-          <p class="step-desc">Foundation & strategic alignment</p>
-
-          <div class="process-bullets">
-            <div class="process-bullet-item"><i data-lucide="users"></i> Audience</div>
-            <div class="process-bullet-item"><i data-lucide="globe"></i> Market</div>
-            <div class="process-bullet-item"><i data-lucide="target"></i> Positioning</div>
-            <div class="process-bullet-item"><i data-lucide="gift"></i> Offer</div>
-          </div>
-        </div>
-
-        <!-- Step 2: Build -->
-        <div class="process-step-card">
-          <div class="process-step-badge">2</div>
-          <h3>Build</h3>
-          <p class="step-desc">Assets & conversion funnel creation</p>
-
-          <div class="process-bullets">
-            <div class="process-bullet-item"><i data-lucide="award"></i> Brand</div>
-            <div class="process-bullet-item"><i data-lucide="message-square"></i> Messaging</div>
-            <div class="process-bullet-item"><i data-lucide="layout"></i> Landing Pages</div>
-            <div class="process-bullet-item"><i data-lucide="layers"></i> Funnels</div>
-          </div>
-        </div>
-
-        <!-- Step 3: Launch -->
-        <div class="process-step-card featured">
-          <div class="featured-tag">Execution</div>
-          <div class="process-step-badge">3</div>
-          <h3>Launch</h3>
-          <p class="step-desc">Demand capture & cohort enrollment</p>
-
-          <div class="process-bullets">
-            <div class="process-bullet-item"><i data-lucide="trending-up"></i> Waitlist</div>
-            <div class="process-bullet-item"><i data-lucide="megaphone"></i> Ads</div>
-            <div class="process-bullet-item"><i data-lucide="mail"></i> Email</div>
-            <div class="process-bullet-item"><i data-lucide="users"></i> Community</div>
-          </div>
-        </div>
-
-        <!-- Step 4: Scale -->
-        <div class="process-step-card">
-          <div class="process-step-badge">4</div>
-          <h3>Scale</h3>
-          <p class="step-desc">Optimization & multi-cohort run rate</p>
-
-          <div class="process-bullets">
-            <div class="process-bullet-item"><i data-lucide="sliders"></i> Optimize</div>
-            <div class="process-bullet-item"><i data-lucide="repeat"></i> Retarget</div>
-            <div class="process-bullet-item"><i data-lucide="share-2"></i> Referrals</div>
-            <div class="process-bullet-item"><i data-lucide="refresh-cw"></i> Repeat</div>
+    <!-- FINAL CTA -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-box reveal-on-scroll">
+          <span class="eyebrow">Ready to build your engine</span>
+          <h2 style="margin-top: 20px;">Your course deserves more than <em>one great launch.</em></h2>
+          <p>Let's build a growth engine that keeps filling cohorts, launch after launch.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" onclick="openBookingModal('Maven Growth Strategy')">Book your Maven strategy session <i data-lucide="arrow-right"></i></button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA SECTION -->
-  <section class="final-cta-section" id="contact">
-    <div class="container">
-      <div class="cta-box">
-        <span class="badge badge-green"
-          style="background: rgba(255,255,255,0.15); color: #FFF; border-color: rgba(255,255,255,0.3);">READY TO BUILD
-          YOUR ENGINE</span>
-        <h2>Your Course Deserves More Than One Great Launch.</h2>
-        <p>Let's build a growth engine that keeps filling cohorts—launch after launch.</p>
-
-        <div class="hero-ctas">
-          <button class="btn btn-primary btn-lg" style="background: #FFFFFF; color: var(--secondary);"
-            onclick="openBookingModal('Maven Growth Strategy')">
-            <i data-lucide="calendar"></i> Book Your Maven Growth Strategy Session
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="footer-logo-img">
+          <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs">
+          <p>No vanity metrics. Just business growth.</p>
         </div>
 
-        <div class="footer-col">
+        <div>
           <h4>Services</h4>
           <div class="footer-links">
-            <a href="index.html#services">GTM Strategy</a>
-            <a href="index.html#services">Building Revenue Engines</a>
-            <a href="index.html#services">Brand Strategy</a>
-            <a href="index.html#services">AI Automations & Workflows</a>
-            <a href="index.html#services">AI Product & Tech Dev</a>
-            <a href="index.html#services">Fractional Growth Leadership</a>
+            <a href="index.html#services">GTM strategy</a>
+            <a href="index.html#services">Revenue engines</a>
+            <a href="index.html#services">Brand strategy</a>
+            <a href="index.html#services">AI automations &amp; workflows</a>
+            <a href="index.html#services">AI product &amp; tech development</a>
+            <a href="index.html#services">Fractional growth leadership</a>
           </div>
         </div>
 
-        <div class="footer-col">
+        <div>
           <h4>Solutions</h4>
           <div class="footer-links">
-            <a href="index.html#solutions">For AI & Product Companies</a>
-            <a href="index.html#solutions">For SaaS</a>
-            <a href="maven-growth.html">For Maven Instructors</a>
-            <a href="index.html#solutions">For Startups</a>
+            <a href="index.html#solutions">AI &amp; product companies</a>
+            <a href="index.html#solutions">SaaS</a>
+            <a href="maven-growth.html">Maven instructors</a>
+            <a href="index.html#solutions">Startups</a>
           </div>
         </div>
 
-        <div class="footer-col">
+        <div>
           <h4>Company</h4>
           <div class="footer-links">
-            <a href="index.html#about">About Us</a>
-            <a href="index.html#cases">Case Studies</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#cases">Case studies</a>
             <a href="index.html#insights">Insights</a>
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a onclick="openBookingModal('Maven Cohort Strategy')">Book Strategy Call</a>
+            <a href="privacy-policy.html">Privacy policy</a>
+            <button onclick="openBookingModal('Maven Cohort Strategy')">Book a strategy call</button>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Exito Labs. All rights reserved. Global footprints in India • USA • Latin America • Singapore.</div>
-        <div>No vanity metrics. Just business growth.</div>
+        <div>© 2026 Exito Labs. All rights reserved.</div>
+        <div>India · USA · Latin America · Singapore</div>
       </div>
     </div>
   </footer>
 
   <!-- MODAL: STRATEGY CALL BOOKING -->
-  <div class="modal-backdrop" id="booking-modal">
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
     <div class="modal-container">
-      <button class="modal-close-btn" onclick="closeModal('booking-modal')"><i data-lucide="x"></i></button>
+      <button class="modal-close-btn" onclick="closeModal('booking-modal')" aria-label="Close"><i data-lucide="x"></i></button>
       <div id="booking-modal-content">
-        <h2 style="margin-bottom: 0.5rem; color: var(--secondary);">Book Your Maven Growth Strategy Session</h2>
-        <p style="margin-bottom: 1.5rem;">Select your current cohort goals to get an actionable growth roadmap on our
-          30-min strategy call.</p>
+        <span class="badge" style="margin-bottom: 1rem;">30-minute call</span>
+        <h2 id="booking-title" style="margin-bottom: 0.5rem;">Book your Maven growth strategy session</h2>
+        <p style="margin-bottom: 1.75rem;">Share your cohort goals and we'll bring an actionable growth roadmap to the call.</p>
 
         <form id="booking-form" onsubmit="handleBookingSubmit(event)">
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-name">Full Name</label>
-            <input type="text" id="booking-name" name="name" class="text-input" placeholder="e.g. Sarah Jenkins"
-              required>
+            <label for="booking-name">Full name</label>
+            <input type="text" id="booking-name" name="name" class="text-input" placeholder="Sarah Jenkins" autocomplete="name" required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-email">Work Email</label>
-            <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com"
-              required>
+            <label for="booking-email">Work email</label>
+            <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com" autocomplete="email" required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-link">Maven Course / Profile Link</label>
-            <input type="text" id="booking-link" name="link" class="text-input"
-              placeholder="https://maven.com/your-course" required>
+            <label for="booking-link">Maven course / profile link</label>
+            <input type="text" id="booking-link" name="link" class="text-input" placeholder="https://maven.com/your-course" autocomplete="url" required>
           </div>
-          <div class="form-group" style="margin-bottom: 1.5rem;">
-            <label for="booking-focus">Primary Focus Area</label>
+          <div class="form-group" style="margin-bottom: 1.75rem;">
+            <label for="booking-focus">Primary focus area</label>
             <select id="booking-focus" name="focus" class="select-input" onchange="toggleFocusOther(this)">
               <option selected>Maven Cohort Acceleration</option>
               <option>GTM Strategy & Product Launch</option>
@@ -728,28 +474,26 @@
               <option>Fractional CMO Leadership</option>
               <option value="Others">Others</option>
             </select>
-            <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Please specify your primary focus area..." style="margin-top: 0.75rem; display: none;">
+            <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Please specify your focus area" style="display: none;">
           </div>
 
           <button type="submit" id="booking-submit-btn" class="btn btn-primary" style="width: 100%;">
-            <span>Confirm Call Request</span> <i data-lucide="check-circle"></i>
+            <span>Request my call</span> <i data-lucide="arrow-right"></i>
           </button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: GENERIC DETAILS VIEWER -->
-  <div class="modal-backdrop" id="details-modal">
+  <!-- MODAL: DETAILS VIEWER -->
+  <div class="modal-backdrop" id="details-modal" role="dialog" aria-modal="true">
     <div class="modal-container">
-      <button class="modal-close-btn" onclick="closeModal('details-modal')"><i data-lucide="x"></i></button>
-      <div id="details-modal-content">
-        <!-- Injected via JavaScript -->
-      </div>
+      <button class="modal-close-btn" onclick="closeModal('details-modal')" aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="details-modal-content"></div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 
 </html>
