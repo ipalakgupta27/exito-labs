@@ -23,7 +23,7 @@
           document.documentElement.setAttribute('data-theme', t);
       })();
   </script>
-  <link rel="stylesheet" href="home.css?v=8">
+  <link rel="stylesheet" href="home.css?v=14">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
 
@@ -32,7 +32,7 @@
   <!-- HEADER -->
   <header class="header header-wrapper">
     <div class="container nav">
-      <a href="index.html" class="brand" aria-label="Exito Labs home"><span class="wordmark">Exito <span>Labs</span></span></a>
+      <a href="index.html" class="brand" aria-label="Exito Labs home"><img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="brand-logo" width="726" height="160"></a>
 
       <nav class="nav-menu" id="nav-menu" aria-label="Main">
         <a href="index.html#services" class="nav-link">Services</a>
@@ -192,7 +192,7 @@
                   <circle cx="78" cy="78" r="60" style="stroke: var(--donut-b);" stroke-dasharray="69.63 307.36" stroke-dashoffset="-203.58"></circle>
                   <circle cx="78" cy="78" r="60" style="stroke: var(--donut-unknown);" stroke-dasharray="99.79 277.20" stroke-dashoffset="-275.20"></circle>
                 </svg>
-                <div class="donut-center"><b>226</b><small>paying students</small></div>
+                <div class="donut-center"><b>226</b><small>students</small></div>
               </div>
               <ul class="donut-legend">
                 <li><i style="background: var(--donut-a);"></i>Found it on Maven <b>54%</b></li>
@@ -486,7 +486,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="wordmark">Exito <span>Labs</span></span>
+          <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="brand-logo" width="726" height="160">
           <p>No vanity metrics. Just business growth.</p>
         </div>
 
@@ -536,39 +536,47 @@
     <div class="modal-container">
       <button class="modal-close-btn" onclick="closeModal('booking-modal')" aria-label="Close"><i data-lucide="x"></i></button>
       <div id="booking-modal-content">
-        <span class="badge" style="margin-bottom: 1rem;">30-minute call</span>
-        <h2 id="booking-title" style="margin-bottom: 0.5rem;">Book your Maven growth strategy session</h2>
-        <p style="margin-bottom: 1.75rem;">Share your cohort goals and we'll bring an actionable growth roadmap to the call.</p>
+        <span class="badge" style="margin-bottom: 1rem;">Free · 30 minutes</span>
+        <h2 id="booking-title" style="margin-bottom: 0.5rem;">Book your Maven growth call</h2>
+        <p style="margin-bottom: 1.75rem;">Tell us about your cohort. You'll leave with a clear plan for your next launch, whether or not we work together.</p>
 
         <form id="booking-form" onsubmit="handleBookingSubmit(event)">
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-name">Full name</label>
+            <label for="booking-name">Your name</label>
             <input type="text" id="booking-name" name="name" class="text-input" placeholder="Sarah Jenkins" autocomplete="name" required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-email">Work email</label>
-            <input type="email" id="booking-email" name="email" class="text-input" placeholder="sarah@company.com" autocomplete="email" required>
+            <label for="booking-email">Email</label>
+            <input type="email" id="booking-email" name="email" class="text-input" placeholder="you@email.com" autocomplete="email" required>
           </div>
           <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="booking-link">Maven course / profile link</label>
-            <input type="text" id="booking-link" name="link" class="text-input" placeholder="https://maven.com/your-course" autocomplete="url" required>
+            <label for="booking-link">Maven course or profile link <span style="opacity: 0.6; font-weight: 400;">(optional)</span></label>
+            <input type="text" id="booking-link" name="link" class="text-input" placeholder="https://maven.com/your-course" autocomplete="url">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="booking-stage">Where are you right now?</label>
+            <select id="booking-stage" name="stage" class="select-input">
+              <option>Planning my first cohort</option>
+              <option>Run 1–2 cohorts, seats are hard to fill</option>
+              <option>Selling out, want to scale</option>
+            </select>
           </div>
           <div class="form-group" style="margin-bottom: 1.75rem;">
-            <label for="booking-focus">Primary focus area</label>
+            <label for="booking-focus">What do you need most help with?</label>
             <select id="booking-focus" name="focus" class="select-input" onchange="toggleFocusOther(this)">
-              <option selected>Maven Cohort Acceleration</option>
-              <option>GTM Strategy & Product Launch</option>
-              <option>Fixing Funnel & Revenue Leaks</option>
-              <option>AI Automation & Growth Systems</option>
-              <option>Brand Positioning & Messaging</option>
-              <option>Fractional CMO Leadership</option>
-              <option value="Others">Others</option>
+              <option selected>Maven cohort growth</option>
+              <option>Positioning, offer &amp; pricing</option>
+              <option>Planning a launch</option>
+              <option>Getting more customers or students</option>
+              <option>Funnel, email &amp; conversion</option>
+              <option>AI automations &amp; workflows</option>
+              <option value="Others">Something else</option>
             </select>
-            <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Please specify your focus area" style="display: none;">
+            <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Tell us briefly" style="display: none;">
           </div>
 
           <button type="submit" id="booking-submit-btn" class="btn btn-primary" style="width: 100%;">
-            <span>Request my call</span> <i data-lucide="arrow-right"></i>
+            <span>Request my free call</span> <i data-lucide="arrow-right"></i>
           </button>
         </form>
       </div>
@@ -583,7 +591,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=13"></script>
 </body>
 
 </html>

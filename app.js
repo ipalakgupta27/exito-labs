@@ -143,16 +143,27 @@ function toggleFocusOther(selectElement) {
   }
 }
 
-function openBookingModal(focusArea) {
+function openBookingModal(focusArea, stage) {
   const modal = document.getElementById('booking-modal');
   if (modal) {
     modal.classList.add('open');
-    const select = modal.querySelector('select');
+    const stageSelect = modal.querySelector('#booking-stage');
+    if (stageSelect) {
+      stageSelect.selectedIndex = 0;
+      for (let i = 0; stage && i < stageSelect.options.length; i++) {
+        if (stageSelect.options[i].value === stage) {
+          stageSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+    const select = modal.querySelector('#booking-focus');
     if (select) {
       if (focusArea) {
+        const wantsMaven = focusArea.toLowerCase().includes('maven');
         let matched = false;
         for (let i = 0; i < select.options.length; i++) {
-          if (select.options[i].text.toLowerCase().includes('maven') || select.options[i].value === focusArea) {
+          if (select.options[i].value === focusArea || (wantsMaven && select.options[i].text.toLowerCase().includes('maven'))) {
             select.selectedIndex = i;
             matched = true;
             break;
@@ -165,6 +176,9 @@ function openBookingModal(focusArea) {
           opt.selected = true;
           select.appendChild(opt);
         }
+      } else {
+        const defaultIndex = [...select.options].findIndex(o => o.defaultSelected);
+        select.selectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
       }
       toggleFocusOther(select);
     }
@@ -349,52 +363,42 @@ function openServiceModal(key) {
 
 // Case Studies Modal
 const caseStudiesData = {
-  synth: {
-    client: "SynthAI (San Francisco, USA)",
-    title: "Positioning & GTM Strategy for B2B AI Developer Platform",
-    metric: "+280% Qualified Enterprise Leads",
-    challenge: "SynthAI possessed state-of-the-art AI model technology but struggled with generic messaging that failed to convert technical enterprise buyers.",
-    solution: "Exito Labs re-architected their positioning from 'Generic AI Platform' to 'Enterprise Automated Workflow Engine', established clear ICP personas, and launched outbound AI demo funnels.",
+  cohort: {
+    client: "AI course instructor · Global",
+    title: "From $34K to $391K a Cohort",
+    metric: "11x Revenue per Cohort",
+    challenge: "When we started, the course had just made $34,059 in one cohort.",
+    solution: "We ran growth and revenue end to end: positioning and pricing, LinkedIn and YouTube content from about an hour of the instructor's time each week, launch emails and ads, and a push up the platform's trending list.",
     results: [
-      "+280% increase in inbound demo requests from Fortune 2000 companies",
-      "Sales cycle reduced from 120 days to 45 days",
-      "Closed $3.2M in net new ARR within 2 quarters"
+      "One cohort grew to $390,786, more than 11x where it started",
+      "$1.67M earned across the 7 cohorts we ran growth for",
+      "#1 trending course on the platform, and 54% of the latest 226 paying students found it there",
+      "After we stepped away, the next cohort made $13,539"
     ]
   },
-  cloudscale: {
-    client: "CloudScale (Bengaluru, India)",
-    title: "Building Predictable Self-Serve & Sales-Led Revenue Engine",
-    metric: "3.8x ARR Growth in 9 Months",
-    challenge: "High website traffic but severe drop-off during the 14-day free trial period due to unguided onboarding.",
-    solution: "Implemented interactive onboarding checklists, behavior-triggered email sequences, and transparent usage-based pricing tiers.",
+  bootcamp: {
+    client: "AI instructor · New bootcamp",
+    title: "Launching a New Bootcamp",
+    metric: "$18K → $102K by Run Two",
+    challenge: "The instructor wanted to launch a new, shorter bootcamp alongside their main course.",
+    solution: "We ran LinkedIn ads to collect sign-ups, then sent launch emails that turned those sign-ups into paying students.",
     results: [
-      "Trial-to-paid conversion increased from 12.8% to 37.4%",
-      "3.8x ARR growth scaling from $400k to $1.52M ARR",
-      "Net Revenue Retention (NRR) reached 124%"
+      "94,760 people saw the ads and 502 signed up, at $2.43 each (35% cheaper than before)",
+      "$3,000 in ad spend brought back $29,257 in sales, about 10x",
+      "Revenue grew from $18K in the first run to $102K in the second",
+      "$127,101 earned from 416 students so far"
     ]
   },
-  finpulse: {
-    client: "FinPulse (London, UK)",
-    title: "Enterprise Positioning & Automated Outbound Pipeline Engine",
-    metric: "+320% Enterprise Pipeline Growth",
-    challenge: "FinPulse had a powerful B2B fintech analytics API but struggled to open doors with enterprise banking and compliance executives.",
-    solution: "Exito Labs re-engineered their ICP targeting, built automated prospect enrichment workflows, and launched targeted C-suite account-based outreach campaigns.",
+  waitlist: {
+    client: "AI career app · Startup",
+    title: "Building a Waitlist Before Launch",
+    metric: "Waitlist 2,251 → 7,912 in 4 Months",
+    challenge: "An early-stage AI career app needed to build demand for its product.",
+    solution: "We set up and ran its content, a Substack newsletter and 13 automated emails, all aimed at growing the waitlist.",
     results: [
-      "+320% increase in enterprise qualified sales pipeline within 4 months",
-      "Average contract deal size increased from $45k to $140k ARR",
-      "Outbound meeting booking rate increased from 1.2% to 5.8%"
-    ]
-  },
-  maven: {
-    client: "Maven Instructors (Global)",
-    title: "Brand Authority & Audience Engine for High-Ticket Cohort",
-    metric: "100% Cohort Capacity Sold Out",
-    challenge: "Instructor needed to transition from sporadic social media posts to a predictable cohort enrollment funnel for a $2,500 course.",
-    solution: "Built a high-converting lead magnet framework, automated email nurture engine, and strategic LinkedIn breakdown posts.",
-    results: [
-      "50/50 cohort seats sold out 3 weeks before launch",
-      "$125,000 revenue generated per cohort run",
-      "Waitlist built with 400+ qualified applicants for next cohort"
+      "Waitlist grew from 2,251 to 7,912 in four months",
+      "Newsletter readers grew from 734 to 7,174 in six months",
+      "Monthly active website users grew from 604 to 2,200+"
     ]
   }
 };
@@ -443,77 +447,143 @@ function openCaseModal(key) {
   }
 }
 
-// 60-Second Diagnostic Audit Modal
-function openDiagnosticModal() {
-  const content = `
-    <div style="text-align: left;" id="diagnostic-step-1">
-      <span class="badge badge-green" style="margin-bottom: 0.75rem;">60-SECOND AUDIT</span>
-      <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Where is your funnel leaking revenue?</h2>
-      <p style="margin-bottom: 1.5rem;">Answer 3 quick questions to get an instant bottleneck diagnosis.</p>
-
-      <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
-        <label style="font-weight: 700;">1. What best describes your primary goal right now?</label>
-        <button class="btn btn-outline" style="justify-content: flex-start;" onclick="runDiagnosticStep2('Launch new product to market')">🚀 Launching a new product / entering market</button>
-        <button class="btn btn-outline" style="justify-content: flex-start;" onclick="runDiagnosticStep2('Scaling pipeline and leads')">⚡ Accelerating existing pipeline & ARR</button>
-        <button class="btn btn-outline" style="justify-content: flex-start;" onclick="runDiagnosticStep2('Improving trial conversion & retention')">🔒 Fixing low trial conversion & user churn</button>
-      </div>
-    </div>
-  `;
-
-  const detailsContainer = document.getElementById('details-modal-content');
-  if (detailsContainer) {
-    detailsContainer.innerHTML = content;
-    lucide.createIcons();
-    document.getElementById('details-modal').classList.add('open');
+// 60-Second Launch Check Modal
+const launchCheck = {
+  stages: {
+    'Pre-launch': { label: "I'm about to launch", offer: 'GTM Sprint', time: '2 weeks' },
+    'Launched, sales are inconsistent': { label: "I've launched, but sales are slow or random", offer: 'Launch Partner', time: '6–8 weeks' },
+    'Growing, want it predictable': { label: "Sales are coming in, I want them predictable", offer: 'Growth Retainer', time: 'Monthly' }
+  },
+  struggles: {
+    clarity: {
+      label: "People don't quite get what I offer",
+      title: 'Your message needs to land faster',
+      focus: 'Positioning, offer & pricing',
+      tips: [
+        'Write one line: "I help [who] get [result] without [pain]." Make it the first thing on your page.',
+        'Read it to five people you want as customers. If they can\'t repeat it back, simplify it.',
+        'Put your price next to the result it delivers, not next to a list of features.'
+      ]
+    },
+    reach: {
+      label: "Not enough of the right people see it",
+      title: 'You need reach where your buyers already are',
+      focus: 'Getting more customers or students',
+      tips: [
+        'Pick the one channel your buyers use most and post there three times a week.',
+        'Offer a free guide or session so readers join your email list, not just follow you.',
+        'Find one creator or community with your audience and offer them something useful.'
+      ]
+    },
+    convert: {
+      label: "People are interested, but don't buy",
+      title: 'Interest needs a path to purchase',
+      focus: 'Funnel, email & conversion',
+      tips: [
+        'Put proof (results, quotes, numbers) right next to your buy button.',
+        'Send every sign-up three to five emails that answer the doubts stopping them.',
+        'Give people a real reason to buy now, such as a start date, seat limit or early price.'
+      ]
+    },
+    repeat: {
+      label: "Every launch feels like starting from zero",
+      title: 'You need a launch system, not a launch',
+      focus: 'Planning a launch',
+      tips: [
+        'Keep a waitlist open between launches so demand builds while you teach or build.',
+        'Write down your launch calendar and reuse what worked, step by step.',
+        'Automate follow-ups and reminders so they run without you.'
+      ]
+    }
   }
+};
+
+function renderLaunchCheck(html) {
+  const detailsContainer = document.getElementById('details-modal-content');
+  if (!detailsContainer) return;
+  detailsContainer.innerHTML = html;
+  if (window.lucide) lucide.createIcons();
+  document.getElementById('details-modal').classList.add('open');
 }
 
-function runDiagnosticStep2(goal) {
-  const content = `
+function openDiagnosticModal() {
+  const opts = Object.entries(launchCheck.stages).map(([key, s]) =>
+    `<button class="btn btn-outline" onclick="runDiagnosticStep2('${key}')">${s.label}</button>`).join('');
+  renderLaunchCheck(`
     <div style="text-align: left;">
-      <span class="badge badge-green" style="margin-bottom: 0.75rem;">DIAGNOSIS COMPLETE</span>
-      <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Audit Result & Recommendation</h2>
-      <p style="margin-bottom: 1.25rem;">Based on your focus on <strong>"${goal}"</strong>:</p>
+      <span class="badge badge-green" style="margin-bottom: 0.75rem;">60-second launch check</span>
+      <h2 style="margin-bottom: 1.25rem;">What's holding your sales back?</h2>
+      <div class="check-step">Question 1 of 2</div>
+      <p class="check-q">Where are you right now?</p>
+      <div class="check-opts">${opts}</div>
+    </div>
+  `);
+}
 
-      <div style="background: var(--tertiary-light); border: 1px solid var(--primary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
-        <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Recommended Engine Focus:</h4>
-        <p style="color: var(--secondary); font-weight: 600; margin-bottom: 0.75rem;">Systematic Product Marketing & AI-Driven Outbound Integration</p>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">You are likely losing 30-40% of potential conversions due to positioning gaps and unoptimized buyer touchpoints.</p>
+function runDiagnosticStep2(stage) {
+  const opts = Object.entries(launchCheck.struggles).map(([key, s]) =>
+    `<button class="btn btn-outline" onclick="showDiagnosticResult('${stage}', '${key}')">${s.label}</button>`).join('');
+  renderLaunchCheck(`
+    <div style="text-align: left;">
+      <span class="badge badge-green" style="margin-bottom: 0.75rem;">60-second launch check</span>
+      <h2 style="margin-bottom: 1.25rem;">What's holding your sales back?</h2>
+      <div class="check-step">Question 2 of 2</div>
+      <p class="check-q">What feels hardest right now?</p>
+      <div class="check-opts">${opts}</div>
+    </div>
+  `);
+}
+
+function showDiagnosticResult(stage, struggleKey) {
+  const s = launchCheck.stages[stage];
+  const struggle = launchCheck.struggles[struggleKey];
+  if (!s || !struggle) return;
+  const tips = struggle.tips.map(t => `<li>${t}</li>`).join('');
+  renderLaunchCheck(`
+    <div style="text-align: left;">
+      <span class="badge badge-green" style="margin-bottom: 0.75rem;">Your result</span>
+      <h2 style="margin-bottom: 0.25rem;">${struggle.title}</h2>
+      <div class="check-result">
+        <h4>Three things you can do this week</h4>
+        <ol>${tips}</ol>
       </div>
-
-      <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('details-modal'); openBookingModal();">
-        Get Custom Roadmap on Strategy Call <i data-lucide="arrow-right"></i>
+      <div class="check-offer"><span>Where we'd start with you</span><span><strong>${s.offer}</strong> · ${s.time}</span></div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('details-modal'); openBookingModal('${struggle.focus}', '${stage}');">
+        Talk it through on a free call <i data-lucide="arrow-right"></i>
       </button>
     </div>
-  `;
-
-  const detailsContainer = document.getElementById('details-modal-content');
-  if (detailsContainer) {
-    detailsContainer.innerHTML = content;
-    lucide.createIcons();
-  }
+  `);
 }
 
 /* Calculator Logic */
 function updateCalculator() {
-  const slider = document.getElementById('arr-slider');
-  const arrDisplay = document.getElementById('arr-val');
-  const bottleneck = document.getElementById('calc-bottleneck');
-  const resultArr = document.getElementById('calc-result-arr');
-  const upsideVal = document.getElementById('calc-upside-val');
+  const audienceSlider = document.getElementById('calc-audience');
+  const priceSlider = document.getElementById('calc-price');
+  const conversionSlider = document.getElementById('calc-conversion');
+  const launchesSlider = document.getElementById('calc-launches');
+  const result = document.getElementById('calc-result');
 
-  if (!slider || !bottleneck || !resultArr || !upsideVal) return;
+  if (!audienceSlider || !priceSlider || !conversionSlider || !launchesSlider || !result) return;
 
-  const currentArr = parseFloat(slider.value);
-  const multiplier = parseFloat(bottleneck.value);
+  const audience = parseInt(audienceSlider.value, 10);
+  const price = parseInt(priceSlider.value, 10);
+  const conversion = parseFloat(conversionSlider.value);
+  const launches = parseInt(launchesSlider.value, 10);
 
-  arrDisplay.textContent = '$' + currentArr.toLocaleString();
+  document.getElementById('calc-audience-val').textContent = audience.toLocaleString();
+  document.getElementById('calc-price-val').textContent = '$' + price.toLocaleString();
+  document.getElementById('calc-conversion-val').textContent = conversion + '%';
+  document.getElementById('calc-launches-val').textContent = launches;
 
-  const scaledArr = Math.round(currentArr * multiplier);
-  const upside = scaledArr - currentArr;
+  const customers = Math.round(audience * conversion / 100);
+  const perLaunch = customers * price;
+  const perYear = perLaunch * launches;
+  const perPoint = Math.round(audience * 0.01) * price * launches;
 
-  resultArr.textContent = '$' + scaledArr.toLocaleString();
-  upsideVal.textContent = '+$' + upside.toLocaleString();
+  result.textContent = '$' + perYear.toLocaleString();
+  document.getElementById('calc-customers').textContent = customers.toLocaleString();
+  document.getElementById('calc-per-launch').textContent = '$' + perLaunch.toLocaleString();
+  document.getElementById('calc-per-point').textContent = '+$' + perPoint.toLocaleString() + ' / yr';
 }
 
 /* Insights Modal Viewer */
@@ -570,6 +640,7 @@ async function handleBookingSubmit(event) {
   const nameVal = form.querySelector('#booking-name')?.value || '';
   const emailVal = form.querySelector('#booking-email')?.value || '';
   const linkVal = form.querySelector('#booking-link')?.value || '';
+  const stageVal = form.querySelector('#booking-stage')?.value || '';
   let focusVal = form.querySelector('#booking-focus')?.value || '';
   const focusOtherVal = form.querySelector('#booking-focus-other')?.value?.trim() || '';
 
@@ -579,8 +650,9 @@ async function handleBookingSubmit(event) {
 
   const payload = {
     "Full Name": nameVal,
-    "Work Email": emailVal,
+    "Email": emailVal,
     "Website / Link": linkVal,
+    "Stage": stageVal,
     "Primary Focus Area": focusVal,
     "_subject": `New Strategy Call Request from ${nameVal}`,
     "_template": "table",
