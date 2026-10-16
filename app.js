@@ -372,8 +372,7 @@ const caseStudiesData = {
     results: [
       "One cohort grew to $390,786, more than 11x where it started",
       "$1.67M earned across the 7 cohorts we ran growth for",
-      "#1 trending course on the platform, and 54% of the latest 226 paying students found it there",
-      "After we stepped away, the next cohort made $13,539"
+      "#1 trending course on the platform, and 54% of the latest 226 paying students found it there"
     ]
   },
   bootcamp: {
@@ -710,6 +709,8 @@ function initScrollProgressBar(showBar = true) {
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolled = (winScroll / height) * 100;
     if (progressBar) progressBar.style.width = scrolled + '%';
+    const scrollLine = document.getElementById('scroll-progress-line');
+    if (scrollLine) scrollLine.style.width = scrolled + '%';
 
     if (headerWrapper) {
       if (winScroll > 40) {
