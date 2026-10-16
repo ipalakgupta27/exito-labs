@@ -23,7 +23,7 @@
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
-    <link rel="stylesheet" href="home.css?v=14">
+    <link rel="stylesheet" href="home.css?v=15">
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
 
@@ -37,13 +37,12 @@
             <nav class="nav-menu" id="nav-menu" aria-label="Main">
                 <a href="#services" class="nav-link">Services</a>
                 <a href="#cases" class="nav-link">Case Studies</a>
-                <a href="#approach" class="nav-link">Approach</a>
-                <a href="#insights" class="nav-link">Insights</a>
+                <a href="#approach" class="nav-link">How we work</a>
                 <a href="maven-growth.html" class="nav-link">Instructors</a>
             </nav>
 
             <div class="nav-actions">
-                <button class="btn btn-primary btn-sm nav-cta" onclick="openBookingModal()" aria-label="Book a strategy call">
+                <button class="btn btn-primary btn-sm nav-cta" onclick="openBookingModal()" aria-label="Book a free GTM call">
                     <i data-lucide="calendar"></i> <span>Book a call</span>
                 </button>
                 <button class="theme-toggle" id="theme-toggle" aria-label="Switch light or dark theme">
@@ -72,7 +71,7 @@
                             <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
                                 Book a free GTM call <i data-lucide="arrow-right"></i>
                             </button>
-                            <a href="#solutions" class="btn btn-secondary btn-lg">Find your starting point</a>
+                            <a href="#offers" class="btn btn-secondary btn-lg">Find your starting point</a>
                         </div>
                         <ul class="hero-points">
                             <li><i data-lucide="check"></i> Built for solo &amp; small teams</li>
@@ -120,7 +119,7 @@
         <section class="logos" aria-label="Clients">
             <div class="container">
                 <div class="logos-head">
-                    <strong>Trusted by founders, startups &amp; educators building globally.</strong>
+                    <strong>Businesses we've helped grow</strong>
                     <span>India · USA · Latin America · Singapore</span>
                 </div>
             </div>
@@ -177,6 +176,50 @@
                             Take the check <i data-lucide="arrow-right"></i>
                         </button>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CASE STUDIES -->
+        <section class="section" id="cases">
+            <div class="container">
+                <div class="section-head reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">Case studies</span>
+                        <h2>Real businesses. <em>Real growth.</em></h2>
+                    </div>
+                    <p>Every number comes from our clients' own dashboards. Names are withheld for privacy, but we're happy to walk you through the dashboards on a call.</p>
+                </div>
+
+                <div class="cases">
+                    <a class="case reveal-on-scroll stagger-1" href="case-ai-course.html">
+                        <span class="case-meta"><span>AI course · Global</span><span class="badge">Instructor</span></span>
+                        <span class="metric">$34K → $391K per cohort</span>
+                        <h3>Took a cohort course to #1 trending on its platform</h3>
+                        <p>Positioning, pricing, content and launch campaigns across 7 cohorts brought in $1.67M, with one cohort earning 11x where it started.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                    <a class="case reveal-on-scroll stagger-2" href="case-bootcamp-launch.html">
+                        <span class="case-meta"><span>AI bootcamp · Global</span><span class="badge">New launch</span></span>
+                        <span class="metric">10x return on ad spend</span>
+                        <h3>Launched a new bootcamp: $18K to $102K by run two</h3>
+                        <p>LinkedIn ads at $2.43 per sign-up, 35% cheaper than before, plus launch emails turned $3,000 of ads into $29,257 in sales.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                    <a class="case reveal-on-scroll stagger-3" href="case-ai-career-app.html">
+                        <span class="case-meta"><span>AI career app · Startup</span><span class="badge">Founder</span></span>
+                        <span class="metric">Waitlist 3.5x in 4 months</span>
+                        <h3>Built a waitlist engine for a new AI product</h3>
+                        <p>Content, a newsletter and 13 automated emails took the waitlist from 2,251 to 7,912 and newsletter readers from 734 to 7,174.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="proof-strip reveal-on-scroll">
+                    <div><strong>2.33M</strong><span>LinkedIn impressions in a year for one instructor</span></div>
+                    <div><strong>130 → 7,704</strong><span>newsletter readers in six months</span></div>
+                    <div><strong>15,046</strong><span>students in year one of a LinkedIn Learning course</span></div>
+                    <div><strong>$0 → $4,889</strong><span>a year from paid newsletter readers</span></div>
                 </div>
             </div>
         </section>
@@ -300,6 +343,12 @@
                         <button class="btn btn-secondary" onclick="openBookingModal('Getting more customers or students', 'Growing, want it predictable')">Talk about a retainer <i data-lucide="arrow-right"></i></button>
                     </div>
                 </div>
+
+                <a class="offer-banner reveal-on-scroll" href="maven-growth.html">
+                    <span class="ico"><i data-lucide="graduation-cap"></i></span>
+                    <span><strong>Teaching a course or cohort?</strong> See how we fill seats from a waitlist, justify premium pricing and make every launch stronger than the last.</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
             </div>
         </section>
 
@@ -308,166 +357,34 @@
             <div class="container">
                 <div class="section-head reveal-on-scroll">
                     <div>
-                        <span class="eyebrow">Our approach</span>
-                        <h2>How we work</h2>
+                        <span class="eyebrow">How we work</span>
+                        <h2>We judge ourselves on one thing: <em>what you earn.</em></h2>
                     </div>
-                    <p>A four-phase framework to build and scale your revenue engine.</p>
+                    <p>No vanity metrics and no long contracts. Here's what working with us looks like.</p>
                 </div>
 
-                <div class="steps">
-                    <div class="step reveal-on-scroll stagger-1">
-                        <div class="bar"></div>
-                        <span class="n">01</span>
-                        <h3>Discover</h3>
-                        <p>Deep audits of your market, customers, goals and current growth bottlenecks.</p>
-                    </div>
-                    <div class="step reveal-on-scroll stagger-2">
-                        <div class="bar"></div>
-                        <span class="n">02</span>
-                        <h3>Strategize</h3>
-                        <p>A clear roadmap covering GTM, positioning, acquisition channels and revenue growth.</p>
-                    </div>
-                    <div class="step reveal-on-scroll stagger-3">
-                        <div class="bar"></div>
-                        <span class="n">03</span>
-                        <h3>Execute</h3>
-                        <p>Measurable initiatives, rapid experimentation and AI automation.</p>
-                    </div>
-                    <div class="step reveal-on-scroll stagger-4">
-                        <div class="bar"></div>
-                        <span class="n">04</span>
-                        <h3>Scale</h3>
-                        <p>Systems, processes and in-house capability that keep delivering long after we're done.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHY EXITO -->
-        <section class="section">
-            <div class="container">
-                <div class="section-head reveal-on-scroll">
-                    <div>
-                        <span class="eyebrow">Why Exito Labs</span>
-                        <h2>Better questions, <em>not more ads.</em></h2>
-                    </div>
-                    <p>Growth isn't built by increasing spend. It's built by fixing what's underneath it.</p>
+                <div class="promises">
+                    <div class="promise reveal-on-scroll stagger-1"><span class="ico"><i data-lucide="target"></i></span><h3>Clear targets</h3><p>We agree on revenue, student or customer goals before we start, and update you every week.</p></div>
+                    <div class="promise reveal-on-scroll stagger-2"><span class="ico"><i data-lucide="key-round"></i></span><h3>Your accounts</h3><p>We work inside your LinkedIn, course platform, email and ad accounts, not ours.</p></div>
+                    <div class="promise reveal-on-scroll stagger-3"><span class="ico"><i data-lucide="lock"></i></span><h3>You keep everything</h3><p>Your email list, content and data stay yours, even if we stop working together.</p></div>
+                    <div class="promise reveal-on-scroll stagger-1"><span class="ico"><i data-lucide="users"></i></span><h3>A senior team</h3><p>The people who plan your growth also do the work. Nobody junior takes over.</p></div>
+                    <div class="promise reveal-on-scroll stagger-2"><span class="ico"><i data-lucide="calendar-range"></i></span><h3>Planned around launches</h3><p>We work hardest when enrolment or sales are open, when it matters most.</p></div>
+                    <div class="promise reveal-on-scroll stagger-3"><span class="ico"><i data-lucide="handshake"></i></span><h3>No long contracts</h3><p>Month to month. You stay because it's working.</p></div>
                 </div>
 
-                <div class="why-grid">
-                    <div class="panel reveal-on-scroll stagger-1">
-                        <span class="badge">Diagnostic framework</span>
-                        <h3>The five questions we ask first</h3>
-                        <p>Before scaling spend, we find the real bottlenecks.</p>
-                        <ol class="qs">
-                            <li><span>01</span>Who is your ideal customer?</li>
-                            <li><span>02</span>Why should they choose you over alternatives?</li>
-                            <li><span>03</span>Where is revenue leaking in your funnel?</li>
-                            <li><span>04</span>Which channel actually deserves your investment?</li>
-                            <li><span>05</span>What's stopping you from scaling efficiently?</li>
-                        </ol>
-                    </div>
-
-                    <div class="panel reveal-on-scroll stagger-2">
-                        <span class="badge">Difference in approach</span>
-                        <h3>Root causes vs. random tactics</h3>
-                        <p>How an integrated revenue engine compares to a typical agency.</p>
-                        <table class="compare">
-                            <thead>
-                                <tr><th scope="col">Typical agency</th><th scope="col" class="us">Exito Labs</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td><i data-lucide="x"></i>Impressions &amp; vanity metrics</td><td><i data-lucide="check"></i>Pipeline conversion &amp; revenue</td></tr>
-                                <tr><td><i data-lucide="x"></i>More ad spend, blindly</td><td><i data-lucide="check"></i>Fix messaging &amp; activation first</td></tr>
-                                <tr><td><i data-lucide="x"></i>Generic playbook for everyone</td><td><i data-lucide="check"></i>Custom GTM built around your market</td></tr>
-                                <tr><td><i data-lucide="x"></i>Disconnected campaigns</td><td><i data-lucide="check"></i>One integrated AI &amp; GTM engine</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHO WE WORK WITH -->
-        <section class="section" id="solutions">
-            <div class="container">
-                <div class="section-head reveal-on-scroll">
-                    <div>
-                        <span class="eyebrow">Who we work with</span>
-                        <h2>Start where you are</h2>
-                    </div>
-                    <p>Course, product, service or SaaS. What matters is your stage, not your size.</p>
-                </div>
-
-                <div class="audience">
-                    <div class="aud reveal-on-scroll stagger-1">
-                        <span class="n">Pre-launch</span>
-                        <h3>"I'm about to launch."</h3>
-                        <p>Get clear on who it's for, what to charge and how to land your first customers or students, before you spend on ads.</p>
-                        <a href="#" onclick="openBookingModal(null, 'Pre-launch'); return false;">Plan my launch <i data-lucide="arrow-right"></i></a>
-                    </div>
-                    <div class="aud reveal-on-scroll stagger-2">
-                        <span class="n">Launched</span>
-                        <h3>"Sales are slow or random."</h3>
-                        <p>You've had some sales, but they come in fits and starts. We find what's stalling them and fix your message, funnel and follow-up.</p>
-                        <a href="#" onclick="openBookingModal(null, 'Launched, sales are inconsistent'); return false;">Unstick my growth <i data-lucide="arrow-right"></i></a>
-                    </div>
-                    <div class="aud reveal-on-scroll stagger-3">
-                        <span class="n">Growing</span>
-                        <h3>"I want it predictable."</h3>
-                        <p>Turn what works into a repeatable system with clear channels, smooth launches and AI automations that save you hours.</p>
-                        <a href="#" onclick="openBookingModal(null, 'Growing, want it predictable'); return false;">Build my system <i data-lucide="arrow-right"></i></a>
-                    </div>
-                    <div class="aud featured reveal-on-scroll stagger-4">
-                        <span class="n">Instructors</span>
-                        <h3>Teaching a course or cohort?</h3>
-                        <p>Fill seats from a waitlist, justify premium pricing and make every launch stronger than the last.</p>
-                        <a href="maven-growth.html">See the instructor program <i data-lucide="arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CASE STUDIES -->
-        <section class="section" id="cases">
-            <div class="container">
-                <div class="section-head reveal-on-scroll">
-                    <div>
-                        <span class="eyebrow">Case studies</span>
-                        <h2>Real businesses. <em>Real growth.</em></h2>
-                    </div>
-                    <p>Every number comes from our clients' own dashboards. Names are withheld for privacy, but we're happy to walk you through the dashboards on a call.</p>
-                </div>
-
-                <div class="cases">
-                    <a class="case reveal-on-scroll stagger-1" href="case-ai-course.html">
-                        <span class="case-meta"><span>AI course · Global</span><span class="badge">Instructor</span></span>
-                        <span class="metric">$34K → $391K per cohort</span>
-                        <h3>Took a cohort course to #1 trending on its platform</h3>
-                        <p>Positioning, pricing, content and launch campaigns across 7 cohorts brought in $1.67M, with one cohort earning 11x where it started.</p>
-                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
-                    </a>
-                    <a class="case reveal-on-scroll stagger-2" href="case-bootcamp-launch.html">
-                        <span class="case-meta"><span>AI bootcamp · Global</span><span class="badge">New launch</span></span>
-                        <span class="metric">10x return on ad spend</span>
-                        <h3>Launched a new bootcamp: $18K to $102K by run two</h3>
-                        <p>LinkedIn ads at $2.43 per sign-up, 35% cheaper than before, plus launch emails turned $3,000 of ads into $29,257 in sales.</p>
-                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
-                    </a>
-                    <a class="case reveal-on-scroll stagger-3" href="case-ai-career-app.html">
-                        <span class="case-meta"><span>AI career app · Startup</span><span class="badge">Founder</span></span>
-                        <span class="metric">Waitlist 3.5x in 4 months</span>
-                        <h3>Built a waitlist engine for a new AI product</h3>
-                        <p>Content, a newsletter and 13 automated emails took the waitlist from 2,251 to 7,912 and newsletter readers from 734 to 7,174.</p>
-                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
-                    </a>
-                </div>
-
-                <div class="proof-strip reveal-on-scroll">
-                    <div><strong>2.33M</strong><span>LinkedIn impressions in a year for one instructor</span></div>
-                    <div><strong>130 → 7,704</strong><span>newsletter readers in six months</span></div>
-                    <div><strong>15,046</strong><span>students in year one of a LinkedIn Learning course</span></div>
-                    <div><strong>$0 → $4,889</strong><span>a year from paid newsletter readers</span></div>
+                <div class="panel compare-panel reveal-on-scroll">
+                    <h3>How we're different from a typical agency</h3>
+                    <table class="compare">
+                        <thead>
+                            <tr><th scope="col">Typical agency</th><th scope="col" class="us">Exito Labs</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><i data-lucide="x"></i>Reports likes and impressions</td><td><i data-lucide="check"></i>Reports students, customers and revenue</td></tr>
+                            <tr><td><i data-lucide="x"></i>Spends more on ads first</td><td><i data-lucide="check"></i>Fixes your message and offer first</td></tr>
+                            <tr><td><i data-lucide="x"></i>Same playbook for everyone</td><td><i data-lucide="check"></i>A plan built around your audience</td></tr>
+                            <tr><td><i data-lucide="x"></i>Content, ads and email run separately</td><td><i data-lucide="check"></i>One plan and one team across every channel</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -509,47 +426,16 @@
             </div>
         </section>
 
-        <!-- INSIGHTS -->
-        <section class="section" id="insights">
-            <div class="container">
-                <div class="section-head reveal-on-scroll">
-                    <div>
-                        <span class="eyebrow">Insights</span>
-                        <h2>GTM &amp; growth frameworks</h2>
-                    </div>
-                    <p>Practical guides on positioning, AI automation and revenue engine design.</p>
-                </div>
-
-                <div class="insights">
-                    <button class="insight" onclick="openInsightModal('gtm-playbook')">
-                        <span class="badge">Guide</span>
-                        <div><h3>The 2026 GTM playbook for AI startups</h3><p>From technical demo hype to repeatable enterprise contract revenue.</p></div>
-                        <span class="arrow"><i data-lucide="arrow-up-right"></i></span>
-                    </button>
-                    <button class="insight" onclick="openInsightModal('funnel-leak')">
-                        <span class="badge">Framework</span>
-                        <div><h3>Diagnosing customer journey leaks</h3><p>A step-by-step way to find where buyers drop off in SaaS funnels.</p></div>
-                        <span class="arrow"><i data-lucide="arrow-up-right"></i></span>
-                    </button>
-                    <button class="insight" onclick="openInsightModal('ai-ops')">
-                        <span class="badge">AI systems</span>
-                        <div><h3>Automating outbound &amp; marketing with AI</h3><p>How founders save 20+ hours a week with structured AI workflows.</p></div>
-                        <span class="arrow"><i data-lucide="arrow-up-right"></i></span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
         <!-- FINAL CTA -->
         <section class="cta" id="contact">
             <div class="container">
                 <div class="cta-box reveal-on-scroll">
                     <span class="eyebrow">Let's talk</span>
-                    <h2 style="margin-top: 20px;">Ready to build your next <em>growth engine?</em></h2>
-                    <p>Launching a product, entering a new market or preparing for your next stage of growth? We'd love to help.</p>
+                    <h2 style="margin-top: 20px;">Built something worth selling? <em>Let's take it to market.</em></h2>
+                    <p>Book a free 30-minute call. We'll look at your offer, your audience and your last launch, and you'll leave with three things to change, whether or not we work together.</p>
                     <div class="hero-ctas">
-                        <button class="btn btn-primary btn-lg" onclick="openBookingModal()">Book a strategy call <i data-lucide="arrow-right"></i></button>
-                        <a href="#cases" class="btn btn-secondary btn-lg">Explore case studies</a>
+                        <button class="btn btn-primary btn-lg" onclick="openBookingModal()">Book a free GTM call <i data-lucide="arrow-right"></i></button>
+                        <a href="#cases" class="btn btn-secondary btn-lg">See case studies</a>
                     </div>
                 </div>
             </div>
@@ -562,39 +448,35 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="brand-logo" width="726" height="160">
-                    <p>No vanity metrics. Just business growth.</p>
+                    <p>Go-to-market and growth for instructors, creators and solo founders.</p>
                 </div>
 
                 <div>
-                    <h4>Services</h4>
+                    <h4>Ways to work with us</h4>
                     <div class="footer-links">
-                        <button onclick="openServiceModal('gtm')">GTM strategy</button>
-                        <button onclick="openServiceModal('revenue')">Revenue engines</button>
-                        <button onclick="openServiceModal('brand')">Brand strategy</button>
-                        <button onclick="openServiceModal('ai-workflows')">AI automations &amp; workflows</button>
-                        <button onclick="openServiceModal('ai-dev')">AI product &amp; tech development</button>
-                        <button onclick="openServiceModal('cmo')">Fractional growth leadership</button>
+                        <a href="#offers">GTM Sprint</a>
+                        <a href="#offers">Launch Partner</a>
+                        <a href="#offers">Growth Retainer</a>
+                        <a href="maven-growth.html">For instructors</a>
                     </div>
                 </div>
 
                 <div>
-                    <h4>Solutions</h4>
+                    <h4>Case studies</h4>
                     <div class="footer-links">
-                        <a href="#solutions">AI &amp; product companies</a>
-                        <a href="#solutions">SaaS</a>
-                        <a href="maven-growth.html">Instructors</a>
-                        <a href="#solutions">Startups</a>
+                        <a href="case-ai-course.html">AI course: $34K to $391K a cohort</a>
+                        <a href="case-bootcamp-launch.html">New bootcamp: 10x ad return</a>
+                        <a href="case-ai-career-app.html">AI career app: waitlist 3.5x</a>
                     </div>
                 </div>
 
                 <div>
                     <h4>Company</h4>
                     <div class="footer-links">
-                        <a href="#about">About</a>
-                        <a href="#cases">Case studies</a>
-                        <a href="#insights">Insights</a>
+                        <a href="#approach">How we work</a>
+                        <a href="mailto:hello@exitolabs.com">hello@exitolabs.com</a>
                         <a href="privacy-policy.html">Privacy policy</a>
-                        <button onclick="openBookingModal()">Book a strategy call</button>
+                        <button onclick="openBookingModal()">Book a free GTM call</button>
                     </div>
                 </div>
             </div>
@@ -666,7 +548,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=13"></script>
+    <script src="app.js?v=14"></script>
 </body>
 
 </html>

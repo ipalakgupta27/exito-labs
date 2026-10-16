@@ -748,3 +748,20 @@ a.case { color: inherit; }
 [data-theme="light"] .brand-logo { filter: invert(1) hue-rotate(180deg); }
 .footer-brand .brand-logo { height: 44px; margin-bottom: 16px; }
 @media (max-width: 640px) { .header .brand-logo { height: 32px; } }
+
+/* ---------- How we work: promises ---------- */
+.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.promise { padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); }
+.promise .ico { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 18px; }
+.promise .ico svg.lucide { width: 20px; height: 20px; }
+.promise h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.promise p { font-size: 0.95rem; }
+.compare-panel { margin-top: 16px; }
+.compare-panel h3 { margin: 0 0 20px; }
+.offer-banner { margin-top: 16px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.95rem; transition: border-color 0.3s; }
+.offer-banner:hover { border-color: var(--line-strong); }
+.offer-banner strong { color: var(--text); margin-right: 4px; }
+.offer-banner .ico { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); }
+.offer-banner .ico svg.lucide { width: 20px; height: 20px; }
+.offer-banner > svg.lucide { flex-shrink: 0; margin-left: auto; color: var(--accent-text); }
+@media (max-width: 960px) { .promises { grid-template-columns: 1fr; } }

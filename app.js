@@ -348,7 +348,7 @@ function openServiceModal(key) {
 
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
         <span style="font-size: 0.9rem; font-weight: 700; color: var(--neutral);"><i data-lucide="clock"></i> Timeline: ${data.duration}</span>
-        <button class="btn btn-primary" onclick="closeModal('details-modal'); openBookingModal();">Book Strategy Call <i data-lucide="arrow-right"></i></button>
+        <button class="btn btn-primary" onclick="closeModal('details-modal'); openBookingModal();">Book a free GTM call <i data-lucide="arrow-right"></i></button>
       </div>
     </div>
   `;
@@ -679,7 +679,7 @@ async function handleBookingSubmit(event) {
         <div style="width: 64px; height: 64px; background: var(--tertiary-light); color: var(--primary); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1rem;">
           <i data-lucide="check"></i>
         </div>
-        <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Strategy Call Requested!</h2>
+        <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Your call is requested!</h2>
         <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.5rem;">
           Thank you, <strong>${nameVal || 'there'}</strong>! Your strategy request has been submitted successfully. Our team will review your details and send a calendar invitation shortly.
         </p>
