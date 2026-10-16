@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const syncThemeColor = () => {
       if (themeColorMeta) {
-        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#121413' : '#F6F5F1');
+        themeColorMeta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#121413' : '#FFFFFF');
       }
     };
     syncThemeColor();
