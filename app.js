@@ -1092,14 +1092,26 @@ function selectExplorerTab(btnElement, key) {
 
 
 
+const defaultCohortData = [
+  { cohort: 'Cohort 1', short: 'C1', date: "May '24", valueText: '$39K', value: 39, period: 'Before Exito', state: 'without', labelled: false },
+  { cohort: 'Cohort 2', short: 'C2', date: "Aug '24", valueText: '$34K', value: 34, period: 'Before Exito', state: 'without', labelled: true },
+  { cohort: 'Cohort 3', short: 'C3', date: "Oct '24", valueText: '$50K', value: 50, period: 'Exito running growth', state: 'with', labelled: false },
+  { cohort: 'Cohort 4', short: 'C4', date: "Feb '25", valueText: '$118K', value: 118, period: 'Exito running growth', state: 'with', labelled: false },
+  { cohort: 'Cohort 5', short: 'C5', date: "May '25", valueText: '$165K', value: 165, period: 'Exito running growth', state: 'with', labelled: false },
+  { cohort: 'Cohort 6', short: 'C6', date: "Aug '25", valueText: '$224K', value: 224, period: 'Exito running growth', state: 'with', labelled: false },
+  { cohort: 'Cohort 7', short: 'C7', date: "Nov '25", valueText: '$356K', value: 356, period: 'Exito running growth', state: 'with', labelled: false },
+  { cohort: 'Cohort 8', short: 'C8', date: "Feb '26", valueText: '$391K', value: 391, period: 'Exito running growth', state: 'peak', labelled: true },
+  { cohort: 'Cohort 9', short: 'C9', date: "May '26", valueText: '$369K', value: 369, period: 'Exito running growth', state: 'with', labelled: false }
+];
+
 /* Cohort revenue chart: built from the data table inside each .cohort-chart */
 function initCohortCharts() {
   document.querySelectorAll('.cohort-chart').forEach(figure => {
     const target = figure.querySelector('.cc-render');
+    if (!target) return;
     const rows = Array.from(figure.querySelectorAll('tbody tr'));
-    if (!target || !rows.length) return;
 
-    const data = rows.map(row => {
+    const data = rows.length ? rows.map(row => {
       const cells = row.querySelectorAll('td');
       const cohort = cells[0].textContent.trim();
       const valueText = cells[2].textContent.trim();
@@ -1113,7 +1125,7 @@ function initCohortCharts() {
         state: row.dataset.state || 'with',
         labelled: row.hasAttribute('data-label')
       };
-    });
+    }) : defaultCohortData;
 
     const max = Math.ceil(Math.max(...data.map(d => d.value)) / 100) * 100;
     const ticks = [];
