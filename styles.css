@@ -19,7 +19,7 @@
   --neutral-light: #ECEFF1;   /* Subtle Border / Soft Fill */
   
   /* Background Tints matching design system image */
-  --bg-main: #FFFFFF;         /* Crisp White Background */
+  --bg-main: #EBF3F5;         /* Soft Ice Slate Tint from design reference */
   --bg-card: #FFFFFF;         /* Crisp White Card */
   --bg-card-alt: #F4F8F9;     /* Secondary Card Surface */
   --bg-dark: #1C2A30;         /* Inverted Dark Surface */
