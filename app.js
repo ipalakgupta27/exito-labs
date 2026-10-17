@@ -256,7 +256,7 @@ const servicesData = {
   brand: {
     title: "Brand Strategy & Positioning",
     icon: "🎯",
-    desc: "Create a brand customers remember—not because it's louder, but because it's clearer and solves real pain.",
+    desc: "Create a brand customers remember, not because it's louder, but because it's clearer and solves real pain.",
     deliverables: [
       "Brand Narrative & Messaging Guidelines",
       "Category Design & Differentiation Framework",
