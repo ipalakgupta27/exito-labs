@@ -372,7 +372,7 @@ const caseStudiesData = {
     results: [
       "One cohort grew to $390,786, more than 11x where it started",
       "$1.67M earned across the 7 cohorts we ran growth for",
-      "#1 trending course on the platform, and 54% of the latest 226 paying students found it there"
+      "#1 trending course on the platform"
     ]
   },
   bootcamp: {
