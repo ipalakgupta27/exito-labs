@@ -1319,3 +1319,103 @@ a.case { color: inherit; }
 .offer-banner .ico svg.lucide { width: 20px; height: 20px; }
 .offer-banner > svg.lucide { flex-shrink: 0; margin-left: auto; color: var(--accent-text); }
 @media (max-width: 960px) { .promises { grid-template-columns: 1fr; } }
+
+/* ---------- About / Founder page ---------- */
+.founder-hero-grid { align-items: center; }
+.founder-card-top {
+  display: flex; align-items: center; gap: 18px;
+  padding: 24px; border-bottom: 1px solid var(--line);
+}
+.founder-avatar {
+  width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--accent-soft); background: var(--surface-2);
+  box-shadow: 0 4px 14px rgba(15, 122, 85, 0.14);
+}
+.founder-avatar img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  transform: scale(1.14);
+}
+.founder-card-meta h2 {
+  font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600;
+  line-height: 1.15; margin-bottom: 4px; letter-spacing: -0.015em;
+}
+.founder-card-meta p { font-size: 0.9rem; color: var(--muted); }
+.founder-card-loc {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim);
+}
+.founder-card-loc svg.lucide { width: 13px; height: 13px; color: var(--accent-text); }
+.founder-card-foot {
+  padding: 16px 24px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2);
+}
+.founder-linkedin-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.875rem; font-weight: 600; color: var(--accent-text);
+  transition: opacity 0.2s var(--ease);
+}
+.founder-linkedin-link:hover { opacity: 0.8; }
+.founder-linkedin-link svg.lucide { width: 16px; height: 16px; }
+
+.founder-principle {
+  display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+  transition: transform 0.25s var(--ease);
+}
+.founder-principle:first-child { border-top: 1px solid var(--line); }
+.founder-principle:hover { transform: translateX(6px); }
+.founder-principle .n {
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+  color: var(--accent-text); padding-top: 3px;
+}
+.founder-principle h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.founder-principle p { font-size: 0.95rem; }
+
+.exp-stack { display: flex; flex-direction: column; gap: 20px; }
+.exp-card {
+  padding: 36px; border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.exp-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+.exp-card.featured { border-color: rgba(15, 122, 85, 0.28); }
+.exp-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.exp-role { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; line-height: 1.15; margin-top: 6px; }
+.exp-org { font-size: 1rem; font-weight: 600; color: var(--accent-text); margin-top: 4px; }
+.exp-meta {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--dim);
+}
+.exp-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px;
+  margin-top: 24px;
+}
+.exp-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.95rem; color: var(--text);
+}
+.exp-list svg.lucide {
+  width: 16px; height: 16px; flex-shrink: 0; margin-top: 4px; color: var(--accent-text);
+}
+.exp-note { margin-top: 20px; font-size: 0.975rem; color: var(--muted); max-width: 780px; }
+.exp-grid-two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.skill-tag {
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: var(--bg);
+  font-size: 0.82rem; font-weight: 500; color: var(--text);
+}
+@media (max-width: 860px) {
+  .exp-list, .exp-grid-two { grid-template-columns: 1fr; }
+  .exp-meta { align-items: flex-start; }
+  .exp-card { padding: 24px 20px; }
+}

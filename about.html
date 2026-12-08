@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Karan Meena | Founder, Exito Labs</title>
+    <meta name="description"
+        content="Meet Karan Meena, Founder of Exito Labs. IIM MBA, GTM & Growth Strategist with 10+ years across finance, consulting, marketing, and operations—serving 20+ clients across 5+ countries.">
+    <meta name="theme-color" content="#F6F5F1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+    <script>
+        // Apply saved theme (default light) before first paint
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="stylesheet" href="home.css?v=16">
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body data-fx="off">
+
+    <!-- HEADER -->
+    <header class="header header-wrapper">
+        <div class="header-progress"><span id="scroll-progress-line"></span></div>
+        <div class="container nav">
+            <a href="index.html" class="brand" aria-label="Exito Labs home"><img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="brand-logo" width="726" height="160"></a>
+
+            <nav class="nav-menu" id="nav-menu" aria-label="Main">
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="index.html#cases" class="nav-link">Case Studies</a>
+                <a href="index.html#approach" class="nav-link">How we work</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary btn-sm nav-cta" onclick="openBookingModal()" aria-label="Book a free GTM call">
+                    <i data-lucide="calendar"></i> <span>Book a call</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch light or dark theme">
+                    <i data-lucide="sun" class="icon-sun"></i><i data-lucide="moon" class="icon-moon"></i>
+                </button>
+                <button class="menu-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-controls="nav-menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="founder-hero">
+            <div class="ambient-orb orb-hero-1"></div>
+            <div class="ambient-orb orb-hero-2"></div>
+            <div class="container">
+                <div class="hero-grid founder-hero-grid">
+                    <div>
+                        <div class="eyebrow hero-tag"><span class="pulse-dot"></span>Founder · Exito Labs</div>
+                        <h1>Karan Meena, <em>GTM &amp; growth strategist.</em></h1>
+                        <p class="hero-lede">
+                            Founder of Exito Labs with 10+ years across finance, consulting, marketing, and operations—helping 20+ clients across 5+ countries build revenue engines and brands simultaneously.
+                        </p>
+                        <div class="hero-ctas">
+                            <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
+                                Book a call with Karan <i data-lucide="arrow-right"></i>
+                            </button>
+                            <a href="https://www.linkedin.com/in/karanmeena21/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                                <i data-lucide="linkedin"></i> Connect on LinkedIn
+                            </a>
+                        </div>
+                        <ul class="hero-points">
+                            <li><i data-lucide="check"></i> IIM Visakhapatnam MBA</li>
+                            <li><i data-lucide="check"></i> Scaling tech solopreneurs &amp; startups</li>
+                            <li><i data-lucide="check"></i> The Founder's Mistakes</li>
+                        </ul>
+                    </div>
+
+                    <aside class="engine reveal-on-scroll stagger-2" aria-label="Founder profile summary">
+                        <div class="founder-card-top">
+                            <div class="founder-avatar">
+                                <img src="assets/karan-meena.png" alt="Karan Meena, Founder of Exito Labs" width="86" height="86">
+                            </div>
+                            <div class="founder-card-meta">
+                                <h2>Karan Meena</h2>
+                                <p>Founder @ Exito Labs</p>
+                                <span class="founder-card-loc"><i data-lucide="map-pin"></i> Jaipur, Rajasthan, India</span>
+                            </div>
+                        </div>
+                        <div class="engine-row">
+                            <span class="n">01</span>
+                            <div>
+                                <h4>Exito Labs</h4>
+                                <small>Growth, GTM &amp; Brand Strategy</small>
+                            </div>
+                            <span class="stat">Feb 2024–Now</span>
+                        </div>
+                        <div class="engine-row">
+                            <span class="n">02</span>
+                            <div>
+                                <h4>IIM Visakhapatnam</h4>
+                                <small>MBA · Strategy &amp; Management</small>
+                            </div>
+                            <span class="stat">Alumni</span>
+                        </div>
+                        <div class="engine-row">
+                            <span class="n">03</span>
+                            <div>
+                                <h4>Global footprint</h4>
+                                <small>India · USA · Latin America · Singapore</small>
+                            </div>
+                            <span class="stat">5+ countries</span>
+                        </div>
+                        <div class="founder-card-foot">
+                            <span class="badge">4,900+ LinkedIn followers</span>
+                            <a href="https://www.linkedin.com/in/karanmeena21/" target="_blank" rel="noopener noreferrer" class="founder-linkedin-link">
+                                View profile <i data-lucide="arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- METRIC STRIP -->
+                <div class="stats-strip reveal-on-scroll">
+                    <div class="stat-col">
+                        <div class="stat-number">10+ yrs</div>
+                        <p class="stat-caption"><strong>Cross-functional depth</strong> across finance, consulting, marketing &amp; operations.</p>
+                    </div>
+                    <div class="stat-col">
+                        <div class="stat-number">20+</div>
+                        <p class="stat-caption"><strong>Clients served</strong> across 5+ countries building revenue engines and brands.</p>
+                    </div>
+                    <div class="stat-col">
+                        <div class="stat-number">19+</div>
+                        <p class="stat-caption"><strong>Brands led</strong> across positioning, growth, and market expansion initiatives.</p>
+                    </div>
+                    <div class="stat-col">
+                        <div class="stat-number">$14M+</div>
+                        <p class="stat-caption"><strong>Client revenue scaled</strong> from early positioning to repeatable growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUNDER PERSPECTIVE -->
+        <section class="section" id="story">
+            <div class="container problem-grid">
+                <div class="reveal-on-scroll">
+                    <span class="eyebrow">Founder's perspective</span>
+                    <h2>Revenue engines and brands, <em>built together.</em></h2>
+                    <p class="problem-intro">
+                        Most agencies separate brand from performance, or hand you a strategy deck and walk away before the hard execution begins. Karan founded Exito Labs in February 2024 to close that gap.
+                    </p>
+                    <p class="problem-intro">
+                        Drawing on more than a decade spanning finance, strategy consulting, marketing, and operations—alongside leadership roles at Indastro.Com and meriproperty.com—he works directly with tech solopreneurs, founders, and growing teams to align positioning, acquisition, and operations into one predictable growth system.
+                    </p>
+                    <div class="hero-ctas" style="margin-top: 28px;">
+                        <a href="index.html#cases" class="btn btn-secondary">See client case studies <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="reveal-on-scroll stagger-2">
+                    <div class="founder-principle">
+                        <span class="n">01</span>
+                        <div>
+                            <h3>Strategy anchored in unit economics</h3>
+                            <p>Every positioning, pricing, and channel decision connects back to customer acquisition cost, pipeline velocity, and real revenue.</p>
+                        </div>
+                    </div>
+                    <div class="founder-principle">
+                        <span class="n">02</span>
+                        <div>
+                            <h3>Execution inside your own accounts</h3>
+                            <p>From GTM roadmaps to distribution partnerships and KPI tracking, the same senior perspective shaping the plan helps ship it.</p>
+                        </div>
+                    </div>
+                    <div class="founder-principle">
+                        <span class="n">03</span>
+                        <div>
+                            <h3>Built for multi-market expansion</h3>
+                            <p>Hands-on experience launching and scaling brands across India, the USA, Latin America, and Singapore.</p>
+                        </div>
+                    </div>
+                    <div class="founder-principle">
+                        <span class="n">04</span>
+                        <div>
+                            <h3>Lessons shared via The Founder's Mistakes</h3>
+                            <p>Documenting real-world bottlenecks across sales, marketing, customer experience, and operations so builders skip avoidable errors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & EDUCATION -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-head reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">Experience &amp; background</span>
+                        <h2>Operator first, <em>strategist always.</em></h2>
+                    </div>
+                    <p>Over 10 years working at the intersection of finance, consulting, marketing, and operational transformation.</p>
+                </div>
+
+                <div class="exp-stack">
+                    <article class="exp-card featured reveal-on-scroll">
+                        <div class="exp-head">
+                            <div>
+                                <span class="badge">Present</span>
+                                <h3 class="exp-role">Founder | Growth, GTM &amp; Brand Strategy</h3>
+                                <div class="exp-org">Exito Labs · Full-time</div>
+                            </div>
+                            <div class="exp-meta">
+                                <span>Feb 2024 – Present</span>
+                                <span>Jaipur, Rajasthan, India</span>
+                            </div>
+                        </div>
+                        <ul class="exp-list">
+                            <li><i data-lucide="check"></i><span>Designed and executed Go-To-Market (GTM) strategies for multiple products and service businesses, improving acquisition funnels and accelerating market penetration.</span></li>
+                            <li><i data-lucide="check"></i><span>Led brand strategy, positioning, and growth initiatives for 19+ brands across India, USA, Latin America, and Singapore.</span></li>
+                            <li><i data-lucide="check"></i><span>Identified and secured high-potential distribution partnerships and regional expansion opportunities across multiple geographies.</span></li>
+                            <li><i data-lucide="check"></i><span>Developed integrated growth marketing programs spanning digital, content, partnerships, and performance channels.</span></li>
+                            <li><i data-lucide="check"></i><span>Advised founders and leadership teams on business strategy, annual planning, product roadmap prioritization, and commercial alignment.</span></li>
+                            <li><i data-lucide="check"></i><span>Diagnosed critical bottlenecks across sales, marketing, customer experience, and operations—leading end-to-end transformation projects with KPI tracking.</span></li>
+                        </ul>
+                    </article>
+
+                    <div class="exp-grid-two">
+                        <article class="exp-card reveal-on-scroll stagger-1">
+                            <div class="exp-head">
+                                <div>
+                                    <span class="badge">Strategy &amp; Growth</span>
+                                    <h3 class="exp-role">Senior Consultant – Strategy &amp; Growth</h3>
+                                    <div class="exp-org">Indastro.Com · Full-time</div>
+                                </div>
+                                <div class="exp-meta">
+                                    <span>Feb 2023 – Feb 2024</span>
+                                    <span>1 yr 1 mo</span>
+                                </div>
+                            </div>
+                            <p class="exp-note">
+                                Managed external partner initiatives and built new business-growth features to drive market expansion, loyalty programs, and improved market share ranking.
+                            </p>
+                        </article>
+
+                        <article class="exp-card reveal-on-scroll stagger-2">
+                            <div class="exp-head">
+                                <div>
+                                    <span class="badge">Prior Leadership</span>
+                                    <h3 class="exp-role">Head of Strategy</h3>
+                                    <div class="exp-org">meriproperty.com</div>
+                                </div>
+                                <div class="exp-meta">
+                                    <span>Prior Experience</span>
+                                    <span>Real Estate Tech</span>
+                                </div>
+                            </div>
+                            <p class="exp-note">
+                                Served as Head of Strategy for meriproperty.com, an app platform focused on uniting real estate stakeholders and streamlining market workflows.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="exp-grid-two">
+                        <article class="exp-card reveal-on-scroll stagger-1">
+                            <div class="exp-head">
+                                <div>
+                                    <span class="badge">Education</span>
+                                    <h3 class="exp-role">Master of Business Administration (MBA)</h3>
+                                    <div class="exp-org">Indian Institute of Management Visakhapatnam</div>
+                                </div>
+                                <div class="exp-meta">
+                                    <span>IIM MBA</span>
+                                </div>
+                            </div>
+                            <p class="exp-note">
+                                Formal management foundation complementing 10+ years of hands-on work across finance, consulting, marketing, and business operations.
+                            </p>
+                        </article>
+
+                        <article class="exp-card reveal-on-scroll stagger-2">
+                            <div class="exp-head">
+                                <div>
+                                    <span class="badge">Core Focus</span>
+                                    <h3 class="exp-role">Areas of Expertise</h3>
+                                    <div class="exp-org">Top Skills &amp; Advisory</div>
+                                </div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Go-to-Market Strategy</span>
+                                <span class="skill-tag">Growth Strategies</span>
+                                <span class="skill-tag">Product Marketing</span>
+                                <span class="skill-tag">Brand Positioning</span>
+                                <span class="skill-tag">Revenue Engines</span>
+                                <span class="skill-tag">Distribution Partnerships</span>
+                                <span class="skill-tag">Founder Branding</span>
+                                <span class="skill-tag">Business Transformation</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED CLIENT WORK -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-head reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">Selected work</span>
+                        <h2>What this looks like <em>in practice.</em></h2>
+                    </div>
+                    <p>Case studies from founders, instructors, and startups we've partnered with at Exito Labs.</p>
+                </div>
+
+                <div class="cases">
+                    <a class="case reveal-on-scroll stagger-1" href="case-ai-course.html">
+                        <span class="case-meta"><span>AI course · Global</span><span class="badge">Instructor</span></span>
+                        <span class="metric">$34K → $391K per cohort</span>
+                        <h3>Took a cohort course to #1 trending on its platform</h3>
+                        <p>Positioning, pricing, content and launch campaigns across 7 cohorts brought in $1.67M.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                    <a class="case reveal-on-scroll stagger-2" href="case-bootcamp-launch.html">
+                        <span class="case-meta"><span>AI bootcamp · Global</span><span class="badge">New launch</span></span>
+                        <span class="metric">10x return on ad spend</span>
+                        <h3>Launched a new bootcamp: $18K to $102K by run two</h3>
+                        <p>LinkedIn ads at $2.43 per sign-up plus launch emails turned $3,000 of ads into $29,257 in sales.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                    <a class="case reveal-on-scroll stagger-3" href="case-ai-career-app.html">
+                        <span class="case-meta"><span>AI career app · Startup</span><span class="badge">Founder</span></span>
+                        <span class="metric">Waitlist 3.5x in 4 months</span>
+                        <h3>Built a waitlist engine for a new AI product</h3>
+                        <p>Content, a newsletter and 13 automated emails took the waitlist from 2,251 to 7,912.</p>
+                        <span class="more">Read case study <i data-lucide="arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="cta" id="contact">
+            <div class="container">
+                <div class="cta-box reveal-on-scroll">
+                    <span class="eyebrow">Work with Karan</span>
+                    <h2 style="margin-top: 20px;">Ready to build your <em>revenue engine?</em></h2>
+                    <p>Book a free 30-minute GTM call. We'll review your positioning, audience, and growth bottlenecks—and map out three concrete changes you can make right away.</p>
+                    <div class="hero-ctas">
+                        <button class="btn btn-primary btn-lg" onclick="openBookingModal()">Book a free GTM call <i data-lucide="arrow-right"></i></button>
+                        <a href="https://www.linkedin.com/in/karanmeena21/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                            <i data-lucide="linkedin"></i> Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/exito-labs-logo-transparent.png" alt="Exito Labs" class="brand-logo" width="726" height="160">
+                    <p>Go-to-market and growth for startups, founders and growing businesses.</p>
+                </div>
+
+                <div>
+                    <h4>Ways to work with us</h4>
+                    <div class="footer-links">
+                        <a href="index.html#offers">GTM Sprint</a>
+                        <a href="index.html#offers">Launch Partner</a>
+                        <a href="index.html#offers">Growth Retainer</a>
+                        <a href="maven-growth.html">For instructors</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Case studies</h4>
+                    <div class="footer-links">
+                        <a href="case-ai-course.html">AI course: $34K to $391K a cohort</a>
+                        <a href="case-bootcamp-launch.html">New bootcamp: 10x ad return</a>
+                        <a href="case-ai-career-app.html">AI career app: waitlist 3.5x</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html">About Karan Meena</a>
+                        <a href="index.html#approach">How we work</a>
+                        <a href="mailto:hello@exitolabs.com">hello@exitolabs.com</a>
+                        <a href="privacy-policy.html">Privacy policy</a>
+                        <button onclick="openBookingModal()">Book a free GTM call</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 Exito Labs. All rights reserved.</div>
+                <div>India · USA · Latin America · Singapore</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: STRATEGY CALL BOOKING -->
+    <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+        <div class="modal-container">
+            <button class="modal-close-btn" onclick="closeModal('booking-modal')" aria-label="Close"><i data-lucide="x"></i></button>
+            <div id="booking-modal-content">
+                <span class="badge" style="margin-bottom: 1rem;">Free · 30 minutes</span>
+                <h2 id="booking-title" style="margin-bottom: 0.5rem;">Book a free GTM call</h2>
+                <p style="margin-bottom: 1.75rem;">Tell us what you're building. You'll leave the call with a clear next step, whether or not we work together.</p>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="booking-name">Your name</label>
+                        <input type="text" id="booking-name" name="name" class="text-input" placeholder="Sarah Jenkins" autocomplete="name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="booking-email">Email</label>
+                        <input type="email" id="booking-email" name="email" class="text-input" placeholder="you@email.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="booking-link">Where can we see your work? <span style="opacity: 0.6; font-weight: 400;">(optional)</span></label>
+                        <input type="text" id="booking-link" name="link" class="text-input" placeholder="Website, LinkedIn, course page…" autocomplete="url">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="booking-stage">Where are you right now?</label>
+                        <select id="booking-stage" name="stage" class="select-input">
+                            <option>Pre-launch</option>
+                            <option>Launched, sales are inconsistent</option>
+                            <option>Growing, want it predictable</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.75rem;">
+                        <label for="booking-focus">What do you need most help with?</label>
+                        <select id="booking-focus" name="focus" class="select-input" onchange="toggleFocusOther(this)">
+                            <option>Positioning, offer &amp; pricing</option>
+                            <option>Planning a launch</option>
+                            <option>Getting more customers or students</option>
+                            <option>Course or cohort growth</option>
+                            <option>Funnel, email &amp; conversion</option>
+                            <option>AI automations &amp; workflows</option>
+                            <option value="Others">Something else</option>
+                        </select>
+                        <input type="text" id="booking-focus-other" name="focus_other" class="text-input" placeholder="Tell us briefly" style="display: none;">
+                    </div>
+
+                    <button type="submit" id="booking-submit-btn" class="btn btn-primary" style="width: 100%;">
+                        <span>Request my free call</span> <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DETAILS VIEWER -->
+    <div class="modal-backdrop" id="details-modal" role="dialog" aria-modal="true">
+        <div class="modal-container">
+            <button class="modal-close-btn" onclick="closeModal('details-modal')" aria-label="Close"><i data-lucide="x"></i></button>
+            <div id="details-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- FLOATING BOOKING WIDGET -->
+    <a href="javascript:void(0)" onclick="openBookingModal()" class="floating-booking" aria-label="Book a free GTM call">
+        <span class="floating-booking-icon">
+            <i data-lucide="calendar"></i>
+        </span>
+        <span>Book a call</span>
+    </a>
+
+    <script src="app.js?v=14"></script>
+</body>
+
+</html>
